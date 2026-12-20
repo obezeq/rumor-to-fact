@@ -7,7 +7,7 @@ import pytest
 import typer
 from typer.testing import CliRunner
 
-from rumor_to_fact import cli as cli_package
+import rumor_to_fact.cli as cli_package
 from rumor_to_fact.cli.app import COMMAND_MODULES, app, register_commands
 
 runner = CliRunner()

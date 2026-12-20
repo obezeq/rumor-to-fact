@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# CSV cells hold model answers verbatim, including any CRLF inside them, so git must not
+# normalise line endings in these files.
+*.csv -text
+
+uv.lock linguist-generated=true

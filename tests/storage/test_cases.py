@@ -98,6 +98,20 @@ def test_reports_the_line_of_a_non_numeric_id(tmp_path: Path) -> None:
         read_cases(path)
 
 
+def test_skips_blank_lines(tmp_path: Path) -> None:
+    path = write(tmp_path, HEADER + "\n1,e,r,c,demo\n\n2,e,r,c,demo\n\n")
+
+    assert [case.id for case in read_cases(path)] == [1, 2]
+
+
+def test_reports_csv_that_the_parser_cannot_read(tmp_path: Path) -> None:
+    oversized = "x" * 200_000
+    path = write(tmp_path, HEADER + f"1,{oversized},r,c,demo\n")
+
+    with pytest.raises(CasesFileError, match="malformed CSV"):
+        read_cases(path)
+
+
 def test_rejects_a_file_that_is_not_utf8(tmp_path: Path) -> None:
     path = write(tmp_path, HEADER + "1,canción,r,c,demo\n", encoding="latin-1")
 

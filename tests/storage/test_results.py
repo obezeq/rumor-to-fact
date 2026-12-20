@@ -172,6 +172,14 @@ def test_rejects_an_empty_file(tmp_path: Path) -> None:
         read_results(path)
 
 
+def test_reports_the_line_of_a_row_with_an_invalid_value(tmp_path: Path) -> None:
+    path = tmp_path / "resultados.csv"
+    path.write_text(HEADER + "1,vendor/model,small,first,texto,,,,,\n", encoding="utf-8")
+
+    with pytest.raises(ResultsFileError, match=r"line 2: repeticion"):
+        read_results(path)
+
+
 def test_rejects_two_rows_for_the_same_case_model_and_repetition(tmp_path: Path) -> None:
     path = tmp_path / "resultados.csv"
     row = "1,vendor/model,small,1,texto,,,,,\n"

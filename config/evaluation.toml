@@ -1,0 +1,66 @@
+# Evaluation setup: the evaluated models, the shared parameters and the judge.
+#
+# This is the one file to edit to change models. When you do, keep what the assignment
+# asks for:
+#   - at least three models of different kinds (large_commercial, open_weights, small);
+#   - at least one model from Mistral AI;
+#   - the same system prompt and the same parameters for every model (they are shared
+#     below on purpose: there is no per-model override).
+#
+# `id` is the OpenRouter model id (https://openrouter.ai/models). Every model listed
+# here accepts `temperature` and `seed` according to the OpenRouter catalogue.
+
+system_prompt_file = "config/prompts/system.txt"
+
+[params]
+temperature = 0.0
+max_tokens = 700
+seed = 7
+repetitions = 1
+
+[[models]]
+id = "google/gemini-4-neon"
+label = "Gemini 4 Neon"
+kind = "large_commercial"
+vendor = "Google"
+region = "USA"
+
+# The OpenRouter catalogue lists this model as open weights (Hugging Face id
+# mistralai/Mistral-Large-4-1T-A52B), so it is classified by that and not by its size.
+[[models]]
+id = "mistralai/mistral-large-4-0"
+label = "Mistral Large 4"
+kind = "open_weights"
+vendor = "Mistral AI"
+region = "Europe"
+
+[[models]]
+id = "qwen/qwen4-35b-a3b"
+label = "Qwen4 35B A3B"
+kind = "open_weights"
+vendor = "Alibaba"
+region = "China"
+
+# The two small models are also listed as open weights; they are grouped by size.
+[[models]]
+id = "mistralai/mistral-small-2603"
+label = "Mistral Small 4"
+kind = "small"
+vendor = "Mistral AI"
+region = "Europe"
+
+[[models]]
+id = "meta-llama/llama-3.2-3b-instruct"
+label = "Llama 3.2 3B Instruct"
+kind = "small"
+vendor = "Meta"
+region = "USA"
+
+# The judge comes from a vendor with no evaluated model, so it never grades its own
+# family. The OpenRouter catalogue does not list `temperature` among the parameters this
+# model supports, so the value below may not be applied by the provider.
+[judge]
+model = "anthropic/claude-sonnet-5.5"
+prompt_version = "v2"
+temperature = 0.0
+max_tokens = 500

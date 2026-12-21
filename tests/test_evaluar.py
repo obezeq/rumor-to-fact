@@ -12,6 +12,7 @@ from typing import Any
 import pytest
 
 from rumor_to_fact.domain import CASE_COLUMNS, RESULT_COLUMNS, Grade, ResultRow
+from rumor_to_fact.llm.base import ChatRequest
 from rumor_to_fact.llm.fake import FakeChatClient
 from rumor_to_fact.settings import Settings, repo_root
 from rumor_to_fact.storage.results import read_results, write_results
@@ -308,6 +309,32 @@ def test_a_failing_model_is_recorded_and_the_run_finishes(
     assert exit_code == 0
     assert {row.respuesta for row in read_results(workspace.out)} == {"[ERROR: empty response]"}
     assert "10 failed" in capsys.readouterr().out
+
+
+def test_grades_saved_while_the_models_answer_are_not_overwritten(
+    evaluar: ModuleType, workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def grade_everything_then_answer(request: ChatRequest) -> str:
+        rows = read_results(workspace.out)
+        write_results(
+            workspace.out, [row.model_copy(update={"correccion": Grade.CORRECT}) for row in rows]
+        )
+        return "Una respuesta."
+
+    monkeypatch.setattr(
+        evaluar, "build_client", lambda settings, **options: FakeChatClient("Una respuesta.")
+    )
+    evaluar.main(workspace.args())
+    monkeypatch.setattr(
+        evaluar,
+        "build_client",
+        lambda settings, **options: FakeChatClient(grade_everything_then_answer),
+    )
+
+    exit_code = evaluar.main(workspace.args())
+
+    assert exit_code == 0
+    assert {row.correccion for row in read_results(workspace.out)} == {Grade.CORRECT}
 
 
 def test_the_results_file_keeps_the_required_header(

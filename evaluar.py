@@ -56,12 +56,13 @@ def main(argv: list[str] | None = None) -> int:
         config = select_models(load_config(args.config), args.models)
         system_prompt = config.system_prompt_file.read_text(encoding="utf-8").strip()
 
-        # 2. The test cases, and the results already on disk (they may hold grades).
+        # 2. The test cases. The results already on disk are read once now, so a damaged
+        #    file stops the run before any API call is paid for.
         cases = read_cases(args.cases)
         if not cases:
             print(f"{args.cases} holds no test cases yet (only the header): nothing to run.")
             return 0
-        existing = read_results(paths.results)
+        read_results(paths.results)
 
         # 3. The chat client: OpenRouter behind a disk cache, or an offline placeholder.
         client = build_client(settings, dry_run=args.dry_run, use_cache=not args.no_cache)
@@ -81,11 +82,11 @@ def main(argv: list[str] | None = None) -> int:
             on_progress=show_progress,
         )
 
-        # 5. Merge into the results on disk: an unchanged answer keeps its grades and a
-        #    failed call never replaces a stored answer. If a graded answer did change,
-        #    the previous file is copied aside before it is overwritten (and a warning
-        #    is printed in the summary).
-        outcome = merge_run(existing, fresh)
+        # 5. Merge into the results on disk, read again so grades saved while the models
+        #    were answering are kept: an unchanged answer keeps its grades and a failed
+        #    call never replaces a stored answer. If a graded answer did change, the
+        #    previous file is copied aside first and the summary prints a warning.
+        outcome = merge_run(read_results(paths.results), fresh)
         if outcome.cleared_grades:
             backup_results(paths.results, paths.backup(run_id))
         write_results(paths.results, outcome.rows)

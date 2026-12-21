@@ -10,6 +10,7 @@ from typer.testing import CliRunner
 from rumor_to_fact.cli import run as run_module
 from rumor_to_fact.cli.app import app
 from rumor_to_fact.domain import CASE_COLUMNS, Grade
+from rumor_to_fact.llm.base import ChatRequest
 from rumor_to_fact.llm.fake import FakeChatClient
 from rumor_to_fact.settings import Settings, repo_root
 from rumor_to_fact.storage.results import read_results, write_results
@@ -160,6 +161,32 @@ def test_a_failed_call_does_not_replace_a_stored_answer(
     assert workspace.out.read_bytes() == before
     assert "20 calls, 20 failed" in result.output
     assert "20 failed call(s) did not replace" in result.output
+
+
+def test_grades_saved_while_the_models_answer_are_not_overwritten(
+    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def grade_everything_then_answer(request: ChatRequest) -> str:
+        rows = read_results(workspace.out)
+        write_results(
+            workspace.out, [row.model_copy(update={"correccion": Grade.CORRECT}) for row in rows]
+        )
+        return "Una respuesta."
+
+    monkeypatch.setattr(
+        run_module, "build_client", lambda settings, **options: FakeChatClient("Una respuesta.")
+    )
+    runner.invoke(app, workspace.args())
+    monkeypatch.setattr(
+        run_module,
+        "build_client",
+        lambda settings, **options: FakeChatClient(grade_everything_then_answer),
+    )
+
+    result = runner.invoke(app, workspace.args())
+
+    assert result.exit_code == 0
+    assert {row.correccion for row in read_results(workspace.out)} == {Grade.CORRECT}
 
 
 def test_a_cases_file_with_only_the_header_is_not_an_error(workspace: Workspace) -> None:

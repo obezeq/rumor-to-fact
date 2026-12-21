@@ -88,7 +88,8 @@ def run(
         if not loaded:
             typer.echo(f"{cases_file} holds no test cases yet (only the header): nothing to run.")
             return
-        existing = read_results(paths.results)
+        # Read once now so a damaged results file stops the run before any API call.
+        read_results(paths.results)
         client = build_client(settings, dry_run=dry_run, use_cache=not no_cache)
 
         run_id = new_run_id()
@@ -97,7 +98,8 @@ def run(
             loaded, selected, client, system_prompt, run_id, raw_log, workers
         )
 
-        outcome = merge_run(existing, fresh)
+        # Read again: grades saved while the models were answering must not be lost.
+        outcome = merge_run(read_results(paths.results), fresh)
         if outcome.cleared_grades:
             backup_results(paths.results, paths.backup(run_id))
         write_results(paths.results, outcome.rows)

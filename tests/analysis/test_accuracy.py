@@ -98,7 +98,7 @@ def test_the_judge_grades_are_scored_on_request() -> None:
     assert judge.lenient_score == pytest.approx(0.5)
 
 
-def test_error_responses_count_as_incorrect_and_are_reported_separately() -> None:
+def test_failed_calls_are_left_out_of_the_scores_and_reported_separately() -> None:
     rows = [
         row(1, C),
         row(2, None, respuesta="[ERROR: HTTP 500 after 4 attempts]"),
@@ -107,14 +107,37 @@ def test_error_responses_count_as_incorrect_and_are_reported_separately() -> Non
 
     (result,) = accuracy_by_model(rows)
 
-    assert (result.graded, result.correct, result.incorrect, result.errors) == (3, 1, 2, 2)
-    assert result.strict_accuracy == pytest.approx(1 / 3)
+    assert (result.answers, result.graded, result.errors) == (1, 1, 2)
+    assert (result.correct, result.incorrect) == (1, 0)
+    assert result.strict_accuracy == 1.0
+    assert result.complete
 
 
-def test_an_error_response_is_incorrect_whatever_grade_it_was_given() -> None:
-    (result,) = accuracy_by_model([row(1, C, respuesta="[ERROR: timeout]")])
+def test_a_failed_call_has_no_grade_whatever_its_grade_columns_hold() -> None:
+    failed = row(1, C, I, respuesta="[ERROR: timeout]")
 
-    assert (result.correct, result.incorrect, result.errors) == (0, 1, 1)
+    (result,) = accuracy_by_model([failed])
+
+    assert (result.answers, result.graded, result.correct, result.errors) == (0, 0, 0, 1)
+    assert result.strict_accuracy is None
+    assert effective_grade(failed, "human") is None
+    assert effective_grade(failed, "judge") is None
+
+
+def test_dry_run_placeholders_are_not_answers() -> None:
+    rows = [row(1, C, respuesta="[DRY RUN] No request was sent to the model."), row(2, I)]
+
+    (result,) = accuracy_by_model(rows)
+
+    assert (result.answers, result.graded, result.incorrect, result.errors) == (1, 1, 1, 0)
+
+
+def test_a_model_is_complete_only_when_every_answer_has_a_grade() -> None:
+    (partly,) = accuracy_by_model([row(1, C), row(2)])
+    (empty,) = accuracy_by_model([row(1, respuesta="[ERROR: timeout]")])
+
+    assert not partly.complete
+    assert not empty.complete
 
 
 def test_partial_credit_is_configurable() -> None:

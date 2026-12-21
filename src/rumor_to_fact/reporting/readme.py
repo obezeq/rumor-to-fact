@@ -87,8 +87,9 @@ def _models_block(config: EvaluationConfig) -> str:
         f"{table}\n\n"
         f"Shared by every evaluated model: temperature {params.temperature}, "
         f"max_tokens {params.max_tokens}, seed {seed}, repetitions {params.repetitions}.\n\n"
-        f"Judge: `{judge.model}` (prompt version {judge.prompt_version}, "
-        f"temperature {judge.temperature}, max_tokens {judge.max_tokens})."
+        f"Judge, as configured: `{judge.model}` (prompt version {judge.prompt_version}, "
+        f"temperature {judge.temperature} requested, which the provider may ignore, "
+        f"max_tokens {judge.max_tokens})."
     )
 
 
@@ -125,16 +126,19 @@ def _accuracy_block(rows: list[ResultRow], config: EvaluationConfig) -> str:
         f"{table}\n\n"
         f"Accuracy counts only {labels[0]}; the lenient score also gives {PARTIAL_CREDIT:g} "
         f"points to {labels[1]}. C / P / I are the counts of {labels[0]}, {labels[1]} and "
-        f"{labels[2]}. A failed call counts as {labels[2]} for both graders."
+        f"{labels[2]}. A percentage is shown only when every answer of the model has a "
+        "grade, so that all models are scored on the same cases. A failed call is not an "
+        "answer: it is left out of the percentages and counted under Failed calls."
     )
 
 
 def _score_cells(score: ModelAccuracy) -> list[str]:
+    """Return the cells of one grader; the percentages only once the grading is complete."""
     return [
         f"{score.graded} of {score.answers}",
         f"{score.correct} / {score.partial} / {score.incorrect}",
-        percent(score.strict_accuracy),
-        percent(score.lenient_score),
+        percent(score.strict_accuracy if score.complete else None),
+        percent(score.lenient_score if score.complete else None),
     ]
 
 

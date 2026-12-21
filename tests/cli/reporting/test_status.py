@@ -45,8 +45,8 @@ def test_the_checklist_shows_real_counts(project: Path, write_cases: Callable[..
     assert result.output.splitlines() == [
         "- [x] Cases written: 15 of 15 to 20",
         "- [ ] Responses collected: 2 of 30 (1 failed call)",
-        "- [ ] Human grades: 2 of 3",
-        "- [ ] Judge grades: 1 of 3",
+        "- [ ] Human grades: 1 of 2",
+        "- [ ] Judge grades: 0 of 2",
     ]
 
 

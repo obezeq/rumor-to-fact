@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="banner-title banner-desc">
   <title id="banner-title">rumor-to-fact</title>
-  <desc id="banner-desc">rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb form habría dimitido is typed out, with the caption: reported, not confirmed.</desc>
+  <desc id="banner-desc">rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb forms habría dimitido, estaría negociando and habrían encontrado are typed out one after another, with the caption: reported, not confirmed.</desc>
   <style>
   /* Colours: dark theme. No scripts, no external fonts or images: GitHub serves this file as an image. */
   .paper { fill: #1B2148; }
@@ -14,26 +14,56 @@
   .subject { font-size: 29px; fill: #EEE9D0; }
   .method { font-size: 20px; fill: #A7ABCB; }
 
-  /* One 12 s loop: the verb form stays on the sheet, is cleared and is typed again.
-     Frame 0 is the finished line, so a renderer that shows a single frame, or a reader
-     who prefers reduced motion, still sees a complete picture. */
+  /* One 20 s loop: three reportative verb forms are typed in turn on the same line. Each
+     form stays on the sheet, the line is cleared, and the next form is typed. The forms
+     swap while the line is blank, so two forms are never visible together.
+     Frame 0 is the first form, finished, so a renderer that shows a single frame, or a
+     reader who prefers reduced motion, still sees a complete picture.
+     One character is 33.6px wide: 15 characters are 504px and 18 characters are 604.8px. */
+  .form-2, .form-3 { opacity: 0; }
   @keyframes type {
-    0% { transform: translateX(504px); }
-    70% { transform: translateX(504px); }
-    70.5% { transform: translateX(0px); }
-    76% { transform: translateX(0px); animation-timing-function: steps(15, end); }
-    92% { transform: translateX(504px); }
+    0% { transform: translateX(504px); animation-timing-function: step-end; }
+    20% { transform: translateX(0px); animation-timing-function: step-end; }
+    23% { transform: translateX(0px); animation-timing-function: steps(18, end); }
+    32% { transform: translateX(604.8px); animation-timing-function: step-end; }
+    52% { transform: translateX(0px); animation-timing-function: step-end; }
+    55% { transform: translateX(0px); animation-timing-function: steps(18, end); }
+    64% { transform: translateX(604.8px); animation-timing-function: step-end; }
+    84% { transform: translateX(0px); animation-timing-function: step-end; }
+    87% { transform: translateX(0px); animation-timing-function: steps(15, end); }
+    94.5% { transform: translateX(504px); animation-timing-function: step-end; }
     100% { transform: translateX(504px); }
+  }
+  @keyframes form-1 {
+    0% { opacity: 1; }
+    21.5% { opacity: 0; }
+    85.5% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+  @keyframes form-2 {
+    0% { opacity: 0; }
+    21.5% { opacity: 1; }
+    53.5% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes form-3 {
+    0% { opacity: 0; }
+    53.5% { opacity: 1; }
+    85.5% { opacity: 0; }
+    100% { opacity: 0; }
   }
   @keyframes blink {
     0% { opacity: 1; }
     60% { opacity: 0; }
     100% { opacity: 1; }
   }
-  .carriage { animation: type 12s linear infinite; }
+  .carriage { animation: type 20s linear infinite; }
+  .form-1 { animation: form-1 20s step-end infinite; }
+  .form-2 { animation: form-2 20s step-end infinite; }
+  .form-3 { animation: form-3 20s step-end infinite; }
   .cursor { animation: blink 1.2s steps(1, end) infinite; }
   @media (prefers-reduced-motion: reduce) {
-    .carriage, .cursor { animation: none; }
+    .carriage, .cursor, .form-1, .form-2, .form-3 { animation: none; }
   }
   </style>
   <defs>
@@ -47,9 +77,11 @@
   <g mask="url(#feed-holes)">
     <rect class="paper" width="1280" height="400" rx="10"/>
     <text class="title" x="96" y="88">rumor-to-fact</text>
-    <text class="wire" x="96" y="206" textLength="504" lengthAdjust="spacing">habría dimitido</text>
+    <text class="wire form-1" x="96" y="206" textLength="504" lengthAdjust="spacing">habría dimitido</text>
+    <text class="wire form-2" x="96" y="206" textLength="604.8" lengthAdjust="spacing" opacity="0">estaría negociando</text>
+    <text class="wire form-3" x="96" y="206" textLength="604.8" lengthAdjust="spacing" opacity="0">habrían encontrado</text>
     <g class="carriage" transform="translate(504 0)">
-      <rect class="blank" x="96" y="154" width="560" height="64"/>
+      <rect class="blank" x="96" y="154" width="640" height="64"/>
       <rect class="cursor" x="104" y="164" width="22" height="50"/>
     </g>
     <text class="gloss" x="96" y="244">reported, not confirmed</text>

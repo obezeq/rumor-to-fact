@@ -32,6 +32,37 @@ def variant(project: Path, name: str, judges: list[Grade | None]) -> str:
 
 
 def test_the_variants_are_scored_and_the_winner_is_named(project: Path) -> None:
+    write_results(project / "resultados.csv", rows([C, P, I, C] * 3, [None] * 12))
+    v1 = variant(project, "v1", [C, I, I, I] * 3)
+    v2 = variant(project, "v2", [C, P, I, C] * 3)
+
+    result = runner.invoke(app, ["ab-judge", "--variant", v1, "--variant", v2])
+
+    assert result.exit_code == 0
+    assert "| Variant | Coverage | Compared | Agreement | Kappa |" in result.output
+    assert "| v1 | 100.0% | 12 | 50.0% | 0.27 |" in result.output
+    assert "| v2 | 100.0% | 12 | 100.0% | 1.00 |" in result.output
+    assert "Winner: v2" in result.output
+    assert "Answers the variants graded differently: 6" in result.output
+    assert "| 2 | vendor/large | parcialmente correcta | incorrecta | parcialmente correcta |" in (
+        result.output
+    )
+    assert "| 4 | vendor/large | correcta | incorrecta | correcta |" in result.output
+
+
+def test_a_variant_that_left_answers_ungraded_cannot_win(project: Path) -> None:
+    write_results(project / "resultados.csv", rows([C, I] * 6, [None] * 12))
+    v1 = variant(project, "v1", [C, C] * 6)
+    v2 = variant(project, "v2", [C, I] * 5 + [None, None])
+
+    result = runner.invoke(app, ["ab-judge", "--variant", v1, "--variant", v2])
+
+    assert result.exit_code == 0
+    assert "| v2 | 83.3% | 10 | 100.0% | 1.00 |" in result.output
+    assert "No winner: the variants did not grade the same answers" in result.output
+
+
+def test_too_few_common_answers_have_no_winner(project: Path) -> None:
     write_results(project / "resultados.csv", rows([C, P, I, C], [None] * 4))
     v1 = variant(project, "v1", [C, I, I, I])
     v2 = variant(project, "v2", [C, P, I, C])
@@ -39,20 +70,13 @@ def test_the_variants_are_scored_and_the_winner_is_named(project: Path) -> None:
     result = runner.invoke(app, ["ab-judge", "--variant", v1, "--variant", v2])
 
     assert result.exit_code == 0
-    assert "| v1 | 4 | 50.0% | 0.27 |" in result.output
-    assert "| v2 | 4 | 100.0% | 1.00 |" in result.output
-    assert "Winner: v2" in result.output
-    assert "Answers the variants graded differently: 2" in result.output
-    assert "| 2 | vendor/large | parcialmente correcta | incorrecta | parcialmente correcta |" in (
-        result.output
-    )
-    assert "| 4 | vendor/large | correcta | incorrecta | correcta |" in result.output
+    assert "No winner: only 4 answers were graded" in result.output
 
 
 def test_a_tie_has_no_winner(project: Path) -> None:
-    write_results(project / "resultados.csv", rows([C, I], [None, None]))
-    v1 = variant(project, "v1", [C, I])
-    v2 = variant(project, "v2", [C, I])
+    write_results(project / "resultados.csv", rows([C, I] * 5, [None] * 10))
+    v1 = variant(project, "v1", [C, I] * 5)
+    v2 = variant(project, "v2", [C, I] * 5)
 
     result = runner.invoke(app, ["ab-judge", "--variant", v1, "--variant", v2])
 
@@ -88,7 +112,7 @@ def test_another_main_results_file_can_be_given(project: Path) -> None:
     result = runner.invoke(app, ["ab-judge", "--results", str(main), "--variant", v1])
 
     assert result.exit_code == 0
-    assert "| v1 | 2 | 50.0% | 0.00 |" in result.output
+    assert "| v1 | 100.0% | 2 | 50.0% | 0.00 |" in result.output
 
 
 def test_a_variant_must_be_given(project: Path) -> None:

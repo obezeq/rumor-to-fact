@@ -1,11 +1,12 @@
 """A/B test of judge prompt versions against the human grades."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from rumor_to_fact.analysis.agreement import agreement
-from rumor_to_fact.domain import Grade, ResultRow
+from rumor_to_fact.domain import Grade, ResultRow, RowKey
 
-type _RowKey = tuple[int, str, int]
+MIN_COMMON_ROWS = 10
 
 
 @dataclass(frozen=True)
@@ -14,15 +15,18 @@ class VariantScore:
 
     Attributes:
         name: The variant name, for example ``v1``.
-        n: Rows graded by both the human grader and this variant.
+        n: Rows graded by the human grader and by every variant: the same rows for all.
         raw_agreement: Share of those rows with the same grade; None when ``n`` is 0.
         kappa: Cohen's kappa against the human grades; None when it is undefined.
+        coverage: Share of the rows the human graded for which this variant produced a
+            grade; None when the human graded none.
     """
 
     name: str
     n: int
     raw_agreement: float | None
     kappa: float | None
+    coverage: float | None = None
 
 
 @dataclass(frozen=True)
@@ -45,22 +49,30 @@ def compare_judge_variants(
     ``human_rows`` and the judge grade from the variant; a variant row about a different
     answer text is left out.
 
+    Every variant is scored on the same rows: those the human graded and every variant
+    graded. A variant that fails to produce a grade for a row therefore cannot improve
+    its score by dropping that row; the failure shows in its ``coverage`` instead.
+
     Args:
         human_rows: The main results, holding the human grades.
         variant_rows: The results judged with each prompt version, by variant name.
     """
+    gradable = [row for row in human_rows if row.correccion is not None]
+    grades = {name: _judge_grades(human_rows, rows) for name, rows in variant_rows.items()}
+    common = [row for row in gradable if all(row.key in graded for graded in grades.values())]
     scores: list[VariantScore] = []
-    for name, rows in variant_rows.items():
-        grades = _judge_grades(human_rows, rows)
+    for name, graded in grades.items():
         report = agreement(
-            [
-                row.model_copy(update={"correccion_juez": grades.get(_key(row))})
-                for row in human_rows
-            ]
+            [row.model_copy(update={"correccion_juez": graded[row.key]}) for row in common]
         )
+        covered = sum(row.key in graded for row in gradable)
         scores.append(
             VariantScore(
-                name=name, n=report.n, raw_agreement=report.raw_agreement, kappa=report.kappa
+                name=name,
+                n=report.n,
+                raw_agreement=report.raw_agreement,
+                kappa=report.kappa,
+                coverage=covered / len(gradable) if gradable else None,
             )
         )
     return scores
@@ -69,21 +81,37 @@ def compare_judge_variants(
 def pick_winner(scores: list[VariantScore]) -> VariantScore | None:
     """Return the variant that matches the human grades best, or None when there is none.
 
-    Variants are ranked by kappa, then by raw agreement. An undefined kappa ranks as 1:
-    with compared rows it only happens when both graders gave one single label to every
-    row, which is perfect agreement. There is no winner without compared rows or when
-    the best two variants tie.
+    Variants are ranked by kappa, then by raw agreement. When the kappa of a variant is
+    undefined, raw agreement alone ranks them all. See ``no_winner_reason`` for the cases
+    without a winner.
     """
-    ranked = sorted(
-        (score for score in scores if score.raw_agreement is not None),
-        key=_rank,
-        reverse=True,
-    )
-    if not ranked:
+    if no_winner_reason(scores) is not None:
         return None
-    if len(ranked) > 1 and _rank(ranked[0]) == _rank(ranked[1]):
-        return None
-    return ranked[0]
+    return max(scores, key=_ranking(scores))
+
+
+def no_winner_reason(scores: list[VariantScore]) -> str | None:
+    """Say why no variant can be called the winner, or None when one can.
+
+    There is no winner without compared rows, on fewer than ``MIN_COMMON_ROWS`` of them
+    (the statistics would be noise), when the variants did not grade the same answers (a
+    variant must not be rewarded for failing to produce grades), or on a tie.
+    """
+    compared = [score for score in scores if score.raw_agreement is not None]
+    if not compared:
+        return "no answer was graded by the author and by every variant"
+    if compared[0].n < MIN_COMMON_ROWS:
+        return (
+            f"only {compared[0].n} answers were graded by the author and by every variant, "
+            f"and at least {MIN_COMMON_ROWS} are needed"
+        )
+    if len({score.coverage for score in scores}) > 1:
+        return "the variants did not grade the same answers (see Coverage)"
+    rank = _ranking(compared)
+    best, *others = sorted(compared, key=rank, reverse=True)
+    if others and rank(best) == rank(others[0]):
+        return "the best variants tie"
+    return None
 
 
 def variant_differences(
@@ -98,7 +126,7 @@ def variant_differences(
     }
     differences: list[VariantDifference] = []
     for row in human_rows:
-        grades = {name: grades.get(_key(row)) for name, grades in grades_by_variant.items()}
+        grades = {name: grades.get(row.key) for name, grades in grades_by_variant.items()}
         if len({grade for grade in grades.values() if grade is not None}) > 1:
             differences.append(
                 VariantDifference(
@@ -112,21 +140,23 @@ def variant_differences(
     return differences
 
 
-def _key(row: ResultRow) -> _RowKey:
-    return (row.id, row.modelo, row.repeticion)
-
-
 def _judge_grades(
     human_rows: list[ResultRow], variant_rows: list[ResultRow]
-) -> dict[_RowKey, Grade]:
-    answers = {_key(row): row.respuesta for row in human_rows}
+) -> dict[RowKey, Grade]:
+    answers = {row.key: row.respuesta for row in human_rows}
     return {
-        _key(row): row.correccion_juez
+        row.key: row.correccion_juez
         for row in variant_rows
-        if row.correccion_juez is not None and answers.get(_key(row)) == row.respuesta
+        if row.correccion_juez is not None and answers.get(row.key) == row.respuesta
     }
 
 
-def _rank(score: VariantScore) -> tuple[float, float]:
-    kappa = 1.0 if score.kappa is None else score.kappa
-    return (kappa, score.raw_agreement or 0.0)
+def _ranking(scores: list[VariantScore]) -> Callable[[VariantScore], tuple[float, float]]:
+    """Return the sort key for these scores: kappa first, unless a kappa is undefined."""
+    with_kappa = all(score.kappa is not None for score in scores)
+
+    def rank(score: VariantScore) -> tuple[float, float]:
+        agreement_share = score.raw_agreement or 0.0
+        return (score.kappa or 0.0, agreement_share) if with_kappa else (agreement_share, 0.0)
+
+    return rank

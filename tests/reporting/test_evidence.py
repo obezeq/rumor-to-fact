@@ -134,6 +134,74 @@ def test_usage_fields_are_found_when_the_record_nests_them(data: Path) -> None:
     )
 
 
+def test_the_layout_written_by_the_runner_is_understood(data: Path) -> None:
+    model = {
+        "id": "vendor/large",
+        "label": "Large",
+        "kind": "large_commercial",
+        "vendor": "Vendor",
+        "region": "USA",
+    }
+    manifest = {
+        "run_id": "run-1",
+        "created_at": "2026-12-21T02:00:00+00:00",
+        "dry_run": False,
+        "system_prompt": "Responde en español.",
+        "params": {"temperature": 0.0, "max_tokens": 700, "seed": 7, "repetitions": 1},
+        "models": [model],
+        "cases": {"file": "casos.csv", "sha256": "0" * 64, "count": 2},
+        "calls": {"total": 2, "errors": 1},
+        "raw_log": "run-1.jsonl",
+    }
+    (data / "runs" / "run-1.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (data / "runs" / "run-1.resultados-before.csv").write_text("id\n", encoding="utf-8")
+    request = {"model": "vendor/large", "temperature": 0.0, "max_tokens": 700, "seed": 7}
+    answered = {
+        "run_id": "run-1",
+        "timestamp": "2026-12-21T02:00:01+00:00",
+        "model": "vendor/large",
+        "case_id": 1,
+        "repetition": 1,
+        "request": request,
+        "response_text": "respuesta",
+        "error": None,
+        "served_model": "vendor/large-20261201",
+        "provider": "Provider",
+        "usage": {"prompt_tokens": 11, "completion_tokens": 22, "cost_usd": 0.003},
+        "latency_ms": 900,
+        "cached": False,
+        "response": {"usage": {"prompt_tokens": 999, "completion_tokens": 999}},
+    }
+    failed = {
+        "run_id": "run-1",
+        "timestamp": "2026-12-21T02:00:02+00:00",
+        "model": "vendor/large",
+        "case_id": 2,
+        "repetition": 1,
+        "request": request,
+        "response_text": None,
+        "error": "HTTP 500 after 4 attempts",
+    }
+    write_raw(data, "run-1", [answered, failed])
+
+    (run,) = summarize(data)
+
+    assert run.date == "2026-12-21T02:00:00+00:00"
+    assert run.models == ("vendor/large",)
+    assert run.parameters["max_tokens"] == "700"
+    assert run.usage == (
+        ModelUsage(
+            model="vendor/large",
+            calls=2,
+            errors=1,
+            cached=0,
+            prompt_tokens=11,
+            completion_tokens=22,
+            cost_usd=0.003,
+        ),
+    )
+
+
 def test_the_shallowest_field_wins_over_a_nested_one(data: Path) -> None:
     record = call("vendor/large", prompt_tokens=7, raw={"usage": {"prompt_tokens": 999}})
     write_raw(data, "run-1", [record])

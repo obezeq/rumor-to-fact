@@ -1,91 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="banner-title banner-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="banner-title">
   <title id="banner-title">rumor-to-fact</title>
-  <desc id="banner-desc">rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb forms habría dimitido, estaría negociando and habrían encontrado are typed out one after another, with the caption: reported, not confirmed.</desc>
   <style>
-  /* Colours: dark theme. No scripts, no external fonts or images: GitHub serves this file as an image. */
-  .paper { fill: #1B2148; }
-  .wire, .title { font-family: "Courier New", Courier, "Liberation Mono", "Nimbus Mono PS", "DejaVu Sans Mono", monospace; }
-  .title { font-size: 40px; font-weight: 700; fill: #EEE9D0; }
-  .wire { font-size: 56px; fill: #EEE9D0; }
-  .blank { fill: #1B2148; }
-  .cursor { fill: #F3DC66; }
-  .gloss, .subject, .method { font-family: Georgia, "Times New Roman", "Liberation Serif", "DejaVu Serif", serif; }
-  .gloss { font-size: 18px; font-style: italic; fill: #A7ABCB; }
-  .subject { font-size: 29px; fill: #EEE9D0; }
-  .method { font-size: 20px; fill: #A7ABCB; }
+  /* Colours: dark theme. No scripts, no external fonts or images: GitHub serves this file as an image.
+     Each word has a fixed textLength, so a fallback font cannot change the layout. */
+  .panel, .veil { fill: #10363A; }
+  .word { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif; font-size: 196px; font-weight: 700; stroke-width: 4.5; stroke-linejoin: round; }
+  .open { fill: none; stroke: #E9F2EE; stroke-linecap: round; stroke-dasharray: 0.5 11.5; }
+  .solid { fill: #E9F2EE; stroke: #E9F2EE; }
+  .mark-line { fill: none; stroke: #FF7B5C; }
+  .mark-fill { fill: #FF7B5C; stroke: #FF7B5C; }
+  .to { font-family: Georgia, "Times New Roman", "Liberation Serif", "Nimbus Roman", serif; font-size: 58px; font-style: italic; fill: #FF7B5C; }
 
-  /* One 20 s loop: three reportative verb forms are typed in turn on the same line. Each
-     form stays on the sheet, the line is cleared, and the next form is typed. The forms
-     swap while the line is blank, so two forms are never visible together.
-     Frame 0 is the first form, finished, so a renderer that shows a single frame, or a
-     reader who prefers reduced motion, still sees a complete picture.
-     One character is 33.6px wide: 15 characters are 504px and 18 characters are 604.8px. */
-  .form-2, .form-3 { opacity: 0; }
-  @keyframes type {
-    0% { transform: translateX(504px); animation-timing-function: step-end; }
-    20% { transform: translateX(0px); animation-timing-function: step-end; }
-    23% { transform: translateX(0px); animation-timing-function: steps(18, end); }
-    32% { transform: translateX(604.8px); animation-timing-function: step-end; }
-    52% { transform: translateX(0px); animation-timing-function: step-end; }
-    55% { transform: translateX(0px); animation-timing-function: steps(18, end); }
-    64% { transform: translateX(604.8px); animation-timing-function: step-end; }
-    84% { transform: translateX(0px); animation-timing-function: step-end; }
-    87% { transform: translateX(0px); animation-timing-function: steps(15, end); }
-    94.5% { transform: translateX(504px); animation-timing-function: step-end; }
-    100% { transform: translateX(504px); }
+  /* One 9 s loop. Frame 0 is the finished picture, so a renderer that shows a single frame,
+     or a reader who prefers reduced motion, sees all of it: "rumor" is an open outline of
+     dots and "fact" is a solid word.
+     In the loop the fill of "fact" fades, so both words are open. Then a soft window travels
+     from left to right. Inside the window the dots of "rumor" close into a solid line, and
+     when the window reaches "fact" the word fills again behind it.
+     The window is a static mask on a group that moves, and the content of the group moves
+     back by the same amount, so nothing inside a mask is animated. The veil is a rectangle
+     in the colour of the panel that hides the fill of "fact" ahead of the window. */
+  .veil, .window { transform: translateX(1184px); }
+  .window-content { transform: translateX(-1184px); }
+  @keyframes crawl {
+    to { stroke-dashoffset: -36; }
   }
-  @keyframes form-1 {
-    0% { opacity: 1; }
-    21.5% { opacity: 0; }
-    85.5% { opacity: 1; }
-    100% { opacity: 1; }
+  @keyframes fade {
+    0%, 6% { opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+    17% { opacity: 0; animation-timing-function: step-end; }
+    20.5%, 100% { opacity: 1; }
   }
-  @keyframes form-2 {
-    0% { opacity: 0; }
-    21.5% { opacity: 1; }
-    53.5% { opacity: 0; }
-    100% { opacity: 0; }
+  @keyframes travel {
+    0%, 20% { transform: translateX(1184px); animation-timing-function: step-end; }
+    20.01% { transform: translateX(-292px); animation-timing-function: cubic-bezier(0.35, 0.25, 0.55, 1); }
+    80%, 100% { transform: translateX(1184px); }
   }
-  @keyframes form-3 {
-    0% { opacity: 0; }
-    53.5% { opacity: 1; }
-    85.5% { opacity: 0; }
-    100% { opacity: 0; }
+  @keyframes travel-back {
+    0%, 20% { transform: translateX(-1184px); animation-timing-function: step-end; }
+    20.01% { transform: translateX(292px); animation-timing-function: cubic-bezier(0.35, 0.25, 0.55, 1); }
+    80%, 100% { transform: translateX(-1184px); }
   }
-  @keyframes blink {
-    0% { opacity: 1; }
-    60% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-  .carriage { animation: type 20s linear infinite; }
-  .form-1 { animation: form-1 20s step-end infinite; }
-  .form-2 { animation: form-2 20s step-end infinite; }
-  .form-3 { animation: form-3 20s step-end infinite; }
-  .cursor { animation: blink 1.2s steps(1, end) infinite; }
+  .open { animation: crawl 9s linear infinite; }
+  .fact-fill { animation: fade 9s linear infinite; }
+  .veil, .window { animation: travel 9s linear infinite; }
+  .window-content { animation: travel-back 9s linear infinite; }
   @media (prefers-reduced-motion: reduce) {
-    .carriage, .cursor, .form-1, .form-2, .form-3 { animation: none; }
+    .open, .fact-fill, .veil, .window, .window-content { animation: none; }
   }
   </style>
   <defs>
-    <mask id="feed-holes">
-      <rect width="1280" height="400" fill="#fff"/>
-      <g fill="#000">
-        <circle cx="32" cy="24" r="7"/><circle cx="1248" cy="24" r="7"/><circle cx="32" cy="68" r="7"/><circle cx="1248" cy="68" r="7"/><circle cx="32" cy="112" r="7"/><circle cx="1248" cy="112" r="7"/><circle cx="32" cy="156" r="7"/><circle cx="1248" cy="156" r="7"/><circle cx="32" cy="200" r="7"/><circle cx="1248" cy="200" r="7"/><circle cx="32" cy="244" r="7"/><circle cx="1248" cy="244" r="7"/><circle cx="32" cy="288" r="7"/><circle cx="1248" cy="288" r="7"/><circle cx="32" cy="332" r="7"/><circle cx="1248" cy="332" r="7"/><circle cx="32" cy="376" r="7"/><circle cx="1248" cy="376" r="7"/>
-      </g>
+    <linearGradient id="window-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.9" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="window" maskUnits="userSpaceOnUse" x="0" y="40" width="400" height="320">
+      <rect x="0" y="40" width="400" height="320" fill="url(#window-fade)"/>
     </mask>
   </defs>
-  <g mask="url(#feed-holes)">
-    <rect class="paper" width="1280" height="400" rx="10"/>
-    <text class="title" x="96" y="88">rumor-to-fact</text>
-    <text class="wire form-1" x="96" y="206" textLength="504" lengthAdjust="spacing">habría dimitido</text>
-    <text class="wire form-2" x="96" y="206" textLength="604.8" lengthAdjust="spacing" opacity="0">estaría negociando</text>
-    <text class="wire form-3" x="96" y="206" textLength="604.8" lengthAdjust="spacing" opacity="0">habrían encontrado</text>
-    <g class="carriage" transform="translate(504 0)">
-      <rect class="blank" x="96" y="154" width="640" height="64"/>
-      <rect class="cursor" x="104" y="164" width="22" height="50"/>
+  <rect class="panel" width="1280" height="400" rx="18"/>
+  <text class="word solid fact-fill" x="819" y="262" textLength="348" lengthAdjust="spacingAndGlyphs">fact</text>
+  <rect class="veil" x="344" y="60" width="1700" height="280"/>
+  <text class="to" x="723" y="228" textLength="52" lengthAdjust="spacingAndGlyphs">to</text>
+  <text class="word open" x="113" y="262" textLength="566" lengthAdjust="spacingAndGlyphs">rumor</text>
+  <text class="word open" x="819" y="262" textLength="348" lengthAdjust="spacingAndGlyphs">fact</text>
+  <g class="window" mask="url(#window)">
+    <g class="window-content">
+      <text class="word mark-line" x="113" y="262" textLength="566" lengthAdjust="spacingAndGlyphs">rumor</text>
+      <text class="word mark-fill" x="819" y="262" textLength="348" lengthAdjust="spacingAndGlyphs">fact</text>
     </g>
-    <text class="gloss" x="96" y="244">reported, not confirmed</text>
-    <text class="subject" x="96" y="318">An evaluation of the Spanish reportative conditional</text>
-    <text class="method" x="96" y="352">Hand-written test cases, several language models, a human grader and an LLM judge.</text>
   </g>
 </svg>

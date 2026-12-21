@@ -74,7 +74,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   response is stored anywhere.
 - A relative `--config` path is relative to the current directory in every command.
 - The demo fixtures and the test strings are about an unrelated toy task, and the banner
-  shows only the verb form.
+  shows only the project name: "rumor" as an open outline of dots and "fact" as a solid word.
 - The README, the rubric traceability table and the reproducibility guide describe the state
   after the live smoke run: the model ids and the shared parameters are checked against the
   real API, the AI tools disclosure names the smoke run, the claims index and how the

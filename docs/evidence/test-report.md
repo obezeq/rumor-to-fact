@@ -4,6 +4,8 @@
 - Commit: `bca685b` on the branch `test/live-smoke`, the commit before this file was added.
   This file and `quality-gates.md` contain no code, so they do not change the result.
 - Environment: Python 3.12.3, pytest 9.2.0, Linux, one process (no parallel runner).
+- Re-run on `main` on the same day, after the smoke run was merged: the same 704 tests
+  passed with the same coverage.
 - Network: the tests never reach the network and never read the real `.env`; see
   [`tests/README.md`](../../tests/README.md).
 

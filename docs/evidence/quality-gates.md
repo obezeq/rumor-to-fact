@@ -3,6 +3,8 @@
 - Date: 2026-12-21.
 - Commit: `bca685b` on the branch `test/live-smoke`, the commit before this file was added.
 - Tools: ruff 0.17.8, mypy 2.5.0 (strict mode, pydantic plugin), Python 3.12.3, uv 0.12.18.
+- Re-run on `main` on the same day, after the smoke run was merged: every gate passed again,
+  with 124 formatted files, 49 source files, 704 tests and a coverage of 99.96 %.
 
 Every gate passed. The test suite is the fourth gate; its output is in
 [`test-report.md`](test-report.md).

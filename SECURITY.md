@@ -10,14 +10,17 @@ The only secret this project uses is an OpenRouter API key.
 - **How the code holds it.** The key is loaded into a `SecretStr`, so it does not appear in
   a repr, a dump or an error message. It is sent only in the authorisation header of requests
   to the OpenRouter API.
-- **What is written to disk.** The raw logs under `data/raw/` are committed as evidence, so
-  they are scrubbed before each line is written: the value of any credential field (such as
-  `Authorization` or `api_key`) and any text shaped like an OpenRouter key is replaced by
-  `[REDACTED]`. Run manifests, cache files and test fixtures never contain the key.
+- **What is written to disk.** Every API response is redacted as soon as it arrives: the
+  configured key and any text shaped like an OpenRouter key are replaced by `[REDACTED]`
+  before the response reaches the cache, the raw log or `resultados.csv`. The raw logs under
+  `data/raw/` are committed as evidence, so they are scrubbed once more before each line is
+  written, together with the value of any credential field (such as `Authorization` or
+  `api_key`). Run manifests and test fixtures never contain the key.
 - **What is sent to the provider.** The prompts, the test cases and, for the judge, the
   answers to grade. Nothing else. The optional attribution headers (`HTTP_REFERER`, `APP_TITLE`) are absent unless they are set
   on purpose in `.env`.
-- **Tests.** The test suite never touches the network and needs no key.
+- **Tests.** The test suite never touches the network and needs no key: a shared fixture
+  blanks the key and blocks socket connections for every test.
 - **Commits.** The pre-commit hooks include a private-key detector. It is a safety net, not
   a guarantee: check `git diff --staged` before committing.
 

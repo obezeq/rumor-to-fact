@@ -18,7 +18,7 @@ REQUEST = ChatRequest(
     model="vendor/model",
     messages=(
         ChatMessage(role="system", content="Responde en español."),
-        ChatMessage(role="user", content="¿Qué habría pasado?"),
+        ChatMessage(role="user", content="¿Qué color es éste?"),
     ),
     temperature=0.0,
     max_tokens=700,
@@ -127,10 +127,10 @@ def test_sends_the_request_as_the_documented_payload(
         "model": "vendor/model",
         "messages": [
             {"role": "system", "content": "Responde en español."},
-            {"role": "user", "content": "¿Qué habría pasado?"},
+            {"role": "user", "content": "¿Qué color es éste?"},
         ],
         "temperature": 0.0,
-        "max_completion_tokens": 700,
+        "max_tokens": 700,
         "seed": 7,
     }
 
@@ -464,3 +464,109 @@ def test_is_usable_wherever_a_chat_client_is_expected(route: respx.Route) -> Non
     client: ChatClient = OpenRouterClient(settings())
 
     assert client.complete(REQUEST).text == "Una respuesta."
+
+
+def test_asks_the_provider_to_honour_every_parameter_when_required(
+    client: OpenRouterClient, route: respx.Route
+) -> None:
+    route.mock(return_value=httpx.Response(200, json=completion()))
+
+    client.complete(REQUEST.model_copy(update={"require_parameters": True}))
+
+    assert sent_json(route)["provider"] == {"require_parameters": True}
+
+
+def test_sends_no_provider_preferences_by_default(
+    client: OpenRouterClient, route: respx.Route
+) -> None:
+    route.mock(return_value=httpx.Response(200, json=completion()))
+
+    client.complete(REQUEST)
+
+    assert "provider" not in sent_json(route)
+    assert "reasoning" not in sent_json(route)
+
+
+def test_sends_the_reasoning_effort_when_one_is_set(
+    client: OpenRouterClient, route: respx.Route
+) -> None:
+    route.mock(return_value=httpx.Response(200, json=completion()))
+
+    client.complete(REQUEST.model_copy(update={"reasoning_effort": "low"}))
+
+    assert sent_json(route)["reasoning"] == {"effort": "low"}
+
+
+def test_carries_the_finish_reason(client: OpenRouterClient, route: respx.Route) -> None:
+    body = completion("Una respuesta cortada")
+    body["choices"][0]["finish_reason"] = "length"
+    route.mock(return_value=httpx.Response(200, json=body))
+
+    assert client.complete(REQUEST).finish_reason == "length"
+
+
+def test_a_missing_finish_reason_is_none(client: OpenRouterClient, route: respx.Route) -> None:
+    body = completion()
+    del body["choices"][0]["finish_reason"]
+    route.mock(return_value=httpx.Response(200, json=body))
+
+    assert client.complete(REQUEST).finish_reason is None
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [httpx.DecodingError("bad gzip"), httpx.TooManyRedirects("loop")],
+)
+def test_any_other_http_failure_is_retried_and_then_reported(
+    client: OpenRouterClient, route: respx.Route, failure: Exception
+) -> None:
+    route.mock(side_effect=failure)
+
+    with pytest.raises(LLMError, match=type(failure).__name__):
+        client.complete(REQUEST)
+
+    assert route.call_count == MAX_ATTEMPTS
+
+
+def test_an_invalid_url_is_reported_at_once(route: respx.Route, sleeps: Sleeps) -> None:
+    route.mock(side_effect=httpx.InvalidURL("no host"))
+    client = OpenRouterClient(settings(), sleep=sleeps)
+
+    with pytest.raises(LLMError, match="invalid URL"):
+        client.complete(REQUEST)
+
+    assert sleeps.waits == []
+
+
+def test_a_rejection_carries_its_http_status(client: OpenRouterClient, route: respx.Route) -> None:
+    route.mock(return_value=httpx.Response(400, json=api_error(400, "bad response_format")))
+
+    with pytest.raises(LLMError) as raised:
+        client.complete(REQUEST)
+
+    assert raised.value.status == 400
+
+
+def test_a_failure_after_retries_carries_its_last_status(
+    client: OpenRouterClient, route: respx.Route
+) -> None:
+    route.mock(return_value=httpx.Response(429, json=api_error(429, "slow down")))
+
+    with pytest.raises(LLMError) as raised:
+        client.complete(REQUEST)
+
+    assert raised.value.status == 429
+
+
+def test_a_key_echoed_by_the_api_never_reaches_the_result(
+    client: OpenRouterClient, route: respx.Route
+) -> None:
+    echoed = f"Tu clave es {FAKE_KEY} y también sk-or-v1-abcdef0123456789."
+    route.mock(return_value=httpx.Response(200, json=completion(echoed, note=f"key={FAKE_KEY}")))
+
+    result = client.complete(REQUEST)
+
+    assert result.text == "Tu clave es [REDACTED] y también [REDACTED]."
+    dumped = result.model_dump_json()
+    assert FAKE_KEY not in dumped
+    assert "sk-or-" not in dumped

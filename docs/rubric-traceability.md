@@ -21,13 +21,13 @@ own work. Update a row by hand when the part it describes is finished.
 | Criterion | Indicator (5 points each) | What the top mark requires | Where | Status |
 |---|---|---|---|---|
 | 3b | Design of the evaluation | 15 to 20 own cases of varied difficulty, with expected answers and precise criteria, published as a public Hugging Face dataset with a complete card | `casos.csv`, `ficha-dataset.md`, README Step 2 and Step 6; checked by `rtf validate` | Author pending (validator and card template: Tooling ready) |
-| 3b | Justification of the role of the linguist | Justifies, with examples from the own evaluation, why designing cases and criteria needs linguistic knowledge | README Step 1, Step 2 and Part 3 | Author pending |
+| 3b | Justification of the role of the linguist | Justifies, with examples from the own evaluation, why designing cases and criteria needs linguistic knowledge | README Step 2, the last line of its author box (justification with examples from the own cases and criteria) | Author pending |
 | 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | `evaluar.py`, `config/evaluation.toml`, `resultados.csv`, README Step 3 and Step 4 | Author pending (run, blind grading, judge and agreement: Tooling ready) |
 | 3c | Analysis of the results | Accuracy per model, the most interesting failures explained, patterns, assessment of the judge, comparison with the leaderboards | README Step 5 | Author pending (accuracy table: Tooling ready) |
 | 3e | Collaboration strategies | Sources of the collaboration report verified; the three strategies analysed critically with primary sources; a reasoned assessment that includes the opposing arguments | README Step 8 (report A) and Step 9 | Author pending |
-| 3e | Reflection on collaboration | Relates to the own experience what each profile contributes and why they need to collaborate | README Part 3 | Author pending |
-| 3f | Verification of the report | At least eight cited claims of the training report verified, with a summary of correct, inexact and non-existent citations | README Step 8 (report B) | Author pending |
-| 3f | Contrast with real sources | The report contrasted with at least five real job offers and two real study plans; the training and skills described | README Step 10 | Author pending |
+| 3e | Reflection on collaboration | Relates to the own experience what each profile contributes and why they need to collaborate | README Part 3, "What each profile contributes and why they need to collaborate" | Author pending |
+| 3f | Verification of the report | At least eight cited claims of the training report verified, with a summary of correct, inexact and non-existent citations | README Step 8, the verification table and the summary table of report B | Author pending |
+| 3f | Contrast with real sources | The report contrasted with at least five real job offers and two real study plans; the training and skills described | README Step 10: the two tables, the comparison box and "Training and skills of a researcher in natural language processing" | Author pending |
 
 ## Requirements of the assignment
 
@@ -43,7 +43,7 @@ own work. Update a row by hand when the part it describes is finished.
 
 | # | Requirement | Where | Status |
 |---|---|---|---|
-| 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Done (the reportative conditional) |
+| 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Author pending (the document names the reportative conditional; to be confirmed by the author as their own choice) |
 | 1.2 | Explain why it was chosen and what is expected to happen | README Step 1 | Author pending |
 | 2.1 | Between 15 and 20 test cases in `casos.csv` | `casos.csv`; checked by `rtf validate` | Author pending (the file holds only the header row) |
 | 2.2 | Columns `id`, `entrada`, `respuesta_esperada`, `criterio`, `fenomeno`, the last one identical in every row | `casos.csv` header; `storage/cases.py` rejects any other header | Tooling ready |
@@ -100,5 +100,5 @@ own work. Update a row by hand when the part it describes is finished.
 
 | # | Requirement | Where | Status |
 |---|---|---|---|
-| A1 | Declare the use of coding agents for `evaluar.py` or for formatting tables | README, section "AI tools disclosure" | Done for the tooling; the rest of the disclosure is Author pending |
+| A1 | Declare the use of coding agents for `evaluar.py` or for formatting tables | README, section "AI tools disclosure" | Tooling ready (every AI-written part is listed); the author's confirmation is Author pending |
 | A2 | The phenomenon, the cases, the criteria, the human grading, the source verification and the analysis are the author's own work | Every "To be written by the author" box in the README | Author pending |

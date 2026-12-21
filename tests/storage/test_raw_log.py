@@ -4,7 +4,8 @@ from typing import Any
 
 import pytest
 
-from rumor_to_fact.storage.raw_log import REDACTED, RawLog
+from rumor_to_fact.redaction import REDACTED
+from rumor_to_fact.storage.raw_log import RawLog
 
 
 def read_records(path: Path) -> list[dict[str, Any]]:
@@ -42,12 +43,12 @@ def test_never_overwrites_what_is_already_logged(tmp_path: Path) -> None:
 
 def test_keeps_spanish_text_readable_and_every_record_on_one_line(tmp_path: Path) -> None:
     path = tmp_path / "run.jsonl"
-    text = "«Habría dimitido», según la cadena.\nSegunda línea\u2028tercera"
+    text = "«Canción añeja», dijo el niño.\nSegunda línea\u2028tercera"
 
     RawLog(path).append({"text": text})
 
     raw = path.read_text(encoding="utf-8")
-    assert "«Habría dimitido», según la cadena." in raw
+    assert "«Canción añeja», dijo el niño." in raw
     assert len(raw.splitlines()) == 1
     assert read_records(path) == [{"text": text}]
 

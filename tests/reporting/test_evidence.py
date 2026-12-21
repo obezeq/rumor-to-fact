@@ -84,9 +84,9 @@ def test_a_run_is_summarised_from_its_manifest_and_its_raw_log(data: Path) -> No
             calls=2,
             errors=0,
             cached=1,
-            prompt_tokens=200,
-            completion_tokens=100,
-            cost_usd=pytest.approx(0.002),
+            prompt_tokens=100,
+            completion_tokens=50,
+            cost_usd=pytest.approx(0.001),
         ),
         ModelUsage(
             model="other/small",
@@ -99,8 +99,37 @@ def test_a_run_is_summarised_from_its_manifest_and_its_raw_log(data: Path) -> No
         ),
     )
     assert (run.calls, run.errors, run.cached) == (3, 0, 1)
-    assert (run.prompt_tokens, run.completion_tokens) == (300, 150)
-    assert run.cost_usd == pytest.approx(0.003)
+    assert (run.prompt_tokens, run.completion_tokens) == (200, 100)
+    assert run.cost_usd == pytest.approx(0.002)
+
+
+def test_a_run_served_from_the_cache_reports_no_tokens_and_no_cost(data: Path) -> None:
+    write_manifest(data, "run-2")
+    write_raw(data, "run-2", [call("vendor/large", cached=True) for _ in range(10)])
+
+    (run,) = summarize(data)
+
+    assert (run.calls, run.cached) == (10, 10)
+    assert (run.prompt_tokens, run.completion_tokens, run.cost_usd) == (0, 0, None)
+
+
+def test_a_judge_run_is_summarised_like_any_other_run(data: Path) -> None:
+    manifest = {
+        "run_id": "run-3",
+        "kind": "judge",
+        "created_at": "2026-12-21T02:00:00+00:00",
+        "models": ["third/judge"],
+        "params": {"prompt_version": "v2", "temperature": 0.0, "max_tokens": 500},
+    }
+    (data / "runs" / "judge-run-3.json").write_text(json.dumps(manifest), encoding="utf-8")
+    write_raw(data, "judge-run-3", [call("third/judge", answer_model="vendor/large")])
+
+    (run,) = summarize(data)
+
+    assert run.run_id == "judge-run-3"
+    assert run.models == ("third/judge",)
+    assert run.parameters["prompt_version"] == "v2"
+    assert [usage.model for usage in run.usage] == ["third/judge"]
 
 
 def test_usage_fields_are_found_when_the_record_nests_them(data: Path) -> None:
@@ -361,12 +390,12 @@ def test_render_run_shows_the_totals_and_the_usage_per_model(data: Path) -> None
         "- Models: `vendor/large`, `other/small`\n"
         "- Parameters: temperature=0.0, max_tokens=700, seed=7, repetitions=1\n"
         "- Calls: 3 (1 failed, 1 served from the cache)\n"
-        "- Tokens: 1,300 prompt, 100 completion\n"
-        "- Cost: 0.0020 USD\n"
+        "- Tokens: 100 prompt, 50 completion (calls served from the cache are not counted)\n"
+        "- Cost: 0.0010 USD\n"
         "\n"
         "| Model | Calls | Failed | Cached | Prompt tokens | Completion tokens | Cost (USD) |\n"
         "| --- | --- | --- | --- | --- | --- | --- |\n"
-        "| `vendor/large` | 1 | 0 | 1 | 1,200 | 50 | 0.0010 |\n"
+        "| `vendor/large` | 1 | 0 | 1 | 0 | 0 | n/a |\n"
         "| `other/small` | 2 | 1 | 0 | 100 | 50 | 0.0010 |\n"
     )
 

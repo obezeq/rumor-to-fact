@@ -35,6 +35,20 @@ Suggested attribution:
   rumor-to-fact, by obezeq, licensed under CC BY 4.0.
   https://github.com/obezeq/rumor-to-fact
 
+Other data in this repository:
+
+  - resultados.csv: the author's grades and justifications (the columns
+    correccion and justificacion) are licensed under CC BY 4.0 like the test
+    cases. The model answers (respuesta) and the judge's grades and reasons
+    (correccion_juez, justificacion_juez) are outputs of third-party language
+    models, redistributed here as evidence of the evaluation; the author
+    claims no rights over them beyond those of the compilation.
+  - data/raw/ and data/runs/: raw API responses and run manifests, kept as
+    evidence under the same terms as the model answers above.
+  - docs/research/: the two deep-research reports are output of a third-party
+    AI tool, kept unchanged so that their citations can be verified. They are
+    not the author's writing and are not licensed as such.
+
 Not covered by this notice:
 
   - the source code, which is under the MIT License (see LICENSE);

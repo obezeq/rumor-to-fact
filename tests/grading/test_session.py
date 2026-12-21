@@ -272,14 +272,28 @@ def test_graded_answers_are_shown_again_only_when_asked() -> None:
     assert graded[1].correccion is None
 
 
-def test_an_error_answer_is_offered_like_any_other_so_no_row_stays_ungraded() -> None:
-    rows = [make_row(1, respuesta="[ERROR: empty response]"), make_row(2)]
-    script = Script("i", "El modelo no respondió.", "c", "")
+def test_a_failed_call_is_not_offered_and_the_grader_is_told_how_many_were_skipped() -> None:
+    failure = "[ERROR: OpenRouter rejected the request (HTTP 404: hidden/model-slug not found)]"
+    rows = [make_row(1, respuesta=failure), make_row(2)]
+    script = Script("c", "")
 
     graded = grade(script, rows, CASES)
 
-    assert [row.correccion for row in graded] == [Grade.INCORRECT, Grade.CORRECT]
-    assert "[ERROR: empty response]" in script.screen
+    assert [row.correccion for row in graded] == [None, Grade.CORRECT]
+    assert "model-slug" not in script.screen
+    assert "Failed calls skipped: 1 (there is no answer to grade)." in script.shown
+    assert script.shown[-1] == "Graded this session: 1. Left to grade: 0."
+
+
+def test_only_failed_calls_means_nothing_to_grade() -> None:
+    script = Script()
+
+    grade(script, [make_row(1, respuesta="[ERROR: timeout]")], CASES)
+
+    assert script.shown == [
+        "Failed calls skipped: 1 (there is no answer to grade).",
+        "Nothing to grade: every answer that can be graded already has a grade.",
+    ]
 
 
 def test_answers_without_a_case_are_not_offered() -> None:

@@ -9,7 +9,7 @@ def make_request() -> ChatRequest:
         model="vendor/model",
         messages=(
             ChatMessage(role="system", content="Eres un asistente útil."),
-            ChatMessage(role="user", content="Traduce: «habría dimitido»"),
+            ChatMessage(role="user", content="Escribe: «canción añeja»"),
         ),
         temperature=0.0,
         max_tokens=700,
@@ -69,4 +69,4 @@ def test_any_object_with_a_matching_complete_method_is_a_chat_client() -> None:
 
     client: ChatClient = Echo()
 
-    assert client.complete(make_request()).text == "Traduce: «habría dimitido»"
+    assert client.complete(make_request()).text == "Escribe: «canción añeja»"

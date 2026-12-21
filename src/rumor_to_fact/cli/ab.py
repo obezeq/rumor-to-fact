@@ -9,6 +9,7 @@ from rumor_to_fact.analysis.ab import (
     VariantDifference,
     VariantScore,
     compare_judge_variants,
+    no_winner_reason,
     pick_winner,
     variant_differences,
 )
@@ -46,9 +47,10 @@ def ab_judge(
     typer.echo(_scores_table(scores))
     winner = pick_winner(scores)
     typer.echo(
-        f"\nWinner: {winner.name} (closest to the human grades by Cohen's kappa)."
+        f"\nWinner: {winner.name} (closest to the human grades on the answers every "
+        "variant graded)."
         if winner
-        else "\nNo winner: the best variants tie."
+        else f"\nNo winner: {no_winner_reason(scores)}."
     )
     differences = variant_differences(human_rows, variant_rows)
     typer.echo(f"\nAnswers the variants graded differently: {len(differences)}")
@@ -77,9 +79,15 @@ def _existing(name: str, path: Path) -> Path:
 
 def _scores_table(scores: list[VariantScore]) -> str:
     return markdown_table(
-        ["Variant", "Compared", "Agreement", "Kappa"],
+        ["Variant", "Coverage", "Compared", "Agreement", "Kappa"],
         [
-            [score.name, score.n, percent(score.raw_agreement), decimal(score.kappa)]
+            [
+                score.name,
+                percent(score.coverage),
+                score.n,
+                percent(score.raw_agreement),
+                decimal(score.kappa),
+            ]
             for score in scores
         ],
     )

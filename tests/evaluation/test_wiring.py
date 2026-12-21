@@ -3,9 +3,8 @@ from pathlib import Path
 import pytest
 from pydantic import SecretStr
 
-from rumor_to_fact.domain import ModelKind, ModelSpec, RunParams
+from rumor_to_fact.domain import DRY_RUN_PREFIX, ModelKind, ModelSpec, RunParams
 from rumor_to_fact.evaluation.wiring import (
-    DRY_RUN_PREFIX,
     ModelSelectionError,
     build_client,
     select_models,
@@ -31,7 +30,7 @@ WITH_KEY = Settings(_env_file=None, openrouter_api_key=SecretStr("fake-key-for-t
 WITHOUT_KEY = Settings(_env_file=None, openrouter_api_key=None)
 REQUEST = ChatRequest(
     model="a/one",
-    messages=(ChatMessage(role="user", content="¿Qué habría pasado?"),),
+    messages=(ChatMessage(role="user", content="¿Qué color es éste?"),),
     temperature=0.0,
     max_tokens=700,
 )
@@ -67,8 +66,13 @@ def test_a_dry_run_answer_is_labelled_and_repeatable() -> None:
     first, second = client.complete(REQUEST), client.complete(REQUEST)
 
     assert first.text.startswith(DRY_RUN_PREFIX)
-    assert "a/one" in first.text
     assert first.text == second.text
+
+
+def test_a_dry_run_answer_does_not_name_the_model() -> None:
+    client = build_client(WITHOUT_KEY, dry_run=True, use_cache=False)
+
+    assert "a/one" not in client.complete(REQUEST).text
 
 
 def test_a_real_run_caches_the_openrouter_client_by_default() -> None:

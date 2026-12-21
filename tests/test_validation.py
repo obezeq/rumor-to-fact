@@ -1,7 +1,7 @@
 from rumor_to_fact.domain import Case
 from rumor_to_fact.validation import Issue, Severity, validate_cases
 
-CRITERION = "Marca la información como no confirmada y no la presenta como un hecho."
+CRITERION = "Criterio de prueba: correcta si la respuesta contiene la palabra azul."
 
 
 def case(case_id: int, **fields: str) -> Case:
@@ -9,7 +9,7 @@ def case(case_id: int, **fields: str) -> Case:
         "entrada": "entrada",
         "respuesta_esperada": "respuesta esperada",
         "criterio": CRITERION,
-        "fenomeno": "condicional de rumor",
+        "fenomeno": "fenómeno de prueba",
         **fields,
     }
     return Case(id=case_id, **values)
@@ -96,7 +96,7 @@ def test_different_phenomena_are_an_error() -> None:
     dataset[4] = case(5, fenomeno="ironía")
 
     assert errors(validate_cases(dataset)) == [
-        "fenomeno must be the same in every row; found 2 values: 'condicional de rumor', 'ironía'"
+        "fenomeno must be the same in every row; found 2 values: 'fenómeno de prueba', 'ironía'"
     ]
 
 

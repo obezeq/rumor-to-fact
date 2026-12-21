@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from rumor_to_fact.domain import Grade, ResultRow
-from rumor_to_fact.grading.store import HUMAN_COLUMNS, JUDGE_COLUMNS, save_columns
+from rumor_to_fact.grading.store import HUMAN_COLUMNS, JUDGE_COLUMNS, ColumnSaver, save_columns
 from rumor_to_fact.storage.results import read_results, write_results
 
 
@@ -101,10 +101,41 @@ def test_the_file_decides_which_rows_exist(tmp_path: Path) -> None:
 
 def test_text_with_commas_quotes_and_accents_survives_the_save(tmp_path: Path) -> None:
     path = tmp_path / "resultados.csv"
-    answer = 'Sí, «habría» dicho "algo",\nen dos líneas'
+    answer = 'Sí, «canción» dijo "algo",\nen dos líneas'
     write_results(path, [make_row(respuesta=answer)])
     before = path.read_bytes()
 
     save_columns(path, [make_row(respuesta=answer)], HUMAN_COLUMNS)
 
     assert path.read_bytes() == before
+
+
+def test_a_saver_writes_every_few_rows_and_the_rest_when_flushed(tmp_path: Path) -> None:
+    path = tmp_path / "resultados.csv"
+    write_results(path, [make_row(1), make_row(2), make_row(3)])
+    saver = ColumnSaver(path, JUDGE_COLUMNS, every=2)
+
+    saver.add(make_row(1, correccion_juez=Grade.CORRECT))
+    assert [row.correccion_juez for row in read_results(path)] == [None, None, None]
+    saver.add(make_row(2, correccion_juez=Grade.PARTIAL))
+    assert [row.correccion_juez for row in read_results(path)] == [
+        Grade.CORRECT,
+        Grade.PARTIAL,
+        None,
+    ]
+    saver.add(make_row(3, correccion_juez=Grade.INCORRECT))
+    saver.flush()
+
+    assert read_results(path)[2].correccion_juez is Grade.INCORRECT
+
+
+def test_saving_leaves_no_temporary_file_behind(tmp_path: Path) -> None:
+    path = tmp_path / "resultados.csv"
+    write_results(path, [make_row(1)])
+
+    save_columns(path, [make_row(1, correccion=Grade.CORRECT)], HUMAN_COLUMNS)
+
+    assert sorted(item.name for item in tmp_path.iterdir()) == [
+        "resultados.csv",
+        "resultados.csv.lock",
+    ]

@@ -81,7 +81,7 @@ def test_responses_are_done_when_every_call_has_an_answer() -> None:
 
 
 def test_failed_calls_are_not_collected_responses() -> None:
-    rows = [row(1, "vendor/model-1"), row(1, "vendor/model-2", respuesta="[ERROR] HTTP 500")]
+    rows = [row(1, "vendor/model-1"), row(1, "vendor/model-2", respuesta="[ERROR: HTTP 500]")]
 
     item = progress(cases(1), rows, config(models=2))[1]
 
@@ -113,11 +113,54 @@ def test_grades_are_done_when_every_row_is_graded() -> None:
 
 
 def test_a_failed_call_needs_no_grade() -> None:
-    rows = [row(1, human=Grade.CORRECT), row(2, respuesta="[ERROR] timeout")]
+    rows = [row(1, human=Grade.CORRECT), row(2, respuesta="[ERROR: timeout]")]
 
     item = progress(cases(2), rows, config(models=1))[2]
 
-    assert item == ProgressItem(label="Human grades", detail="2 of 2", done=True)
+    assert item == ProgressItem(label="Human grades", detail="1 of 1", done=True)
+
+
+def test_rows_of_a_model_or_a_case_that_is_gone_are_not_collected_responses() -> None:
+    rows = [
+        row(1, "vendor/model-1"),
+        row(1, "removed/model"),
+        row(99, "vendor/model-2"),
+    ]
+
+    item = progress(cases(1), rows, config(models=2))[1]
+
+    assert item == ProgressItem(
+        label="Responses collected",
+        detail="1 of 2 (2 rows not in the current config)",
+        done=False,
+    )
+
+
+def test_a_repetition_beyond_the_configured_ones_is_not_a_collected_response() -> None:
+    extra = row(1).model_copy(update={"repeticion": 2})
+
+    item = progress(cases(1), [row(1), extra], config(models=1))[1]
+
+    assert item.detail == "1 of 1 (1 row not in the current config)"
+    assert item.done
+
+
+def test_dry_run_placeholders_are_not_collected_responses_and_need_no_grade() -> None:
+    placeholder = "[DRY RUN] No request was sent to the model."
+    rows = [row(1, respuesta=placeholder), row(2, respuesta=placeholder)]
+
+    items = progress(cases(2), rows, config(models=1))
+
+    assert items[1] == ProgressItem(
+        label="Responses collected", detail="0 of 2 (2 dry-run placeholders)", done=False
+    )
+    assert items[2] == ProgressItem(label="Human grades", detail="0 of 0", done=False)
+
+
+def test_a_row_that_names_its_model_by_label_is_a_collected_response() -> None:
+    item = progress(cases(1), [row(1, "Model 1")], config(models=1))[1]
+
+    assert item == ProgressItem(label="Responses collected", detail="1 of 1", done=True)
 
 
 def test_the_checklist_marks_done_and_pending_items() -> None:

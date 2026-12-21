@@ -2,9 +2,9 @@
 license: cc-by-4.0
 language:
   - es
+# author: adjust task_categories to the task types of your cases
 task_categories:
   - text-generation
-  - translation
 size_categories:
   - n<1K
 pretty_name: "rumor-to-fact: the Spanish reportative conditional"
@@ -21,7 +21,9 @@ configs:
 > **This file is a template.** It is the dataset card (`README.md` of the dataset) to publish
 > on Hugging Face together with `casos.csv`. The metadata block above and the sections on the
 > file format are ready. The four sections that the assignment requires are reserved for the
-> author and are marked "To be written by the author". Remove this notice when publishing.
+> author and are marked "To be written by the author". Before publishing, remove this notice
+> and every "To be written by the author" box (Hugging Face does not render these boxes), and
+> replace `<hf-username>` in the loading example.
 
 A small evaluation set of hand-written test cases about the Spanish reportative conditional
 (*condicional de rumor*). It is the dataset of the project

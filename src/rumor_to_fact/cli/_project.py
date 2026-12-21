@@ -1,4 +1,4 @@
-"""Shared by the reporting commands: default file locations, loading and clean failures."""
+"""Shared by the commands: default file locations, loading and clean failures."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,6 +15,7 @@ from rumor_to_fact.storage.table import TableFileError
 
 CASES_FILE = "casos.csv"
 RESULTS_FILE = "resultados.csv"
+DATA_DIR = "data"
 
 CasesOption = Annotated[
     Path | None,
@@ -56,7 +57,7 @@ def load_cases(path: Path | None) -> list[Case]:
     """Read the cases, exiting with a clear message when the file is unreadable."""
     try:
         return read_cases(path or at_root(CASES_FILE))
-    except TableFileError as error:
+    except (TableFileError, OSError) as error:
         fail(str(error))
 
 
@@ -64,14 +65,23 @@ def load_results(path: Path | None) -> list[ResultRow]:
     """Read the results, exiting with a clear message when the file is unreadable."""
     try:
         return read_results(path or at_root(RESULTS_FILE))
-    except TableFileError as error:
+    except (TableFileError, OSError) as error:
+        fail(str(error))
+
+
+def load_evaluation_config(path: Path | None) -> EvaluationConfig:
+    """Read the config, exiting with a clear message when it is missing or invalid.
+
+    A path given on the command line is relative to the current directory, like every
+    other path option; without one the config of the repository is read.
+    """
+    try:
+        return load_config(path)
+    except ConfigError as error:
         fail(str(error))
 
 
 def load_project(cases: Path | None, results: Path | None, config: Path | None) -> Project:
     """Read the cases, the results and the config, exiting cleanly on an unreadable file."""
-    try:
-        loaded_config = load_config(config.resolve()) if config else load_config()
-    except ConfigError as error:
-        fail(str(error))
+    loaded_config = load_evaluation_config(config)
     return Project(cases=load_cases(cases), rows=load_results(results), config=loaded_config)

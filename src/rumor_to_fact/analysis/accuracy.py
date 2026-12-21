@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Literal
 
-from rumor_to_fact.domain import Grade, ResultRow, is_error_answer
+from rumor_to_fact.domain import Grade, ResultRow, is_error_answer, is_model_answer
 
 PARTIAL_CREDIT = 0.5
 
@@ -17,13 +17,15 @@ class ModelAccuracy:
     Attributes:
         model: The model as written in the ``modelo`` column.
         kind: The model kind as written in the ``tipo_modelo`` column.
-        answers: Every row of the model, graded or not.
-        graded: Rows that have a grade, plus the failed calls.
-        correct: Rows graded ``correcta``.
-        partial: Rows graded ``parcialmente correcta``.
-        incorrect: Rows graded ``incorrecta``, including the failed calls.
-        errors: Failed calls (answers that start with the error marker).
-        strict_accuracy: Share of graded rows that are ``correcta``; None without grades.
+        answers: Rows that hold an answer the model wrote, graded or not. Failed calls
+            and dry-run placeholders are not answers.
+        graded: Answers that have a grade.
+        correct: Answers graded ``correcta``.
+        partial: Answers graded ``parcialmente correcta``.
+        incorrect: Answers graded ``incorrecta``.
+        errors: Failed calls (rows that hold the error marker).
+        strict_accuracy: Share of graded answers that are ``correcta``; None without
+            grades.
         lenient_score: Like the strict accuracy, with partial credit for
             ``parcialmente correcta``; None without grades.
     """
@@ -39,14 +41,21 @@ class ModelAccuracy:
     strict_accuracy: float | None
     lenient_score: float | None
 
+    @property
+    def complete(self) -> bool:
+        """Whether every answer has a grade, so the scores cover the same cases for all."""
+        return 0 < self.answers == self.graded
+
 
 def effective_grade(row: ResultRow, source: GradeSource) -> Grade | None:
-    """Return the grade that counts for a row, or None when it is still ungraded.
+    """Return the grade that counts for a row, or None when there is none.
 
-    A failed call is incorrect whatever its grade columns hold: the model gave no answer.
+    A failed call or a placeholder has no grade whatever its grade columns hold: the
+    model gave no answer, so there is nothing a grade could describe. A provider error
+    says nothing about how the model handles the language.
     """
-    if is_error_answer(row.respuesta):
-        return Grade.INCORRECT
+    if not is_model_answer(row.respuesta):
+        return None
     return row.correccion if source == "human" else row.correccion_juez
 
 
@@ -84,7 +93,7 @@ def _score(
     return ModelAccuracy(
         model=model,
         kind=rows[0].tipo_modelo,
-        answers=len(rows),
+        answers=sum(is_model_answer(row.respuesta) for row in rows),
         graded=graded,
         correct=correct,
         partial=partial,

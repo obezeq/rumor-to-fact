@@ -187,10 +187,21 @@ def test_the_models_block_lists_the_config() -> None:
         "| Small | `other/small` | Small | Other | Europe |\n"
         "\n"
         "Shared by every evaluated model: temperature 0.0, max_tokens 700, seed 7, "
-        "repetitions 1.\n"
+        "repetitions 1, reasoning effort not set (each model uses its default), "
+        "require_parameters true.\n"
         "\n"
-        "Judge: `third/judge` (prompt version v2, temperature 0.0, max_tokens 500)."
+        "Judge, as configured: `third/judge` (prompt version v2, temperature 0.0 requested, "
+        "which the provider may ignore, max_tokens 500)."
     )
+
+
+def test_the_models_block_names_a_shared_reasoning_effort() -> None:
+    params = RunParams(reasoning_effort="low", require_parameters=False)
+    configured = config().model_copy(update={"params": params})
+
+    models = build_readme_blocks([], [], configured)["models"]
+
+    assert "reasoning effort low, require_parameters false." in models
 
 
 def test_the_models_block_says_when_there_is_no_seed() -> None:
@@ -204,7 +215,7 @@ def test_the_accuracy_block_puts_human_and_judge_side_by_side() -> None:
         row(1, SMALL, C, C),
         row(2, SMALL, P, I),
         row(3, SMALL, I, I),
-        row(4, SMALL, None, None, respuesta="[ERROR] HTTP 500"),
+        row(4, SMALL, None, None, respuesta="[ERROR: HTTP 500]"),
         row(1, LARGE, C, None),
         row(2, LARGE, None, None),
     ]
@@ -216,15 +227,17 @@ def test_the_accuracy_block_puts_human_and_judge_side_by_side() -> None:
         "| Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |"
     )
     assert lines[2] == (
-        "| Large | Large commercial | 1 of 2 | 1 / 0 / 0 | 100.0% | 100.0% "
+        "| Large | Large commercial | 1 of 2 | 1 / 0 / 0 | n/a | n/a "
         "| 0 of 2 | 0 / 0 / 0 | n/a | n/a | 0 |"
     )
     assert lines[3] == (
-        "| Small | Small | 4 of 4 | 1 / 1 / 2 | 25.0% | 37.5% "
-        "| 4 of 4 | 1 / 0 / 3 | 25.0% | 25.0% | 1 |"
+        "| Small | Small | 3 of 3 | 1 / 1 / 1 | 33.3% | 50.0% "
+        "| 3 of 3 | 1 / 0 / 2 | 33.3% | 33.3% | 1 |"
     )
     assert len(lines) == 6
     assert "0.5 points" in lines[5]
+    assert "only when every answer of the model has a grade" in lines[5]
+    assert "A failed call is not an answer" in lines[5]
 
 
 def test_the_accuracy_block_handles_a_single_model() -> None:

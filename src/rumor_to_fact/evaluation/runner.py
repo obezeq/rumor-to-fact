@@ -8,13 +8,16 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from rumor_to_fact.domain import ERROR_MARKER, Case, ModelSpec, ResultRow
+from rumor_to_fact.domain import Case, ModelSpec, ResultRow, error_answer
 from rumor_to_fact.llm.base import ChatClient, ChatMessage, ChatRequest, ChatResult, LLMError
 from rumor_to_fact.settings import EvaluationConfig
 from rumor_to_fact.storage.raw_log import RawLog
 
 MAX_WORKERS = 4
 EMPTY_RESPONSE = "empty response"
+TRUNCATED = "truncated at max_tokens"
+
+_CUT_AT_THE_LIMIT = "length"
 
 
 @dataclass(frozen=True)
@@ -28,7 +31,7 @@ class _Call:
 
 
 class _Recorder:
-    """Writes the raw record of each finished call and reports progress, one call at a time."""
+    """Logs each finished call, hands its row over and reports progress, one call at a time."""
 
     def __init__(
         self,
@@ -36,18 +39,24 @@ class _Recorder:
         total: int,
         raw_log: RawLog | None,
         on_progress: Callable[[int, int], None] | None,
+        on_row: Callable[[ResultRow], None] | None,
     ) -> None:
         self._run_id = run_id
         self._total = total
         self._raw_log = raw_log
         self._on_progress = on_progress
+        self._on_row = on_row
         self._done = 0
         self._lock = threading.Lock()
 
-    def record(self, call: _Call, result: ChatResult | None, error: str | None) -> None:
+    def record(
+        self, call: _Call, result: ChatResult | None, error: str | None, row: ResultRow
+    ) -> None:
         with self._lock:
             if self._raw_log is not None:
                 self._raw_log.append(_raw_record(self._run_id, call, result, error))
+            if self._on_row is not None:
+                self._on_row(row)
             self._done += 1
             if self._on_progress is not None:
                 self._on_progress(self._done, self._total)
@@ -62,17 +71,20 @@ def run_evaluation(
     run_id: str,
     raw_log: RawLog | None = None,
     on_progress: Callable[[int, int], None] | None = None,
+    on_row: Callable[[ResultRow], None] | None = None,
     max_workers: int = 1,
 ) -> list[ResultRow]:
     """Send every case to every configured model and return one row per call.
 
     The comparison is fair by construction: every model receives the same messages (the
-    shared system prompt plus the case input) and the same sampling parameters. When the
+    shared system prompt plus the case input) and the same request parameters. When the
     config asks for several repetitions, repetition ``n`` uses ``seed + n - 1`` for every
     model, so the repetitions are distinct requests and still identical across models.
 
-    A call that fails or returns no text does not stop the run: its row holds an explicit
-    ``[ERROR: ...]`` marker instead of an answer (see ``domain.is_error_answer``).
+    No call stops the run. A call that fails for any reason, returns no text or returns an
+    answer cut at the token limit gets a row with an explicit ``[ERROR: ...]`` marker
+    instead of an answer (see ``domain.is_error_answer``), so a truncated answer is never
+    graded as if it were complete.
 
     Args:
         cases: The test cases, in the order they are sent.
@@ -82,6 +94,8 @@ def run_evaluation(
         run_id: Identifier stored in each row and each raw record.
         raw_log: Where to append one raw record per call, as soon as it finishes.
         on_progress: Called after each call with the calls finished and the total.
+        on_row: Called with the row of each call as soon as it finishes, in completion
+            order, so the caller can save what was obtained before the run ends.
         max_workers: Calls in flight at once; 1 (the default) runs them one after another.
 
     Returns:
@@ -93,7 +107,7 @@ def run_evaluation(
     if not 1 <= max_workers <= MAX_WORKERS:
         raise ValueError(f"max_workers must be between 1 and {MAX_WORKERS}, got {max_workers}")
     calls = _plan(cases, config, system_prompt)
-    recorder = _Recorder(run_id, len(calls), raw_log, on_progress)
+    recorder = _Recorder(run_id, len(calls), raw_log, on_progress, on_row)
 
     def execute(call: _Call) -> ResultRow:
         return _execute(call, client, recorder, run_id)
@@ -131,6 +145,8 @@ def _plan(cases: list[Case], config: EvaluationConfig, system_prompt: str) -> li
                 temperature=params.temperature,
                 max_tokens=params.max_tokens,
                 seed=None if params.seed is None else params.seed + repetition - 1,
+                reasoning_effort=params.reasoning_effort,
+                require_parameters=params.require_parameters,
             ),
         )
         for model in config.models
@@ -141,8 +157,7 @@ def _plan(cases: list[Case], config: EvaluationConfig, system_prompt: str) -> li
 
 def _execute(call: _Call, client: ChatClient, recorder: _Recorder, run_id: str) -> ResultRow:
     result, error = _ask(client, call.request)
-    recorder.record(call, result, error)
-    return ResultRow(
+    row = ResultRow(
         id=call.case.id,
         modelo=call.model.id,
         tipo_modelo=call.model.kind.value,
@@ -150,22 +165,35 @@ def _execute(call: _Call, client: ChatClient, recorder: _Recorder, run_id: str) 
         respuesta=_answer_cell(result.text if result is not None else "", error),
         ejecucion=run_id,
     )
+    recorder.record(call, result, error, row)
+    return row
 
 
 def _ask(client: ChatClient, request: ChatRequest) -> tuple[ChatResult | None, str | None]:
-    """Return the result and, when the call failed or came back empty, the reason."""
+    """Return the result and, when the call did not give a complete answer, the reason.
+
+    Any exception is a failed call, not only ``LLMError``: one broken call must not cost
+    the answers already obtained. An unexpected exception is reported by its type alone,
+    because its message may hold local paths.
+    """
     try:
         result = client.complete(request)
     except LLMError as failure:
         return None, str(failure)
-    return result, None if result.text.strip() else EMPTY_RESPONSE
+    except Exception as failure:
+        return None, f"unexpected {type(failure).__name__}"
+    if not result.text.strip():
+        return result, EMPTY_RESPONSE
+    if result.finish_reason == _CUT_AT_THE_LIMIT:
+        return result, TRUNCATED
+    return result, None
 
 
 def _answer_cell(text: str, error: str | None) -> str:
     """Return the answer as stored in the results file, or a one-line error marker."""
     if error is None:
         return text.strip()
-    return f"{ERROR_MARKER}: {' '.join(error.split())}]"
+    return error_answer(error)
 
 
 def _raw_record(
@@ -186,6 +214,7 @@ def _raw_record(
             response_text=result.text,
             served_model=result.model,
             provider=result.provider,
+            finish_reason=result.finish_reason,
             usage={
                 "prompt_tokens": result.prompt_tokens,
                 "completion_tokens": result.completion_tokens,

@@ -161,7 +161,7 @@ def test_running_again_preserves_the_grades_already_typed(
         row.model_copy(
             update={
                 "correccion": Grade.PARTIAL,
-                "justificacion": "Atribuye, pero «afirma» el hecho.",
+                "justificacion": "Justificación de prueba, con «comillas».",
                 "correccion_juez": Grade.CORRECT,
                 "justificacion_juez": "Cumple el criterio, con matices.",
             }
@@ -181,27 +181,91 @@ def test_running_again_preserves_the_grades_already_typed(
     assert workspace.backups() == []
 
 
-def test_a_changed_answer_is_backed_up_before_its_grade_is_cleared(
-    evaluar: ModuleType, workspace: Workspace, capsys: pytest.CaptureFixture[str]
-) -> None:
-    stored = ResultRow(
-        id=1,
-        modelo="vendor/large",
-        tipo_modelo="large_commercial",
-        respuesta="Una respuesta anterior, ya corregida.",
-        correccion=Grade.CORRECT,
-        ejecucion="older-run",
-    )
-    write_results(workspace.out, [stored])
-    before = workspace.out.read_bytes()
+STORED = ResultRow(
+    id=1,
+    modelo="vendor/large",
+    tipo_modelo="large_commercial",
+    respuesta="Una respuesta anterior, ya corregida.",
+    correccion=Grade.CORRECT,
+    ejecucion="older-run",
+)
 
-    exit_code = evaluar.main(workspace.args("--dry-run"))
+
+def test_a_changed_answer_never_replaces_a_graded_row(
+    evaluar: ModuleType,
+    workspace: Workspace,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    write_results(workspace.out, [STORED])
+    monkeypatch.setattr(
+        evaluar, "build_client", lambda settings, **options: FakeChatClient("Otra respuesta.")
+    )
+
+    exit_code = evaluar.main(workspace.args())
+
+    assert exit_code == 0
+    assert STORED in read_results(workspace.out)
+    assert workspace.backups() == []
+    assert "1 graded row(s) kept their stored answer and grades" in capsys.readouterr().out
+
+
+def test_replace_graded_backs_the_file_up_before_a_grade_is_cleared(
+    evaluar: ModuleType,
+    workspace: Workspace,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    write_results(workspace.out, [STORED])
+    before = workspace.out.read_bytes()
+    monkeypatch.setattr(
+        evaluar, "build_client", lambda settings, **options: FakeChatClient("Otra respuesta.")
+    )
+
+    exit_code = evaluar.main(workspace.args("--replace-graded"))
 
     (backup,) = workspace.backups()
     assert exit_code == 0
     assert backup.read_bytes() == before
-    assert read_results(workspace.out)[0].correccion is None
-    assert "1 graded answer(s) changed" in capsys.readouterr().out
+    assert {row.correccion for row in read_results(workspace.out)} == {None}
+    assert "1 graded answer(s) were replaced" in capsys.readouterr().out
+
+
+def test_a_dry_run_refuses_a_results_file_with_real_answers(
+    evaluar: ModuleType, workspace: Workspace, capsys: pytest.CaptureFixture[str]
+) -> None:
+    write_results(workspace.out, [STORED])
+    before = workspace.out.read_bytes()
+
+    exit_code = evaluar.main(workspace.args("--dry-run"))
+
+    assert exit_code == 1
+    assert "holds real answers" in capsys.readouterr().err
+    assert workspace.out.read_bytes() == before
+    assert workspace.raw_logs() == []
+
+
+def test_an_interrupted_run_keeps_its_answers_and_says_so(
+    evaluar: ModuleType,
+    workspace: Workspace,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    calls: list[ChatRequest] = []
+
+    def reply(request: ChatRequest) -> str:
+        calls.append(request)
+        if len(calls) == 4:
+            raise KeyboardInterrupt
+        return "Una respuesta."
+
+    monkeypatch.setattr(evaluar, "build_client", lambda settings, **options: FakeChatClient(reply))
+
+    exit_code = evaluar.main(workspace.args())
+
+    assert exit_code == 130
+    assert len(read_results(workspace.out)) == 3
+    assert "interrupted" in capsys.readouterr().out
 
 
 def test_a_cases_file_with_only_the_header_is_not_an_error(

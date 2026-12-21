@@ -9,6 +9,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from rumor_to_fact.domain import ModelSpec, RunParams
 
+DEFAULT_CONFIG = Path("config/evaluation.toml")
+
 
 class ConfigError(Exception):
     """The evaluation config file is missing or invalid."""
@@ -74,16 +76,18 @@ def load_settings() -> Settings:
     return Settings(_env_file=repo_root() / ".env")
 
 
-def load_config(path: Path = Path("config/evaluation.toml")) -> EvaluationConfig:
+def load_config(path: Path | None = None) -> EvaluationConfig:
     """Load and validate the evaluation config.
 
-    Relative paths (the config file itself and its ``system_prompt_file``) are resolved
-    against the repository root, so the result does not depend on the working directory.
+    Without a path, the config of the repository (``DEFAULT_CONFIG``) is read, whatever
+    the working directory. A path given by the caller is used as it is, so a relative one
+    is relative to the working directory, like every other path option. The
+    ``system_prompt_file`` named inside the config is relative to the repository root.
 
     Raises:
         ConfigError: If the file is missing, is not valid TOML or fails validation.
     """
-    config_path = _from_root(path)
+    config_path = repo_root() / DEFAULT_CONFIG if path is None else path
     try:
         with config_path.open("rb") as handle:
             data = tomllib.load(handle)

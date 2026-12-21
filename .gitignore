@@ -5,6 +5,9 @@
 .scratch/
 .worktrees/
 
+# Lock files of the results CSVs, created while a command saves
+*.csv.lock
+
 # Caches
 .cache/
 __pycache__/

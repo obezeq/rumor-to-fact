@@ -20,7 +20,7 @@ with it.
 
 ```bash
 uv sync
-uv run pre-commit install    # optional: run the hooks on every commit
+uvx pre-commit install       # optional: run the hooks on every commit
 ```
 
 ## Branches
@@ -59,7 +59,9 @@ touch the network: use `FakeChatClient` or mocked HTTP responses.
 
 Everything in the repository is in English, with three exceptions that the assignment fixes:
 the names of the five deliverable files, the column names of the CSV files, and the three
-grade labels. The text of the test cases is Spanish because Spanish is the object of study.
+grade labels. Two more texts are Spanish because Spanish is the object of study: the test
+cases, and the system prompt sent to the evaluated models (`config/prompts/system.txt`),
+which is part of the experiment.
 
 ## Secrets
 

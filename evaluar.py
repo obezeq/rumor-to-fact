@@ -15,7 +15,8 @@ from pathlib import Path
 from rumor_to_fact.evaluation.manifest import write_manifest
 from rumor_to_fact.evaluation.merging import backup_results, merge_run
 from rumor_to_fact.evaluation.paths import resolve_paths
-from rumor_to_fact.evaluation.runner import is_error_answer, new_run_id, run_evaluation
+from rumor_to_fact.evaluation.runner import new_run_id, run_evaluation
+from rumor_to_fact.evaluation.summary import describe_run
 from rumor_to_fact.evaluation.wiring import ModelSelectionError, build_client, select_models
 from rumor_to_fact.llm.base import LLMError
 from rumor_to_fact.settings import ConfigError, load_config, load_settings, repo_root
@@ -82,14 +83,11 @@ def main(argv: list[str] | None = None) -> int:
 
         # 5. Merge into the results on disk: an unchanged answer keeps its grades and a
         #    failed call never replaces a stored answer. If a graded answer did change,
-        #    the previous file is copied aside before it is overwritten.
+        #    the previous file is copied aside before it is overwritten (and a warning
+        #    is printed in the summary).
         outcome = merge_run(existing, fresh)
         if outcome.cleared_grades:
             backup_results(paths.results, paths.backup(run_id))
-            print(
-                f"WARNING: {outcome.cleared_grades} graded answer(s) changed and lost their grade."
-            )
-            print(f"The previous results were copied to {paths.backup(run_id)}")
         write_results(paths.results, outcome.rows)
 
         # 6. The manifest records how the run was produced: prompt, parameters, models.
@@ -107,11 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
-    failed = sum(1 for row in fresh if is_error_answer(row.respuesta))
-    print(f"Run {run_id}: {len(fresh)} calls, {failed} failed.")
-    print(f"Results:  {paths.results} ({len(outcome.rows)} rows)")
-    print(f"Raw log:  {raw_log.path}")
-    print(f"Manifest: {paths.manifest(run_id)}")
+    print("\n".join(describe_run(run_id, fresh, outcome, paths)))
     return 0
 
 

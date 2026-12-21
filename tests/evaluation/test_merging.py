@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from rumor_to_fact.domain import Grade, ResultRow
+import pytest
+
+from rumor_to_fact.domain import DRY_RUN_PREFIX, Grade, ResultRow
 from rumor_to_fact.evaluation.merging import backup_results, merge_run
 
 
@@ -18,7 +20,7 @@ def row(respuesta: str, *, case: int = 1, run: str = "run-1", **grades: object) 
 GRADED = row(
     "Una respuesta.",
     correccion=Grade.PARTIAL,
-    justificacion="Falta la atribución.",
+    justificacion="Justificación de prueba.",
     correccion_juez=Grade.CORRECT,
     justificacion_juez="Cumple el criterio.",
 )
@@ -62,19 +64,76 @@ def test_an_answer_replaces_a_stored_failure() -> None:
     assert [stored.respuesta for stored in outcome.rows] == ["Ahora sí."]
 
 
-def test_a_changed_answer_loses_its_grades_and_is_counted() -> None:
-    outcome = merge_run([GRADED], [row("Otra respuesta.", run="run-2")])
+@pytest.mark.parametrize(
+    "fresh_answer",
+    [
+        "Otra respuesta.",
+        "Una respuesta. ",
+        "Una respuesta.\r\n",
+        "Una respuesta\u0301.",
+    ],
+)
+def test_a_graded_row_is_never_replaced_by_a_different_answer(fresh_answer: str) -> None:
+    outcome = merge_run([GRADED], [row(fresh_answer, run="run-2")])
+
+    assert outcome.rows == [GRADED]
+    assert outcome.kept_graded == 1
+    assert (outcome.cleared_grades, outcome.cleared_judge_grades) == (0, 0)
+
+
+def test_a_graded_failure_is_not_replaced_either() -> None:
+    graded_failure = row("[ERROR: HTTP 429]", correccion=Grade.INCORRECT)
+
+    outcome = merge_run([graded_failure], [row("[ERROR: timeout]", run="run-2")])
+
+    assert outcome.rows == [graded_failure]
+    assert outcome.kept_graded == 1
+
+
+def test_replace_graded_lets_a_changed_answer_in_and_counts_what_it_cleared() -> None:
+    outcome = merge_run([GRADED], [row("Otra respuesta.", run="run-2")], replace_graded=True)
 
     assert outcome.rows == [row("Otra respuesta.", run="run-2")]
-    assert outcome.cleared_grades == 1
+    assert outcome.kept_graded == 0
+    assert (outcome.cleared_grades, outcome.cleared_judge_grades) == (1, 1)
 
 
-def test_only_human_grades_count_as_cleared() -> None:
+def test_a_judge_only_grade_is_cleared_by_a_changed_answer_and_counted() -> None:
     judged_only = row("Una respuesta.", correccion_juez=Grade.CORRECT)
 
     outcome = merge_run([judged_only], [row("Otra respuesta.", run="run-2")])
 
-    assert outcome.cleared_grades == 0
+    assert outcome.rows == [row("Otra respuesta.", run="run-2")]
+    assert (outcome.cleared_grades, outcome.cleared_judge_grades) == (0, 1)
+
+
+def test_a_placeholder_never_replaces_a_stored_answer_or_failure() -> None:
+    stored = [row("Una respuesta."), row("[ERROR: HTTP 503]", case=2)]
+    fresh = [
+        row(f"{DRY_RUN_PREFIX} x", run="run-2"),
+        row(f"{DRY_RUN_PREFIX} x", case=2, run="run-2"),
+    ]
+
+    outcome = merge_run(stored, fresh)
+
+    assert outcome.rows == stored
+    assert outcome.kept_answers == 2
+
+
+def test_a_placeholder_replaces_an_older_placeholder() -> None:
+    outcome = merge_run([row(f"{DRY_RUN_PREFIX} x")], [row(f"{DRY_RUN_PREFIX} x", run="run-2")])
+
+    assert [stored.ejecucion for stored in outcome.rows] == ["run-2"]
+
+
+def test_outcomes_of_successive_merges_add_up() -> None:
+    first = merge_run([GRADED], [row("Otra respuesta.", run="run-2")])
+    second = merge_run(first.rows, [row("[ERROR: HTTP 503]", run="run-2")])
+
+    total = first.then(second)
+
+    assert total.rows == second.rows
+    assert (total.kept_graded, total.kept_answers) == (1, 1)
 
 
 def test_rows_that_were_not_run_again_are_kept() -> None:

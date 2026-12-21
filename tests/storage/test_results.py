@@ -38,9 +38,9 @@ def make_row(
 def graded_row(**fields: object) -> ResultRow:
     return make_row(
         correccion=Grade.PARTIAL,
-        justificacion="falta la marca",
+        justificacion="falta la palabra",
         correccion_juez=Grade.INCORRECT,
-        justificacion_juez="afirma el hecho",
+        justificacion_juez="no contiene azul",
         ejecucion="run-1",
         **fields,  # type: ignore[arg-type]
     )
@@ -62,7 +62,7 @@ def test_writes_plain_utf8_without_bom_and_with_minimal_quoting(tmp_path: Path) 
 
     expected = (
         HEADER + '1,vendor/model,small,1,"Sí, «canción» añeja",parcialmente correcta,'
-        "falta la marca,incorrecta,afirma el hecho,run-1\n"
+        "falta la palabra,incorrecta,no contiene azul,run-1\n"
     )
     assert path.read_bytes() == expected.encode("utf-8")
 
@@ -204,9 +204,9 @@ def test_merge_keeps_grades_when_the_answer_is_unchanged() -> None:
     (merged,) = merge_results(existing, fresh)
 
     assert merged.correccion is Grade.PARTIAL
-    assert merged.justificacion == "falta la marca"
+    assert merged.justificacion == "falta la palabra"
     assert merged.correccion_juez is Grade.INCORRECT
-    assert merged.justificacion_juez == "afirma el hecho"
+    assert merged.justificacion_juez == "no contiene azul"
     assert merged.ejecucion == "run-2"
 
 

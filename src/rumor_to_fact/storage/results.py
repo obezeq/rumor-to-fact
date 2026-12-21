@@ -1,16 +1,19 @@
 """Reader, writer and merge for ``resultados.csv``, the answers and their grades."""
 
 import csv
+import fcntl
+import os
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 from pydantic import ValidationError
 
-from rumor_to_fact.domain import RESULT_COLUMNS, Grade, ResultRow
+from rumor_to_fact.domain import RESULT_COLUMNS, Grade, ResultRow, RowKey
 from rumor_to_fact.storage.table import TableFileError, describe, read_table
 
 _GRADE_COLUMNS = ("correccion", "correccion_juez")
-
-type _RowKey = tuple[int, str, int]
 
 
 class ResultsFileError(TableFileError):
@@ -32,7 +35,7 @@ def read_results(path: Path) -> list[ResultRow]:
     if not path.exists():
         return []
     rows: list[ResultRow] = []
-    seen: set[_RowKey] = set()
+    seen: set[RowKey] = set()
     for line, cells in read_table(path, RESULT_COLUMNS, ResultsFileError):
         record: dict[str, object] = dict(cells)
         for column in _GRADE_COLUMNS:
@@ -41,12 +44,12 @@ def read_results(path: Path) -> list[ResultRow]:
             row = ResultRow.model_validate(record)
         except ValidationError as error:
             raise ResultsFileError(f"{path}, line {line}: {describe(error)}") from error
-        if _key(row) in seen:
+        if row.key in seen:
             raise ResultsFileError(
                 f"{path}, line {line}: second row for case {row.id}, model {row.modelo}, "
                 f"repetition {row.repeticion}"
             )
-        seen.add(_key(row))
+        seen.add(row.key)
         rows.append(row)
     return rows
 
@@ -55,10 +58,11 @@ def write_results(path: Path, rows: list[ResultRow]) -> None:
     """Write the rows ordered by case, model and repetition, as UTF-8 without a BOM.
 
     The file is written next to the target and then moved over it, so an interrupted
-    write never leaves a truncated results file behind.
+    write never leaves a truncated results file behind. The temporary name is unique to
+    the writer, so two writers never share one.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f"{path.name}.tmp")
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
         with temporary.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(
@@ -68,7 +72,9 @@ def write_results(path: Path, rows: list[ResultRow]) -> None:
                 lineterminator="\n",
             )
             writer.writeheader()
-            writer.writerows(row.model_dump(mode="json") for row in sorted(rows, key=_key))
+            writer.writerows(
+                row.model_dump(mode="json") for row in sorted(rows, key=lambda row: row.key)
+            )
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -82,14 +88,28 @@ def merge_results(existing: list[ResultRow], fresh: list[ResultRow]) -> list[Res
     answer starts ungraded, because the old grades describe another text. Stored rows
     that were not produced again are kept untouched.
     """
-    merged = {_key(row): row.model_copy() for row in existing}
+    merged = {row.key: row.model_copy() for row in existing}
     for row in fresh:
-        merged[_key(row)] = _with_grades_from(merged.get(_key(row)), row)
-    return sorted(merged.values(), key=_key)
+        merged[row.key] = _with_grades_from(merged.get(row.key), row)
+    return sorted(merged.values(), key=lambda row: row.key)
 
 
-def _key(row: ResultRow) -> _RowKey:
-    return (row.id, row.modelo, row.repeticion)
+@contextmanager
+def locked(path: Path) -> Iterator[None]:
+    """Hold an exclusive lock on the results file for one read-modify-write.
+
+    The lock is a ``<name>.lock`` file next to the results file. Everything that reads
+    the file, changes some rows and writes it back does so inside this lock, so the
+    author's grading session, the judge and a run never overwrite one another's cells.
+    The lock is not re-entrant: do not nest it.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(f"{path.name}.lock").open("w", encoding="utf-8") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
 
 
 def _with_grades_from(stored: ResultRow | None, fresh: ResultRow) -> ResultRow:

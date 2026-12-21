@@ -4,7 +4,12 @@ import pytest
 from pydantic import SecretStr
 
 from rumor_to_fact.domain import ModelKind, ModelSpec, RunParams
-from rumor_to_fact.evaluation.wiring import DRY_RUN_PREFIX, build_client, select_models
+from rumor_to_fact.evaluation.wiring import (
+    DRY_RUN_PREFIX,
+    ModelSelectionError,
+    build_client,
+    select_models,
+)
 from rumor_to_fact.llm.base import ChatMessage, ChatRequest, LLMError
 from rumor_to_fact.llm.cache import CachedChatClient
 from rumor_to_fact.llm.fake import FakeChatClient
@@ -46,7 +51,7 @@ def test_a_selection_keeps_the_config_order_and_everything_else() -> None:
 
 
 def test_an_unknown_model_is_rejected_with_the_known_ids() -> None:
-    with pytest.raises(ValueError, match=r"x/unknown.*a/one, b/two, c/three"):
+    with pytest.raises(ModelSelectionError, match=r"x/unknown.*a/one, b/two, c/three"):
         select_models(CONFIG, ["a/one", "x/unknown"])
 
 

@@ -11,20 +11,24 @@ from rumor_to_fact.settings import EvaluationConfig, Settings
 DRY_RUN_PREFIX = "[DRY RUN]"
 
 
+class ModelSelectionError(ValueError):
+    """A requested model id is not one of the configured models."""
+
+
 def select_models(config: EvaluationConfig, wanted: Sequence[str] | None) -> EvaluationConfig:
     """Return ``config`` restricted to the model ids in ``wanted``, in config order.
 
     No selection (``None`` or empty) keeps every configured model.
 
     Raises:
-        ValueError: If an id in ``wanted`` is not a configured model.
+        ModelSelectionError: If an id in ``wanted`` is not a configured model.
     """
     if not wanted:
         return config
     known = [model.id for model in config.models]
     unknown = [model_id for model_id in wanted if model_id not in known]
     if unknown:
-        raise ValueError(
+        raise ModelSelectionError(
             f"unknown model(s): {', '.join(unknown)}; the config lists: {', '.join(known)}"
         )
     selected = [model for model in config.models if model.id in wanted]

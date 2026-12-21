@@ -76,12 +76,25 @@ def test_registers_the_commands_of_a_module_that_exists(plugin_dir: Path) -> Non
     assert result.output.strip() == "hello from the plugin"
 
 
-def test_skips_a_command_module_that_does_not_exist_yet(plugin_dir: Path) -> None:
-    target = empty_app()
+def test_a_command_module_that_does_not_exist_is_an_error(plugin_dir: Path) -> None:
+    with pytest.raises(ModuleNotFoundError, match="deleted_command"):
+        register_commands(empty_app(), ["deleted_command"])
 
-    register_commands(target, ["not_written_yet"])
 
-    assert target.registered_commands == []
+def test_every_listed_command_module_is_registered() -> None:
+    result = runner.invoke(app, ["--help"])
+
+    for command in (
+        "run",
+        "judge",
+        "grade",
+        "report",
+        "evidence",
+        "validate",
+        "ab-judge",
+        "status",
+    ):
+        assert command in result.output
 
 
 def test_does_not_hide_a_missing_dependency_of_an_existing_module(plugin_dir: Path) -> None:

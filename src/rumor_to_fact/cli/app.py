@@ -23,21 +23,13 @@ def version() -> None:
 
 
 def register_commands(target: typer.Typer, names: Iterable[str] = COMMAND_MODULES) -> None:
-    """Attach the commands of every ``rumor_to_fact.cli.<name>`` module that exists.
+    """Attach the commands of every ``rumor_to_fact.cli.<name>`` module in ``names``.
 
-    Each module exposes ``register(app)``. A module that has not been written yet is
-    skipped, so the app works while the project is built piece by piece. Any other
-    import failure, such as a missing dependency inside an existing module, is raised.
+    Each module exposes ``register(app)``. A name without a module is an error, so a
+    command that is deleted or misspelt cannot go missing unnoticed.
     """
     for name in names:
-        module_name = f"{__package__}.{name}"
-        try:
-            module = importlib.import_module(module_name)
-        except ModuleNotFoundError as error:
-            if error.name != module_name:
-                raise
-            continue
-        module.register(target)
+        importlib.import_module(f"{__package__}.{name}").register(target)
 
 
 register_commands(app)

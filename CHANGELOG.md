@@ -45,6 +45,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   for the run summaries in `docs/evidence/`.
 - The two deep research reports of Step 7, the README that says how they were generated, and
   an index of their cited claims, in `docs/research/`.
+- Evidence of a live smoke run of the tooling on the demo fixtures against the OpenRouter
+  API: the answers and judge grades in `examples/demo/`, the raw logs and manifests in
+  `data/`, and the run report, the comparison of the two judge prompts, the test report and
+  the quality gates in `docs/evidence/`. None of it is a result of the project.
 
 ### Changed
 

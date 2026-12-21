@@ -588,8 +588,8 @@ rumor-to-fact/
 ├── src/rumor_to_fact/   the package behind evaluar.py and the rtf command
 ├── tests/               the test suite, which never touches the network
 ├── examples/demo/       AI-written demo fixtures, not part of the dataset
-├── data/raw/            raw API responses of every run (JSONL; created by the first run)
-├── data/runs/           one manifest per run (JSON; created by the first run)
+├── data/raw/            raw API responses of every run (JSONL)
+├── data/runs/           one manifest per run (JSON)
 ├── docs/                architecture, reproducibility, rubric traceability, evidence, research
 └── .github/             CI workflow, Dependabot, issue and pull request templates
 ```
@@ -602,10 +602,12 @@ in Spanish for that reason. The design of the package is explained in
 
 | What | Where |
 |---|---|
-| Raw API responses, one JSON line per call | `data/raw/` (created by the first run) |
-| Run manifests, one JSON file per run | `data/runs/` (created by the first run) |
+| Raw API responses, one JSON line per call | [`data/raw/`](data/raw/) (so far only the smoke run on the demo fixtures) |
+| Run manifests, one JSON file per run | [`data/runs/`](data/runs/) (so far only the smoke run on the demo fixtures) |
 | Answers and both gradings | [`resultados.csv`](resultados.csv) |
 | Evidence summaries derived from the runs by `uv run rtf evidence` | [`docs/evidence/`](docs/evidence/) |
+| Live smoke run of the tooling on the demo fixtures (not a result of the project) | [`docs/evidence/live-smoke-run.md`](docs/evidence/live-smoke-run.md) |
+| Test report and quality gates | [`docs/evidence/test-report.md`](docs/evidence/test-report.md), [`docs/evidence/quality-gates.md`](docs/evidence/quality-gates.md) |
 | Where each requirement of the assignment is met, and its status | [`docs/rubric-traceability.md`](docs/rubric-traceability.md) |
 | Quality gates on every push | [CI workflow](https://github.com/obezeq/rumor-to-fact/actions/workflows/ci.yml) |
 

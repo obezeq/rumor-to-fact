@@ -136,9 +136,30 @@ def test_each_repetition_uses_the_next_seed_so_requests_differ() -> None:
 def test_without_a_seed_no_seed_is_sent() -> None:
     client = FakeChatClient(echo)
 
-    run(client, make_config(repetitions=2, seed=None))
+    run(client, make_config(seed=None))
 
     assert {call.seed for call in client.calls} == {None}
+
+
+def test_every_request_carries_the_shared_reasoning_and_provider_settings() -> None:
+    client = FakeChatClient(echo)
+    params = RunParams(reasoning_effort="low", require_parameters=True)
+
+    run(client, make_config().model_copy(update={"params": params}))
+
+    assert {(call.reasoning_effort, call.require_parameters) for call in client.calls} == {
+        ("low", True)
+    }
+
+
+def test_the_default_parameters_require_provider_support_and_set_no_reasoning() -> None:
+    client = FakeChatClient(echo)
+
+    run(client)
+
+    assert {(call.reasoning_effort, call.require_parameters) for call in client.calls} == {
+        (None, True)
+    }
 
 
 def test_a_failing_call_becomes_an_error_row_and_the_run_continues() -> None:
@@ -178,12 +199,62 @@ def test_the_answer_is_stored_without_surrounding_whitespace() -> None:
     assert rows[0].respuesta == "Una respuesta.\nCon dos líneas."
 
 
-def test_an_unexpected_exception_is_not_swallowed() -> None:
+def test_an_unexpected_exception_becomes_an_error_row_and_the_run_continues() -> None:
     def broken(request: ChatRequest) -> str:
-        raise RuntimeError("a bug, not a model failure")
+        if request.model == "vendor/large":
+            raise PermissionError("cannot write /home/someone/.cache/llm/entry.json")
+        return "bien"
 
-    with pytest.raises(RuntimeError, match="a bug"):
-        run(FakeChatClient(broken))
+    rows = run(FakeChatClient(broken))
+
+    assert [row.respuesta for row in rows] == [
+        "[ERROR: unexpected PermissionError]",
+        "[ERROR: unexpected PermissionError]",
+        "bien",
+        "bien",
+    ]
+
+
+def test_an_interruption_is_not_turned_into_an_error_row() -> None:
+    def interrupted(request: ChatRequest) -> str:
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        run(FakeChatClient(interrupted))
+
+
+class TruncatingClient:
+    """Answers with text that the provider cut at the token limit."""
+
+    def complete(self, request: ChatRequest) -> ChatResult:
+        return ChatResult(text="Una respuesta cort", model=request.model, finish_reason="length")
+
+
+def test_a_truncated_answer_is_an_error_row_not_an_answer(tmp_path: Path) -> None:
+    log = RawLog(tmp_path / "run-1.jsonl")
+
+    rows = run_evaluation(
+        CASES[:1],
+        make_config(),
+        TruncatingClient(),
+        system_prompt="",
+        run_id="run-1",
+        raw_log=log,
+    )
+
+    assert {row.respuesta for row in rows} == {"[ERROR: truncated at max_tokens]"}
+    record = read_records(log.path)[0]
+    assert record["error"] == "truncated at max_tokens"
+    assert record["response_text"] == "Una respuesta cort"
+    assert record["finish_reason"] == "length"
+
+
+def test_each_finished_row_is_handed_over_at_once() -> None:
+    seen: list[ResultRow] = []
+
+    rows = run(FakeChatClient(echo), on_row=seen.append)
+
+    assert seen == rows
 
 
 def test_no_cases_means_no_calls() -> None:
@@ -217,6 +288,8 @@ def test_appends_one_raw_record_per_call(tmp_path: Path) -> None:
         "max_tokens": 700,
         "seed": 7,
         "response_format": None,
+        "reasoning_effort": None,
+        "require_parameters": True,
     }
     assert first["response_text"] == "vendor/large <- Primera entrada"
     assert first["error"] is None

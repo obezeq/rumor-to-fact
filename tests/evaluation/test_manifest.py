@@ -62,6 +62,8 @@ def test_records_what_is_needed_to_reproduce_the_run(tmp_path: Path) -> None:
         "max_tokens": 700,
         "seed": 7,
         "repetitions": 1,
+        "reasoning_effort": None,
+        "require_parameters": True,
     }
     assert manifest["models"] == [
         {
@@ -103,8 +105,8 @@ def test_marks_a_dry_run(tmp_path: Path) -> None:
 
 
 def test_is_readable_utf8_ending_in_a_newline(tmp_path: Path) -> None:
-    write(tmp_path, system_prompt="Según «fuentes»")
+    write(tmp_path, system_prompt="Texto con «comillas»")
 
     written = (tmp_path / "data" / "runs" / "run-1.json").read_text(encoding="utf-8")
-    assert "Según «fuentes»" in written
+    assert "Texto con «comillas»" in written
     assert written.endswith("}\n")

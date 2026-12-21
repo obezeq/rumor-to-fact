@@ -3,6 +3,9 @@ name = "rumor-to-fact"
 version = "0.1.0"
 description = "Evaluation harness for the Spanish reportative conditional across OpenRouter models."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-DATA"]
+authors = [{ name = "obezeq" }]
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29.0",
@@ -11,6 +14,10 @@ dependencies = [
     "rich>=15.0.0",
     "typer>=0.29.5",
 ]
+
+[project.urls]
+Repository = "https://github.com/obezeq/rumor-to-fact"
+Changelog = "https://github.com/obezeq/rumor-to-fact/blob/main/CHANGELOG.md"
 
 [project.scripts]
 rtf = "rumor_to_fact.cli.app:app"
@@ -68,6 +75,7 @@ addopts = "-ra --strict-markers --strict-config --import-mode=importlib"
 [tool.coverage.run]
 source = ["rumor_to_fact"]
 branch = true
+omit = ["*/pytest-of-*/*"]
 
 [tool.coverage.report]
 show_missing = true

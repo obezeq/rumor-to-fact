@@ -1,0 +1,27 @@
+# Evidence
+
+This folder holds the evidence summaries that the reporting layer of the tooling derives from
+the runs. They are generated files: do not edit them by hand.
+
+Nothing has been generated yet. The folder fills up after the first evaluation run on the
+author's cases.
+
+## Where each kind of evidence lives
+
+| Evidence | Location | Written by |
+|---|---|---|
+| Raw API exchanges, one JSON line per call, credentials scrubbed | `data/raw/` | `rtf run` |
+| Run manifests, one JSON file per run | `data/runs/` | `rtf run` |
+| Answers, human grades and judge grades | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` |
+| Tables in the project document | The `AUTO` blocks of `README.md` | `rtf report` |
+| Evidence summaries | This folder | The reporting layer (`src/rumor_to_fact/reporting/`) |
+
+## How to trace a number back to its source
+
+Every figure in the README tables is computed from `resultados.csv`. Every row of
+`resultados.csv` carries the id of the run that produced it in the column `ejecucion`, and
+the raw responses of that run are in `data/raw/`. A percentage can therefore be followed back
+to the rows it counts, and each row to the response the model actually returned.
+
+Any run on the fixtures in `examples/demo/` is a test of the tooling. Its output is not a
+result of the project and is never reported as one.

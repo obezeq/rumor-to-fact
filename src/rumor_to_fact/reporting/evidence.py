@@ -2,6 +2,7 @@
 
 A run ``<run id>`` is described by ``data/runs/<run id>.json`` (its manifest) and
 ``data/raw/<run id>.jsonl`` (one JSON record per API call); either file may be missing.
+A judge run has the same two files under the name ``judge-<run id>`` and gets its own page.
 The record fields are looked up by name at any depth, shallowest first, so the summaries
 do not depend on the exact layout the runner gives its records.
 """
@@ -138,7 +139,8 @@ def render_run(summary: RunSummary) -> str:
         f"- Calls: {summary.calls} ({summary.errors} failed, "
         f"{summary.cached} served from the cache)\n"
         f"- Tokens: {summary.prompt_tokens:,} prompt, "
-        f"{summary.completion_tokens:,} completion\n"
+        f"{summary.completion_tokens:,} completion "
+        "(calls served from the cache are not counted)\n"
         f"- Cost: {cost if summary.cost_usd is None else f'{cost} USD'}\n\n"
         f"{table}\n"
     )
@@ -243,18 +245,29 @@ def _usage_by_model(path: Path) -> tuple[ModelUsage, ...]:
         model = _find(record, ("model",))
         name = UNKNOWN_MODEL if model is None else _safe(model)
         records_by_model.setdefault(name, []).append(record)
-    return tuple(
-        ModelUsage(
-            model=model,
-            calls=len(records),
-            errors=sum(bool(record.get("error")) for record in records),
-            cached=sum(_find(record, ("cached",)) is True for record in records),
-            prompt_tokens=sum(_count(record, "prompt_tokens") for record in records),
-            completion_tokens=sum(_count(record, "completion_tokens") for record in records),
-            cost_usd=_total([_number(_find(record, _COST_FIELDS)) for record in records]),
-        )
-        for model, records in records_by_model.items()
+    return tuple(_usage(model, records) for model, records in records_by_model.items())
+
+
+def _usage(model: str, records: list[_Json]) -> ModelUsage:
+    """Add up what a model consumed; a call served from the cache consumed nothing.
+
+    A cached record repeats the tokens and the cost of the call that filled the cache,
+    which was paid for once, in the run that made it.
+    """
+    paid = [record for record in records if not _is_cached(record)]
+    return ModelUsage(
+        model=model,
+        calls=len(records),
+        errors=sum(bool(record.get("error")) for record in records),
+        cached=len(records) - len(paid),
+        prompt_tokens=sum(_count(record, "prompt_tokens") for record in paid),
+        completion_tokens=sum(_count(record, "completion_tokens") for record in paid),
+        cost_usd=_total([_number(_find(record, _COST_FIELDS)) for record in paid]),
     )
+
+
+def _is_cached(record: _Json) -> bool:
+    return _find(record, ("cached",)) is True
 
 
 def _declared_models(manifest: _Json) -> tuple[str, ...]:

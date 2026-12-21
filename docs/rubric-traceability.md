@@ -72,11 +72,11 @@ own work. Update a row by hand when the part it describes is finished.
 
 | # | Requirement | Where | Status |
 |---|---|---|---|
-| 7.1 | A deep research report on collaboration projects between linguists and computer scientists | `docs/research/` | Author pending (report not added yet) |
-| 7.2 | A deep research report on the training and skills of a researcher in natural language processing | `docs/research/` | Author pending (report not added yet) |
-| 7.3 | The link to each conversation or report | `docs/research/README.md`, README Step 7 | Author pending |
+| 7.1 | A deep research report on collaboration projects between linguists and computer scientists | `docs/research/report-a-collaboration.md` | Author pending (an AI-generated report is in the repository; the author confirms it or replaces it with the output of the tool of their choice) |
+| 7.2 | A deep research report on the training and skills of a researcher in natural language processing | `docs/research/report-b-training.md` | Author pending (an AI-generated report is in the repository; the author confirms it or replaces it with the output of the tool of their choice) |
+| 7.3 | The link to each conversation or report | `docs/research/README.md`, README Step 7 | Tooling ready (the report files are linked; the agent run that produced them has no shareable conversation link) |
 | 7.4 | Which tool was used and why | README Step 7 | Author pending |
-| 8.1 | At least eight cited claims chosen from each report | README Step 8 | Author pending |
+| 8.1 | At least eight cited claims chosen from each report | README Step 8 | Author pending (`docs/research/claims-index.md` lists the cited passages to choose from) |
 | 8.2 | Every source opened and checked: does it exist, does it support the claim | README Step 8 | Author pending |
 | 8.3 | The verification documented in a table with the five columns of the assignment | README Step 8 | Author pending (two empty tables with the required columns: Tooling ready) |
 | 8.4 | A summary of how many citations were correct, inexact or non-existent | README Step 8 | Author pending |

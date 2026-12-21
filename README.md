@@ -332,9 +332,19 @@ to each conversation or report:
 2. Which academic training and technical skills a researcher in natural language processing
    needs.
 
-The two reports will be kept in [`docs/research/`](docs/research/), whose README lists each
-report, the tool that generated it and the link to the conversation. The reports are
-AI-generated material to be verified in Step 8, not conclusions of this project.
+The two reports are kept in [`docs/research/`](docs/research/):
+
+- Report A, on collaboration projects:
+  [`docs/research/report-a-collaboration.md`](docs/research/report-a-collaboration.md)
+- Report B, on training and skills:
+  [`docs/research/report-b-training.md`](docs/research/report-b-training.md)
+- [`docs/research/claims-index.md`](docs/research/claims-index.md) lists every passage of the
+  two reports that carries a citation, with its citation number and the URL of the cited
+  source. It is a list to choose the claims of Step 8 from, and it verifies nothing.
+
+The [README of that folder](docs/research/README.md) says how the reports were generated and
+records the research questions. The reports are AI-generated material whose citations are
+unverified until Step 8 is done; they are not conclusions of this project.
 
 > [!IMPORTANT]
 > **To be written by the author.**

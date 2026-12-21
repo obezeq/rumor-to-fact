@@ -43,6 +43,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `rtf validate` for the rules the assignment sets on `casos.csv`, `rtf status`,
   `rtf report` for the generated README blocks (with `--check` for CI), and `rtf evidence`
   for the run summaries in `docs/evidence/`.
+- The two deep research reports of Step 7, the README that says how they were generated, and
+  an index of their cited claims, in `docs/research/`.
 
 ### Changed
 

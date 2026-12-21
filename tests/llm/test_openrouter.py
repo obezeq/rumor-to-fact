@@ -18,7 +18,7 @@ REQUEST = ChatRequest(
     model="vendor/model",
     messages=(
         ChatMessage(role="system", content="Responde en español."),
-        ChatMessage(role="user", content="¿Qué habría pasado?"),
+        ChatMessage(role="user", content="¿Qué color es éste?"),
     ),
     temperature=0.0,
     max_tokens=700,
@@ -127,7 +127,7 @@ def test_sends_the_request_as_the_documented_payload(
         "model": "vendor/model",
         "messages": [
             {"role": "system", "content": "Responde en español."},
-            {"role": "user", "content": "¿Qué habría pasado?"},
+            {"role": "user", "content": "¿Qué color es éste?"},
         ],
         "temperature": 0.0,
         "max_completion_tokens": 700,

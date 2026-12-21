@@ -101,7 +101,7 @@ def test_the_file_decides_which_rows_exist(tmp_path: Path) -> None:
 
 def test_text_with_commas_quotes_and_accents_survives_the_save(tmp_path: Path) -> None:
     path = tmp_path / "resultados.csv"
-    answer = 'Sí, «habría» dicho "algo",\nen dos líneas'
+    answer = 'Sí, «canción» dijo "algo",\nen dos líneas'
     write_results(path, [make_row(respuesta=answer)])
     before = path.read_bytes()
 

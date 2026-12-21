@@ -17,7 +17,7 @@ from rumor_to_fact.domain import (
 def make_case() -> Case:
     return Case(
         id=1,
-        entrada="Traduce: «habría dimitido»",
+        entrada="Escribe: «canción añeja»",
         respuesta_esperada="reportedly resigned",
         criterio="Lleva marca reportativa.",
         fenomeno="demo",

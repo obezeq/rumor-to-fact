@@ -58,10 +58,10 @@ def test_writing_no_rows_leaves_only_the_header(tmp_path: Path) -> None:
 def test_writes_plain_utf8_without_bom_and_with_minimal_quoting(tmp_path: Path) -> None:
     path = tmp_path / "resultados.csv"
 
-    write_results(path, [graded_row(respuesta="Sí, «habría» dimitido")])
+    write_results(path, [graded_row(respuesta="Sí, «canción» añeja")])
 
     expected = (
-        HEADER + '1,vendor/model,small,1,"Sí, «habría» dimitido",parcialmente correcta,'
+        HEADER + '1,vendor/model,small,1,"Sí, «canción» añeja",parcialmente correcta,'
         "falta la marca,incorrecta,afirma el hecho,run-1\n"
     )
     assert path.read_bytes() == expected.encode("utf-8")

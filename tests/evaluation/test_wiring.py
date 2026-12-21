@@ -31,7 +31,7 @@ WITH_KEY = Settings(_env_file=None, openrouter_api_key=SecretStr("fake-key-for-t
 WITHOUT_KEY = Settings(_env_file=None, openrouter_api_key=None)
 REQUEST = ChatRequest(
     model="a/one",
-    messages=(ChatMessage(role="user", content="¿Qué habría pasado?"),),
+    messages=(ChatMessage(role="user", content="¿Qué color es éste?"),),
     temperature=0.0,
     max_tokens=700,
 )

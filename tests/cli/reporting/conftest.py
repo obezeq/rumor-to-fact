@@ -37,7 +37,7 @@ region = "Europe"
 model = "third/judge"
 """
 
-CRITERION = "Marca la información como no confirmada y no la presenta como un hecho."
+CRITERION = "Criterio de prueba: correcta si la respuesta contiene la palabra azul."
 
 
 def _write_cases(path: Path, count: int, criterio: str = CRITERION) -> None:

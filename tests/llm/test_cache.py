@@ -8,7 +8,7 @@ from rumor_to_fact.llm.cache import CachedChatClient, cache_key
 from rumor_to_fact.llm.fake import FakeChatClient
 
 
-def make_request(content: str = "¿Qué habría pasado?", **overrides: object) -> ChatRequest:
+def make_request(content: str = "¿Qué color es éste?", **overrides: object) -> ChatRequest:
     request = ChatRequest(
         model="vendor/model",
         messages=(ChatMessage(role="user", content=content),),
@@ -73,7 +73,7 @@ def test_the_cache_outlives_the_client_that_filled_it(tmp_path: Path) -> None:
         {
             "messages": (
                 ChatMessage(role="system", content="Sistema"),
-                ChatMessage(role="user", content="¿Qué habría pasado?"),
+                ChatMessage(role="user", content="¿Qué color es éste?"),
             )
         },
     ],
@@ -140,16 +140,16 @@ def test_a_damaged_entry_counts_as_a_miss_and_is_rewritten(tmp_path: Path, conte
 
 
 def test_an_entry_holds_the_request_and_the_result_as_readable_utf8(tmp_path: Path) -> None:
-    client = CachedChatClient(FakeChatClient("Según fuentes, habría dimitido."), tmp_path)
+    client = CachedChatClient(FakeChatClient("Una canción añeja, ¿sí?"), tmp_path)
 
     client.complete(make_request())
 
     (entry,) = cache_files(tmp_path)
     text = entry.read_text(encoding="utf-8")
-    assert "habría dimitido" in text
+    assert "canción añeja" in text
     stored = json.loads(text)
     assert stored["request"] == make_request().model_dump(mode="json")
-    assert ChatResult.model_validate(stored["result"]).text == "Según fuentes, habría dimitido."
+    assert ChatResult.model_validate(stored["result"]).text == "Una canción añeja, ¿sí?"
 
 
 def test_no_temporary_file_is_left_behind(tmp_path: Path) -> None:

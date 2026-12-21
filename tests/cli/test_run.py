@@ -111,7 +111,7 @@ def test_a_dry_run_writes_rows_a_raw_log_and_a_manifest(workspace: Workspace) ->
 def test_running_again_preserves_the_grades_already_typed(workspace: Workspace) -> None:
     runner.invoke(app, workspace.args("--dry-run"))
     graded = [
-        row.model_copy(update={"correccion": Grade.INCORRECT, "justificacion": "Afirma el rumor."})
+        row.model_copy(update={"correccion": Grade.INCORRECT, "justificacion": "Justificación de prueba."})
         for row in read_results(workspace.out)
     ]
     write_results(workspace.out, graded)
@@ -121,7 +121,7 @@ def test_running_again_preserves_the_grades_already_typed(workspace: Workspace) 
     rerun = read_results(workspace.out)
     assert result.exit_code == 0
     assert [(row.correccion, row.justificacion) for row in rerun] == [
-        (Grade.INCORRECT, "Afirma el rumor.")
+        (Grade.INCORRECT, "Justificación de prueba.")
     ] * 20
     assert list((workspace.data / "runs").glob("*.resultados-before.csv")) == []
 

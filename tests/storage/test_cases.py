@@ -28,7 +28,7 @@ def test_reads_cases_in_file_order(tmp_path: Path) -> None:
 
 
 def test_keeps_commas_quotes_newlines_and_spanish_characters_verbatim(tmp_path: Path) -> None:
-    entrada = 'Resume: «El alcalde, según "fuentes", habría dimitido.»\nSegunda línea, ¿sí?'
+    entrada = 'Copia: «El niño, dijo "hola", cantó una canción.»\nSegunda línea, ¿sí?'
     quoted = entrada.replace('"', '""')
     path = write(tmp_path, HEADER + f'1,"{quoted}",  esperada ,criterio,demo\n')
 

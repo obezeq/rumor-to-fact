@@ -88,7 +88,7 @@ def test_rows_that_were_not_run_again_are_kept() -> None:
 
 def test_backup_copies_the_results_file_byte_for_byte(tmp_path: Path) -> None:
     source = tmp_path / "resultados.csv"
-    source.write_bytes('id,respuesta\n1,"«habría», dijo"\n'.encode())
+    source.write_bytes('id,respuesta\n1,"«canción», dijo"\n'.encode())
     target = tmp_path / "data" / "runs" / "run-2.resultados-before.csv"
 
     backup_results(source, target)

@@ -43,7 +43,7 @@ def test_the_demo_fixtures_are_readable_cases() -> None:
     cases = read_cases(ROOT / "examples" / "demo" / "casos_demo.csv")
 
     assert [case.id for case in cases] == [1, 2, 3, 4, 5]
-    assert {case.fenomeno for case in cases} == {"condicional de rumor (demo)"}
+    assert {case.fenomeno for case in cases} == {"tarea de juguete (demo)"}
     assert all(case.entrada and case.respuesta_esperada and case.criterio for case in cases)
 
 

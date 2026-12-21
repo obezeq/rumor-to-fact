@@ -4,30 +4,21 @@ It is the same use case as the ``evaluar.py`` deliverable, with a progress bar a
 optional small thread pool.
 """
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated
 
 import typer
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn, TimeElapsedColumn
 
-from rumor_to_fact.domain import Case, ResultRow
-from rumor_to_fact.evaluation.manifest import write_manifest
-from rumor_to_fact.evaluation.merging import backup_results, merge_run
-from rumor_to_fact.evaluation.paths import resolve_paths
-from rumor_to_fact.evaluation.runner import MAX_WORKERS, new_run_id, run_evaluation
+from rumor_to_fact.cli._project import CASES_FILE, CasesOption, ConfigOption, at_root, fail
+from rumor_to_fact.evaluation.execution import DryRunRefusedError, RunReport, execute_run
+from rumor_to_fact.evaluation.paths import RunPaths, resolve_paths
+from rumor_to_fact.evaluation.runner import MAX_WORKERS
 from rumor_to_fact.evaluation.summary import describe_run
 from rumor_to_fact.evaluation.wiring import ModelSelectionError, build_client, select_models
 from rumor_to_fact.llm.base import ChatClient, LLMError
-from rumor_to_fact.settings import (
-    ConfigError,
-    EvaluationConfig,
-    load_config,
-    load_settings,
-    repo_root,
-)
-from rumor_to_fact.storage.cases import read_cases
-from rumor_to_fact.storage.raw_log import RawLog
-from rumor_to_fact.storage.results import read_results, write_results
+from rumor_to_fact.settings import ConfigError, EvaluationConfig, load_config, load_settings
 from rumor_to_fact.storage.table import TableFileError
 
 
@@ -37,9 +28,7 @@ def register(app: typer.Typer) -> None:
 
 
 def run(
-    cases: Annotated[
-        Path | None, typer.Option(help="Test cases CSV. Default: casos.csv at the repo root.")
-    ] = None,
+    cases: CasesOption = None,
     out: Annotated[
         Path | None,
         typer.Option(
@@ -47,9 +36,7 @@ def run(
             "(.cache/dry-run/resultados.csv in a dry run)."
         ),
     ] = None,
-    config: Annotated[
-        Path, typer.Option(help="Evaluation config with the models and the shared parameters.")
-    ] = Path("config/evaluation.toml"),
+    config: ConfigOption = None,
     models: Annotated[
         list[str] | None,
         typer.Option("--models", "-m", help="Run only this model id. Repeat it for several."),
@@ -72,63 +59,63 @@ def run(
         bool,
         typer.Option("--no-cache", help="Call the API even for requests answered before."),
     ] = False,
+    replace_graded: Annotated[
+        bool,
+        typer.Option(
+            "--replace-graded",
+            help="Let new answers replace rows already graded by hand. The previous file is "
+            "copied to the runs folder first.",
+        ),
+    ] = False,
 ) -> None:
     """Send every case to every configured model and update the results file.
 
-    Every model receives the same system prompt and the same parameters. Grades already
-    typed into the results file are kept for every answer that did not change.
+    Every model receives the same system prompt and the same parameters. A row that has
+    been graded by hand keeps its answer and its grades unless --replace-graded is given.
     """
-    cases_file = cases if cases is not None else repo_root() / "casos.csv"
+    cases_file = cases if cases is not None else at_root(CASES_FILE)
     paths = resolve_paths(out, data_dir, dry_run=dry_run)
     try:
         settings = load_settings()
         selected = select_models(load_config(config), models)
-        system_prompt = selected.system_prompt_file.read_text(encoding="utf-8").strip()
-        loaded = read_cases(cases_file)
-        if not loaded:
-            typer.echo(f"{cases_file} holds no test cases yet (only the header): nothing to run.")
-            return
-        # Read once now so a damaged results file stops the run before any API call.
-        read_results(paths.results)
-        client = build_client(settings, dry_run=dry_run, use_cache=not no_cache)
-
-        run_id = new_run_id()
-        raw_log = RawLog(paths.raw_log(run_id))
-        fresh = _run_with_progress(
-            loaded, selected, client, system_prompt, run_id, raw_log, workers
-        )
-
-        # Read again: grades saved while the models were answering must not be lost.
-        outcome = merge_run(read_results(paths.results), fresh)
-        if outcome.cleared_grades:
-            backup_results(paths.results, paths.backup(run_id))
-        write_results(paths.results, outcome.rows)
-        write_manifest(
-            paths.manifest(run_id),
-            run_id=run_id,
-            config=selected,
-            system_prompt=system_prompt,
-            cases_file=cases_file,
-            raw_log=raw_log.path,
-            rows=fresh,
+        report = _run_with_progress(
+            cases_file,
+            paths,
+            selected,
+            lambda: build_client(settings, dry_run=dry_run, use_cache=not no_cache),
             dry_run=dry_run,
+            replace_graded=replace_graded,
+            workers=workers,
         )
-    except (ConfigError, TableFileError, ModelSelectionError, LLMError, OSError) as error:
-        typer.echo(f"error: {error}", err=True)
-        raise typer.Exit(code=1) from error
-    for line in describe_run(run_id, fresh, outcome, paths):
+    except KeyboardInterrupt:
+        typer.echo(f"interrupted: the answers obtained so far were saved to {paths.results}")
+        raise typer.Exit(code=130) from None
+    except (
+        ConfigError,
+        TableFileError,
+        ModelSelectionError,
+        DryRunRefusedError,
+        LLMError,
+        OSError,
+    ) as error:
+        fail(str(error))
+    if report is None:
+        typer.echo(f"{cases_file} holds no test cases yet (only the header): nothing to run.")
+        return
+    for line in describe_run(report.run_id, report.fresh, report.outcome, paths):
         typer.echo(line)
 
 
 def _run_with_progress(
-    cases: list[Case],
+    cases_file: Path,
+    paths: RunPaths,
     config: EvaluationConfig,
-    client: ChatClient,
-    system_prompt: str,
-    run_id: str,
-    raw_log: RawLog,
+    make_client: Callable[[], ChatClient],
+    *,
+    dry_run: bool,
+    replace_graded: bool,
     workers: int,
-) -> list[ResultRow]:
+) -> RunReport | None:
     """Run the evaluation behind a progress bar."""
     columns = (
         TextColumn("{task.description}"),
@@ -138,13 +125,13 @@ def _run_with_progress(
     )
     with Progress(*columns) as progress:
         task = progress.add_task("Calling the models", total=None)
-        return run_evaluation(
-            cases,
+        return execute_run(
+            cases_file,
+            paths,
             config,
-            client,
-            system_prompt=system_prompt,
-            run_id=run_id,
-            raw_log=raw_log,
+            make_client,
+            dry_run=dry_run,
+            replace_graded=replace_graded,
             on_progress=lambda done, total: progress.update(task, completed=done, total=total),
             max_workers=workers,
         )

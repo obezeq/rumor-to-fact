@@ -174,3 +174,16 @@ model = "third/judge"
 
     with pytest.raises(ConfigError, match="models"):
         load_config(write_config(fake_root, text))
+
+
+def test_a_relative_config_path_is_read_from_the_current_directory(
+    fake_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    text = (repo_config := write_config(fake_root)).read_text(encoding="utf-8")
+    (elsewhere / "mine.toml").write_text(text.replace("temperature = 0.0", "temperature = 0.5"))
+    monkeypatch.chdir(elsewhere)
+
+    assert repo_config.is_file()
+    assert load_config(Path("mine.toml")).params.temperature == 0.5

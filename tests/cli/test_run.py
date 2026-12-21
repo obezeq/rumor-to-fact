@@ -111,7 +111,9 @@ def test_a_dry_run_writes_rows_a_raw_log_and_a_manifest(workspace: Workspace) ->
 def test_running_again_preserves_the_grades_already_typed(workspace: Workspace) -> None:
     runner.invoke(app, workspace.args("--dry-run"))
     graded = [
-        row.model_copy(update={"correccion": Grade.INCORRECT, "justificacion": "Justificación de prueba."})
+        row.model_copy(
+            update={"correccion": Grade.INCORRECT, "justificacion": "Justificación de prueba."}
+        )
         for row in read_results(workspace.out)
     ]
     write_results(workspace.out, graded)
@@ -126,26 +128,75 @@ def test_running_again_preserves_the_grades_already_typed(workspace: Workspace) 
     assert list((workspace.data / "runs").glob("*.resultados-before.csv")) == []
 
 
-def test_a_changed_answer_is_backed_up_before_its_grade_is_cleared(
-    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    runner.invoke(app, workspace.args("--dry-run"))
+def graded_real_answers(workspace: Workspace, monkeypatch: pytest.MonkeyPatch) -> bytes:
+    """Fill the results with graded answers; later calls answer something else."""
+    monkeypatch.setattr(
+        run_module, "build_client", lambda settings, **options: FakeChatClient("Una respuesta.")
+    )
+    runner.invoke(app, workspace.args())
     graded = [
         row.model_copy(update={"correccion": Grade.CORRECT}) for row in read_results(workspace.out)
     ]
     write_results(workspace.out, graded)
-    before = workspace.out.read_bytes()
     monkeypatch.setattr(
         run_module, "build_client", lambda settings, **options: FakeChatClient("Otra respuesta.")
     )
+    return workspace.out.read_bytes()
 
-    result = runner.invoke(app, workspace.args())
+
+def test_a_changed_answer_never_replaces_a_graded_row(
+    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = graded_real_answers(workspace, monkeypatch)
+
+    result = runner.invoke(app, workspace.args("--no-cache"))
+
+    assert result.exit_code == 0
+    assert workspace.out.read_bytes() == before
+    assert "20 graded row(s) kept their stored answer and grades" in result.output
+    assert list((workspace.data / "runs").glob("*.resultados-before.csv")) == []
+
+
+def test_replace_graded_backs_the_file_up_before_a_grade_is_cleared(
+    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = graded_real_answers(workspace, monkeypatch)
+
+    result = runner.invoke(app, workspace.args("--replace-graded"))
 
     (backup,) = (workspace.data / "runs").glob("*.resultados-before.csv")
     assert result.exit_code == 0
     assert backup.read_bytes() == before
-    assert "20 graded answer(s) changed" in result.output
+    assert "20 graded answer(s) were replaced" in result.output
     assert {row.correccion for row in read_results(workspace.out)} == {None}
+    assert {row.respuesta for row in read_results(workspace.out)} == {"Otra respuesta."}
+
+
+def test_a_dry_run_refuses_a_results_file_with_real_answers(
+    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = graded_real_answers(workspace, monkeypatch)
+
+    result = runner.invoke(app, workspace.args("--dry-run"))
+
+    assert result.exit_code == 1
+    assert "holds real answers" in result.output
+    assert workspace.out.read_bytes() == before
+
+
+def test_a_relative_config_path_is_read_from_the_current_directory(
+    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(workspace.config.parent)
+    arguments = [
+        workspace.config.name if value == str(workspace.config) else value
+        for value in workspace.args("--dry-run")
+    ]
+
+    result = runner.invoke(app, arguments)
+
+    assert result.exit_code == 0, result.output
+    assert len(read_results(workspace.out)) == 20
 
 
 def test_a_failed_call_does_not_replace_a_stored_answer(
@@ -160,7 +211,7 @@ def test_a_failed_call_does_not_replace_a_stored_answer(
     assert result.exit_code == 0
     assert workspace.out.read_bytes() == before
     assert "20 calls, 20 failed" in result.output
-    assert "20 failed call(s) did not replace" in result.output
+    assert "20 failed call(s) or placeholder(s) did not replace" in result.output
 
 
 def test_grades_saved_while_the_models_answer_are_not_overwritten(

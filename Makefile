@@ -1,4 +1,4 @@
-.PHONY: setup lint format typecheck test check run judge grade report
+.PHONY: setup lint format typecheck test check run judge grade report evidence
 
 setup:  ## Install the project and its development tools
 	uv sync
@@ -30,3 +30,6 @@ grade:  ## Grade the answers by hand, blind to the model
 
 report:  ## Regenerate the README tables from the data
 	uv run rtf report
+
+evidence:  ## Summarise every run into docs/evidence
+	uv run rtf evidence

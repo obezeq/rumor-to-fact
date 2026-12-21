@@ -404,9 +404,21 @@ def test_write_evidence_writes_one_file_per_run_and_an_index(data: Path) -> None
 
     written = write_evidence(data / "runs", data / "raw", out)
 
-    assert written == [out / "run-1.md", out / "README.md"]
+    assert written == [out / "run-1.md", out / "runs.md"]
     assert (out / "run-1.md").read_text(encoding="utf-8").startswith("<!-- Generated")
-    assert "[run-1](run-1.md)" in (out / "README.md").read_text(encoding="utf-8")
+    assert "[run-1](run-1.md)" in (out / "runs.md").read_text(encoding="utf-8")
+
+
+def test_write_evidence_leaves_the_folder_readme_alone(data: Path) -> None:
+    write_manifest(data, "run-1")
+    write_raw(data, "run-1", [call("vendor/large")])
+    out = data / "docs" / "evidence"
+    out.mkdir(parents=True)
+    (out / "README.md").write_text("# Evidence\n\nWritten by hand.\n", encoding="utf-8")
+
+    write_evidence(data / "runs", data / "raw", out)
+
+    assert (out / "README.md").read_text(encoding="utf-8") == "# Evidence\n\nWritten by hand.\n"
 
 
 def test_write_evidence_is_deterministic(data: Path) -> None:

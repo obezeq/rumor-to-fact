@@ -213,7 +213,7 @@ def test_evidence_writes_the_summaries(project: Path) -> None:
     out = project / "docs" / "evidence"
     assert result.exit_code == 0
     assert "Wrote 2 files" in result.output
-    assert sorted(path.name for path in out.iterdir()) == ["README.md", "run-1.md"]
+    assert sorted(path.name for path in out.iterdir()) == ["run-1.md", "runs.md"]
 
 
 def test_evidence_reports_an_unreadable_manifest(project: Path) -> None:

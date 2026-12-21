@@ -1,7 +1,9 @@
 # Evidence
 
-This folder holds the evidence summaries that the reporting layer of the tooling derives from
-the runs. They are generated files: do not edit them by hand.
+This folder holds the evidence summaries that `uv run rtf evidence` derives from the runs:
+one page per run, named after the run id, and an index of every run in `runs.md`. They are
+generated files: do not edit them by hand. This page is the only hand-written file here, and
+the command never touches it.
 
 Nothing has been generated yet. The folder fills up after the first evaluation run on the
 author's cases.
@@ -14,7 +16,7 @@ author's cases.
 | Run manifests, one JSON file per run | `data/runs/` | `rtf run` |
 | Answers, human grades and judge grades | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` |
 | Tables in the project document | The `AUTO` blocks of `README.md` | `rtf report` |
-| Evidence summaries | This folder | The reporting layer (`src/rumor_to_fact/reporting/`) |
+| Evidence summaries | This folder | `rtf evidence` |
 
 ## How to trace a number back to its source
 

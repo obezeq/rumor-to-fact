@@ -101,7 +101,7 @@ def test_the_judge_grades_are_scored_on_request() -> None:
 def test_error_responses_count_as_incorrect_and_are_reported_separately() -> None:
     rows = [
         row(1, C),
-        row(2, None, respuesta="[ERROR] HTTP 500 after 4 attempts"),
+        row(2, None, respuesta="[ERROR: HTTP 500 after 4 attempts]"),
         row(3, None, respuesta="[ERROR: empty response]"),
     ]
 
@@ -112,7 +112,7 @@ def test_error_responses_count_as_incorrect_and_are_reported_separately() -> Non
 
 
 def test_an_error_response_is_incorrect_whatever_grade_it_was_given() -> None:
-    (result,) = accuracy_by_model([row(1, C, respuesta="[ERROR] timeout")])
+    (result,) = accuracy_by_model([row(1, C, respuesta="[ERROR: timeout]")])
 
     assert (result.correct, result.incorrect, result.errors) == (0, 1, 1)
 

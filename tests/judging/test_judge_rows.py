@@ -114,7 +114,7 @@ def test_every_row_is_judged_again_when_asked() -> None:
 @pytest.mark.parametrize("only_missing", [True, False])
 def test_rows_whose_answer_is_an_error_marker_are_skipped(only_missing: bool) -> None:
     client = FakeChatClient(CORRECT)
-    failed = make_row(respuesta="[ERROR] the model did not answer")
+    failed = make_row(respuesta="[ERROR: the model did not answer]")
 
     judged = judge_rows([failed], [make_case()], client, JUDGE, only_missing=only_missing)
 
@@ -271,7 +271,7 @@ def test_keeps_asking_for_structured_output_while_the_plain_request_fails_too() 
 
 def test_reports_progress_after_each_judged_row() -> None:
     seen: list[tuple[int, int]] = []
-    rows = [make_row(1), make_row(2, respuesta="[ERROR] timeout"), make_row(3)]
+    rows = [make_row(1), make_row(2, respuesta="[ERROR: timeout]"), make_row(3)]
     cases = [make_case(1), make_case(2), make_case(3)]
 
     judge_rows(
@@ -294,7 +294,7 @@ def test_no_rows_means_no_calls() -> None:
 
 def test_rows_to_judge_lists_what_a_run_would_send() -> None:
     judged = make_row(1, correccion_juez=Grade.CORRECT)
-    failed = make_row(2, respuesta="[ERROR] timeout")
+    failed = make_row(2, respuesta="[ERROR: timeout]")
     orphan = make_row(99)
     pending = make_row(3)
     rows = [judged, failed, orphan, pending]

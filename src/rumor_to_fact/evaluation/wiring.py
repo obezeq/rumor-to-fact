@@ -2,13 +2,12 @@
 
 from collections.abc import Sequence
 
+from rumor_to_fact.domain import DRY_RUN_PREFIX
 from rumor_to_fact.llm.base import ChatClient, ChatRequest
 from rumor_to_fact.llm.cache import CachedChatClient
 from rumor_to_fact.llm.fake import FakeChatClient
 from rumor_to_fact.llm.openrouter import OpenRouterClient
 from rumor_to_fact.settings import EvaluationConfig, Settings
-
-DRY_RUN_PREFIX = "[DRY RUN]"
 
 
 class ModelSelectionError(ValueError):
@@ -53,4 +52,5 @@ def build_client(settings: Settings, *, dry_run: bool, use_cache: bool) -> ChatC
 
 
 def _dry_run_reply(request: ChatRequest) -> str:
-    return f"{DRY_RUN_PREFIX} No request was sent to {request.model}."
+    """Return the placeholder, which names no model so the blind session stays blind."""
+    return f"{DRY_RUN_PREFIX} No request was sent to the model."

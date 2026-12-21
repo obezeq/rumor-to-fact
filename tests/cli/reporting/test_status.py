@@ -34,7 +34,7 @@ def test_the_checklist_shows_real_counts(project: Path, write_cases: Callable[..
         project / "resultados.csv",
         [
             row(1, "vendor/large", Grade.CORRECT),
-            row(1, "other/small", respuesta="[ERROR] HTTP 500"),
+            row(1, "other/small", respuesta="[ERROR: HTTP 500]"),
             row(2, "vendor/large"),
         ],
     )

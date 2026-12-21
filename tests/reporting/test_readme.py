@@ -204,7 +204,7 @@ def test_the_accuracy_block_puts_human_and_judge_side_by_side() -> None:
         row(1, SMALL, C, C),
         row(2, SMALL, P, I),
         row(3, SMALL, I, I),
-        row(4, SMALL, None, None, respuesta="[ERROR] HTTP 500"),
+        row(4, SMALL, None, None, respuesta="[ERROR: HTTP 500]"),
         row(1, LARGE, C, None),
         row(2, LARGE, None, None),
     ]

@@ -81,7 +81,7 @@ def test_responses_are_done_when_every_call_has_an_answer() -> None:
 
 
 def test_failed_calls_are_not_collected_responses() -> None:
-    rows = [row(1, "vendor/model-1"), row(1, "vendor/model-2", respuesta="[ERROR] HTTP 500")]
+    rows = [row(1, "vendor/model-1"), row(1, "vendor/model-2", respuesta="[ERROR: HTTP 500]")]
 
     item = progress(cases(1), rows, config(models=2))[1]
 
@@ -113,7 +113,7 @@ def test_grades_are_done_when_every_row_is_graded() -> None:
 
 
 def test_a_failed_call_needs_no_grade() -> None:
-    rows = [row(1, human=Grade.CORRECT), row(2, respuesta="[ERROR] timeout")]
+    rows = [row(1, human=Grade.CORRECT), row(2, respuesta="[ERROR: timeout]")]
 
     item = progress(cases(2), rows, config(models=1))[2]
 

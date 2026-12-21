@@ -4,7 +4,6 @@ from rumor_to_fact.analysis.accuracy import (
     ModelAccuracy,
     accuracy_by_model,
     effective_grade,
-    is_error_response,
 )
 from rumor_to_fact.domain import Grade, ResultRow
 
@@ -132,19 +131,6 @@ def test_partial_credit_is_configurable() -> None:
 def test_partial_credit_outside_zero_to_one_is_rejected(credit: float) -> None:
     with pytest.raises(ValueError, match="partial_credit"):
         accuracy_by_model([row(1, C)], partial_credit=credit)
-
-
-@pytest.mark.parametrize(
-    ("answer", "expected"),
-    [
-        ("[ERROR] HTTP 429", True),
-        ("  [ERROR: empty response]", True),
-        ("Según fuentes, [ERROR] no es un marcador aquí", False),
-        ("", False),
-    ],
-)
-def test_is_error_response_looks_at_the_start_of_the_answer(answer: str, expected: bool) -> None:
-    assert is_error_response(answer) is expected
 
 
 def test_effective_grade_reads_the_requested_column() -> None:

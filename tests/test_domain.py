@@ -10,6 +10,7 @@ from rumor_to_fact.domain import (
     ModelSpec,
     ResultRow,
     RunParams,
+    is_error_answer,
 )
 
 
@@ -111,3 +112,19 @@ def test_result_row_accepts_a_grade() -> None:
         correccion=Grade.PARTIAL,
     )
     assert row.correccion is Grade.PARTIAL
+
+
+@pytest.mark.parametrize(
+    "answer",
+    ["[ERROR: empty response]", "[ERROR] HTTP 429", "  [ERROR: timeout]"],
+)
+def test_an_answer_that_starts_with_the_error_marker_is_an_error(answer: str) -> None:
+    assert is_error_answer(answer)
+
+
+@pytest.mark.parametrize(
+    "answer",
+    ["", "Una respuesta.", "Error: no lo sé", "Según fuentes, [ERROR] no es un marcador aquí"],
+)
+def test_any_other_text_is_a_real_answer(answer: str) -> None:
+    assert not is_error_answer(answer)

@@ -3,9 +3,8 @@
 from dataclasses import dataclass
 from typing import Literal
 
-from rumor_to_fact.domain import Grade, ResultRow
+from rumor_to_fact.domain import Grade, ResultRow, is_error_answer
 
-ERROR_PREFIX = "[ERROR"
 PARTIAL_CREDIT = 0.5
 
 type GradeSource = Literal["human", "judge"]
@@ -41,17 +40,12 @@ class ModelAccuracy:
     lenient_score: float | None
 
 
-def is_error_response(answer: str) -> bool:
-    """Tell whether an answer is the marker the runner writes for a failed call."""
-    return answer.lstrip().startswith(ERROR_PREFIX)
-
-
 def effective_grade(row: ResultRow, source: GradeSource) -> Grade | None:
     """Return the grade that counts for a row, or None when it is still ungraded.
 
     A failed call is incorrect whatever its grade columns hold: the model gave no answer.
     """
-    if is_error_response(row.respuesta):
+    if is_error_answer(row.respuesta):
         return Grade.INCORRECT
     return row.correccion if source == "human" else row.correccion_juez
 
@@ -95,7 +89,7 @@ def _score(
         correct=correct,
         partial=partial,
         incorrect=grades.count(Grade.INCORRECT),
-        errors=sum(is_error_response(row.respuesta) for row in rows),
+        errors=sum(is_error_answer(row.respuesta) for row in rows),
         strict_accuracy=correct / graded if graded else None,
         lenient_score=(correct + partial_credit * partial) / graded if graded else None,
     )

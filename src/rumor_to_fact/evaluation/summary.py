@@ -1,9 +1,8 @@
 """The human-readable summary printed at the end of a run."""
 
-from rumor_to_fact.domain import ResultRow
+from rumor_to_fact.domain import ResultRow, is_error_answer
 from rumor_to_fact.evaluation.merging import MergeOutcome
 from rumor_to_fact.evaluation.paths import RunPaths
-from rumor_to_fact.evaluation.runner import is_error_answer
 
 
 def describe_run(

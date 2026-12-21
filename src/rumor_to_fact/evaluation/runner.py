@@ -8,13 +8,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from rumor_to_fact.domain import Case, ModelSpec, ResultRow
+from rumor_to_fact.domain import ERROR_MARKER, Case, ModelSpec, ResultRow
 from rumor_to_fact.llm.base import ChatClient, ChatMessage, ChatRequest, ChatResult, LLMError
 from rumor_to_fact.settings import EvaluationConfig
 from rumor_to_fact.storage.raw_log import RawLog
 
 MAX_WORKERS = 4
-ERROR_PREFIX = "[ERROR: "
 EMPTY_RESPONSE = "empty response"
 
 
@@ -73,7 +72,7 @@ def run_evaluation(
     model, so the repetitions are distinct requests and still identical across models.
 
     A call that fails or returns no text does not stop the run: its row holds an explicit
-    ``[ERROR: ...]`` marker instead of an answer (see ``is_error_answer``).
+    ``[ERROR: ...]`` marker instead of an answer (see ``domain.is_error_answer``).
 
     Args:
         cases: The test cases, in the order they are sent.
@@ -111,11 +110,6 @@ def build_messages(system_prompt: str, case: Case) -> tuple[ChatMessage, ...]:
         ChatMessage(role="system", content=system_prompt),
         ChatMessage(role="user", content=case.entrada),
     )
-
-
-def is_error_answer(respuesta: str) -> bool:
-    """Tell whether an answer cell holds an error marker instead of a model answer."""
-    return respuesta.startswith(ERROR_PREFIX)
 
 
 def new_run_id(now: datetime | None = None) -> str:
@@ -171,7 +165,7 @@ def _answer_cell(text: str, error: str | None) -> str:
     """Return the answer as stored in the results file, or a one-line error marker."""
     if error is None:
         return text.strip()
-    return f"{ERROR_PREFIX}{' '.join(error.split())}]"
+    return f"{ERROR_MARKER}: {' '.join(error.split())}]"
 
 
 def _raw_record(

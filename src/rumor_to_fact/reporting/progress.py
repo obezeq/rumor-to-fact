@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from rumor_to_fact.analysis.accuracy import GradeSource, effective_grade, is_error_response
-from rumor_to_fact.domain import Case, ResultRow
+from rumor_to_fact.analysis.accuracy import GradeSource, effective_grade
+from rumor_to_fact.domain import Case, ResultRow, is_error_answer
 from rumor_to_fact.settings import EvaluationConfig
 from rumor_to_fact.validation import MAX_CASES, MIN_CASES
 
@@ -42,7 +42,7 @@ def render_checklist(items: list[ProgressItem]) -> str:
 
 def _responses(cases: list[Case], rows: list[ResultRow], config: EvaluationConfig) -> ProgressItem:
     expected = len(cases) * len(config.models) * config.params.repetitions
-    failed = sum(is_error_response(row.respuesta) for row in rows)
+    failed = sum(is_error_answer(row.respuesta) for row in rows)
     collected = len(rows) - failed
     detail = f"{collected} of {expected}"
     if failed:

@@ -7,11 +7,17 @@ from typing import Any
 
 import pytest
 
-from rumor_to_fact.domain import Case, ModelKind, ModelSpec, ResultRow, RunParams
+from rumor_to_fact.domain import (
+    Case,
+    ModelKind,
+    ModelSpec,
+    ResultRow,
+    RunParams,
+    is_error_answer,
+)
 from rumor_to_fact.evaluation.runner import (
     MAX_WORKERS,
     build_messages,
-    is_error_answer,
     new_run_id,
     run_evaluation,
 )

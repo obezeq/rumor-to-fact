@@ -69,6 +69,17 @@ class ResultRow(BaseModel):
     ejecucion: str = ""
 
 
+ERROR_MARKER = "[ERROR"
+
+
+def is_error_answer(answer: str) -> bool:
+    """Tell whether an answer cell holds the marker of a failed call, not a model answer.
+
+    The runner writes ``[ERROR: reason]`` when a model fails or returns no text.
+    """
+    return answer.lstrip().startswith(ERROR_MARKER)
+
+
 CASE_COLUMNS = ["id", "entrada", "respuesta_esperada", "criterio", "fenomeno"]
 RESULT_COLUMNS = [
     "id",

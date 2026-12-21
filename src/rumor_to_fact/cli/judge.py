@@ -6,12 +6,11 @@ from typing import Annotated, NoReturn
 
 import typer
 
-from rumor_to_fact.domain import Case, ResultRow
+from rumor_to_fact.domain import Case, ResultRow, is_error_answer
 from rumor_to_fact.grading.store import JUDGE_COLUMNS, save_columns
 from rumor_to_fact.judging.judge import (
     FAILED_MARKER,
     UNPARSED_MARKER,
-    is_error_answer,
     judge_rows,
     rows_to_judge,
 )

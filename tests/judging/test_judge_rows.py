@@ -6,7 +6,6 @@ from rumor_to_fact.domain import Case, Grade, ResultRow
 from rumor_to_fact.judging.judge import (
     FAILED_MARKER,
     UNPARSED_MARKER,
-    is_error_answer,
     judge_rows,
     rows_to_judge,
 )
@@ -303,15 +302,3 @@ def test_rows_to_judge_lists_what_a_run_would_send() -> None:
 
     assert rows_to_judge(rows, cases) == [pending]
     assert rows_to_judge(rows, cases, only_missing=False) == [judged, pending]
-
-
-@pytest.mark.parametrize("answer", ["[ERROR] timeout", "[ERROR: empty response]", "  [ERROR] x"])
-def test_an_answer_that_starts_with_the_error_marker_is_an_error(answer: str) -> None:
-    assert is_error_answer(answer)
-
-
-@pytest.mark.parametrize(
-    "answer", ["", "Una respuesta.", "Error: no lo sé", "Dijo [ERROR] al final"]
-)
-def test_any_other_text_is_a_real_answer(answer: str) -> None:
-    assert not is_error_answer(answer)

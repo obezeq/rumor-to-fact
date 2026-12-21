@@ -6,8 +6,7 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
-from rumor_to_fact.domain import ResultRow
-from rumor_to_fact.evaluation.runner import is_error_answer
+from rumor_to_fact.domain import ResultRow, is_error_answer
 from rumor_to_fact.settings import EvaluationConfig
 
 

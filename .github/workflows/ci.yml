@@ -38,11 +38,5 @@ jobs:
       - name: Test with coverage
         run: uv run pytest -q --cov --cov-report=term-missing
 
-      # The report command is added by a later change; until then this step is skipped.
       - name: Check that the README matches the data
-        run: |
-          if uv run rtf report --help > /dev/null 2>&1; then
-            uv run rtf report --check
-          else
-            echo "rtf report is not available yet; skipping the README check."
-          fi
+        run: uv run rtf report --check

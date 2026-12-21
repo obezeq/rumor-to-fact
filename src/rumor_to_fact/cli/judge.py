@@ -1,25 +1,46 @@
 """The ``rtf judge`` command: grade the answers with the judge model."""
 
 from pathlib import Path
-from typing import Annotated, NoReturn
+from typing import Annotated
 
 import typer
 
-from rumor_to_fact.domain import Case, ResultRow, is_error_answer
+from rumor_to_fact.cli._project import (
+    DATA_DIR,
+    RESULTS_FILE,
+    CasesOption,
+    ConfigOption,
+    ResultsOption,
+    at_root,
+    fail,
+    load_cases,
+    load_evaluation_config,
+    load_results,
+)
+from rumor_to_fact.domain import Case, ResultRow, is_error_answer, is_placeholder_answer
+from rumor_to_fact.evaluation.runner import new_run_id
 from rumor_to_fact.evaluation.wiring import build_client
-from rumor_to_fact.grading.store import JUDGE_COLUMNS, save_columns
+from rumor_to_fact.grading.store import JUDGE_COLUMNS, ColumnSaver
 from rumor_to_fact.judging.judge import (
     FAILED_MARKER,
     UNPARSED_MARKER,
+    JudgeParseError,
     judge_rows,
+    parse_verdict,
     rows_to_judge,
 )
+from rumor_to_fact.judging.manifest import (
+    JudgeCounts,
+    MixedJudgeError,
+    check_same_judge,
+    judge_run_name,
+    write_judge_manifest,
+)
 from rumor_to_fact.judging.prompts import JudgePromptError, build_judge_messages
-from rumor_to_fact.llm.base import ChatMessage, LLMError
-from rumor_to_fact.settings import ConfigError, JudgeConfig, load_config, load_settings, repo_root
-from rumor_to_fact.storage.cases import read_cases
-from rumor_to_fact.storage.results import read_results, write_results
-from rumor_to_fact.storage.table import TableFileError
+from rumor_to_fact.llm.base import ChatClient, ChatMessage, ChatResult, LLMError
+from rumor_to_fact.settings import JudgeConfig, load_settings
+from rumor_to_fact.storage.raw_log import RawLog
+from rumor_to_fact.storage.results import write_results
 
 
 def register(app: typer.Typer) -> None:
@@ -28,17 +49,9 @@ def register(app: typer.Typer) -> None:
 
 
 def judge_answers(
-    results: Annotated[
-        Path | None,
-        typer.Option(help="Results file to judge. Default: resultados.csv at the repo root."),
-    ] = None,
-    cases: Annotated[
-        Path | None,
-        typer.Option(help="Cases file with the criteria. Default: casos.csv at the repo root."),
-    ] = None,
-    config: Annotated[
-        Path, typer.Option(help="Evaluation config that names the judge model.")
-    ] = Path("config/evaluation.toml"),
+    results: ResultsOption = None,
+    cases: CasesOption = None,
+    config: ConfigOption = None,
     prompt_version: Annotated[
         str | None,
         typer.Option(help="Judge prompt variant, such as v1 or v2. Default: the config's."),
@@ -56,20 +69,33 @@ def judge_answers(
             "for the A/B comparison. Every answer is judged for it."
         ),
     ] = None,
+    data_dir: Annotated[
+        Path | None,
+        typer.Option(
+            help="Folder for the raw log (raw/) and the manifest (runs/) of the judge run. "
+            "Default: data at the repo root."
+        ),
+    ] = None,
     dry_run: Annotated[
         bool,
         typer.Option("--dry-run", help="Show what would be sent; call no API and write no file."),
     ] = False,
+    no_cache: Annotated[
+        bool,
+        typer.Option("--no-cache", help="Ask the judge even for requests answered before."),
+    ] = False,
 ) -> None:
     """Grade the answers with the judge model, which never sees the model behind them.
 
-    Only the judge columns are written; the author's grades are never touched.
+    Only the judge columns are written; the author's grades are never touched. Every
+    exchange with the judge is kept in a raw log, next to a manifest that names the judge
+    model and the prompt version.
     """
-    results_path = results if results is not None else repo_root() / "resultados.csv"
-    cases_path = cases if cases is not None else repo_root() / "casos.csv"
+    results_path = results if results is not None else at_root(RESULTS_FILE)
     separate_file = out is not None and out.resolve() != results_path.resolve()
+    target = out if out is not None and separate_file else results_path
     judge = _judge_config(config, prompt_version)
-    case_list, rows = _read_inputs(cases_path, results_path)
+    case_list, rows = load_cases(cases), load_results(results_path)
     if not rows:
         typer.echo("No results yet: there is nothing to judge. Run the evaluation first.")
         return
@@ -89,42 +115,80 @@ def judge_answers(
             typer.echo(f"\n--- {message.role} ---\n{message.content}")
         return
 
+    data = data_dir if data_dir is not None else at_root(DATA_DIR)
+    client = _client(
+        rows, judge, data / "runs", results_path, mixing=only_missing, cached=not no_cache
+    )
+    run_name = judge_run_name(run_id := new_run_id())
+    raw_log = RawLog(data / "raw" / f"{run_name}.jsonl")
+    if separate_file:
+        write_results(target, [_without_judge_grade(row) for row in rows])
+    saver = ColumnSaver(target, JUDGE_COLUMNS)
     try:
-        client = build_client(load_settings(), dry_run=False, use_cache=True)
-    except LLMError as error:
-        _fail(str(error))
-    with typer.progressbar(length=len(pending), label="Judging") as bar:
-        judged = judge_rows(
-            rows,
-            case_list,
-            client,
-            judge,
-            only_missing=only_missing,
-            on_progress=lambda done, total: bar.update(1),
-        )
-    if out is not None and separate_file:
-        write_results(out, judged)
-    else:
-        save_columns(results_path, judged, JUDGE_COLUMNS)
-    typer.echo(f"Saved to {out if separate_file else results_path}")
-    _report_outcome(pending, judged)
+        with typer.progressbar(length=len(pending), label="Judging") as bar:
+            judged = judge_rows(
+                rows,
+                case_list,
+                client,
+                judge,
+                only_missing=only_missing,
+                on_progress=lambda done, total: bar.update(1),
+                on_judged=saver.add,
+                raw_log=raw_log,
+                run_id=run_id,
+            )
+    finally:
+        saver.flush()
+    counts = _count(pending, judged)
+    write_judge_manifest(
+        data / "runs" / f"{run_name}.json",
+        run_id=run_id,
+        judge=judge,
+        results_file=target,
+        raw_log=raw_log.path,
+        counts=counts,
+        only_missing=only_missing,
+    )
+    typer.echo(f"Saved to {target}")
+    typer.echo(f"Raw log: {raw_log.path}")
+    _report_outcome(counts)
 
 
-def _judge_config(config_path: Path, prompt_version: str | None) -> JudgeConfig:
-    try:
-        judge = load_config(config_path).judge
-    except ConfigError as error:
-        _fail(str(error))
+def _judge_config(config_path: Path | None, prompt_version: str | None) -> JudgeConfig:
+    judge = load_evaluation_config(config_path).judge
     if prompt_version is None:
         return judge
     return judge.model_copy(update={"prompt_version": prompt_version})
 
 
-def _read_inputs(cases_path: Path, results_path: Path) -> tuple[list[Case], list[ResultRow]]:
+def _client(
+    rows: list[ResultRow],
+    judge: JudgeConfig,
+    runs_dir: Path,
+    results_path: Path,
+    *,
+    mixing: bool,
+    cached: bool,
+) -> ChatClient:
+    """Check that the run would not mix judges in one file, then build the judge client.
+
+    The cache keeps a reply only when its verdict can be read, so an unparsed reply is
+    asked again on the next run instead of being served from disk forever.
+    """
     try:
-        return read_cases(cases_path), read_results(results_path)
-    except (TableFileError, OSError) as error:
-        _fail(str(error))
+        if mixing:
+            check_same_judge(rows, judge, runs_dir, results_path)
+        return build_client(load_settings(), dry_run=False, use_cache=cached, accept=_has_a_verdict)
+    except (MixedJudgeError, LLMError) as error:
+        fail(str(error))
+
+
+def _has_a_verdict(result: ChatResult) -> bool:
+    try:
+        parse_verdict(result.text)
+    except JudgeParseError:
+        return False
+    return True
 
 
 def _first_request(
@@ -135,38 +199,53 @@ def _first_request(
     try:
         return build_judge_messages(case, row.respuesta, judge.prompt_version)
     except JudgePromptError as error:
-        _fail(str(error))
+        fail(str(error))
+
+
+def _without_judge_grade(row: ResultRow) -> ResultRow:
+    return row.model_copy(update={"correccion_juez": None, "justificacion_juez": ""})
 
 
 def _report_skipped(rows: list[ResultRow], cases: list[Case]) -> None:
     known = {case.id for case in cases}
     errors = sum(is_error_answer(row.respuesta) for row in rows)
+    placeholders = sum(is_placeholder_answer(row.respuesta) for row in rows)
     orphans = sum(row.id not in known for row in rows)
     if errors:
         typer.echo(f"Error answers skipped: {errors}")
+    if placeholders:
+        typer.echo(f"Dry-run placeholders skipped: {placeholders}")
     if orphans:
         typer.echo(f"Answers without a case skipped: {orphans}")
 
 
-def _report_outcome(pending: list[ResultRow], judged: list[ResultRow]) -> None:
-    """Summarise the run; exit with an error code when a call to the judge failed."""
-    sent = {(row.id, row.modelo, row.repeticion) for row in pending}
-    outcome = [row for row in judged if (row.id, row.modelo, row.repeticion) in sent]
+def _count(pending: list[ResultRow], judged: list[ResultRow]) -> JudgeCounts:
+    """Count how the answers that were sent ended."""
+    sent = {row.key for row in pending}
+    outcome = [row for row in judged if row.key in sent]
     graded = sum(row.correccion_juez is not None for row in outcome)
     unparsed = sum(row.justificacion_juez.startswith(UNPARSED_MARKER) for row in outcome)
-    failed = len(outcome) - graded - unparsed
-    typer.echo(
-        f"Answers judged: {len(outcome)} (graded {graded}, unparsed {unparsed}, failed {failed})"
+    return JudgeCounts(
+        sent=len(outcome),
+        graded=graded,
+        unparsed=unparsed,
+        failed=len(outcome) - graded - unparsed,
     )
-    if unparsed:
+
+
+def _report_outcome(counts: JudgeCounts) -> None:
+    """Summarise the run; exit with an error code when a call to the judge failed."""
+    typer.echo(
+        f"Answers judged: {counts.sent} (graded {counts.graded}, unparsed {counts.unparsed}, "
+        f"failed {counts.failed})"
+    )
+    if counts.unparsed:
         typer.echo(
             f"Unparsed replies are kept in justificacion_juez after {UNPARSED_MARKER} "
-            "and have no grade."
+            "and have no grade; they are asked again on the next run."
         )
-    if failed:
-        _fail(f"{failed} judge calls failed (see {FAILED_MARKER} notes); run the command again.")
-
-
-def _fail(message: str) -> NoReturn:
-    typer.echo(f"error: {message}", err=True)
-    raise typer.Exit(code=1)
+    if counts.failed:
+        fail(
+            f"{counts.failed} judge calls failed (see {FAILED_MARKER} notes); "
+            "run the command again."
+        )

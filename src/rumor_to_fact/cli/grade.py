@@ -1,16 +1,19 @@
 """The ``rtf grade`` command: the author grades the answers by hand, blind to the model."""
 
-from pathlib import Path
 from typing import Annotated
 
 import typer
 
+from rumor_to_fact.cli._project import (
+    RESULTS_FILE,
+    CasesOption,
+    ResultsOption,
+    at_root,
+    load_cases,
+    load_results,
+)
 from rumor_to_fact.grading.session import grade_interactively
 from rumor_to_fact.grading.store import HUMAN_COLUMNS, save_columns
-from rumor_to_fact.settings import repo_root
-from rumor_to_fact.storage.cases import read_cases
-from rumor_to_fact.storage.results import read_results
-from rumor_to_fact.storage.table import TableFileError
 
 
 def register(app: typer.Typer) -> None:
@@ -19,14 +22,8 @@ def register(app: typer.Typer) -> None:
 
 
 def grade_answers(
-    results: Annotated[
-        Path | None,
-        typer.Option(help="Results file to grade. Default: resultados.csv at the repo root."),
-    ] = None,
-    cases: Annotated[
-        Path | None,
-        typer.Option(help="Cases file with the criteria. Default: casos.csv at the repo root."),
-    ] = None,
+    results: ResultsOption = None,
+    cases: CasesOption = None,
     all_answers: Annotated[
         bool,
         typer.Option("--all", help="Offer every answer again, not only those without a grade."),
@@ -40,13 +37,8 @@ def grade_answers(
     Each grade is saved as soon as it is typed, so the session can be stopped
     with q and resumed later. Only the author's columns are written.
     """
-    results_path = results if results is not None else repo_root() / "resultados.csv"
-    cases_path = cases if cases is not None else repo_root() / "casos.csv"
-    try:
-        case_list, rows = read_cases(cases_path), read_results(results_path)
-    except (TableFileError, OSError) as error:
-        typer.echo(f"error: {error}", err=True)
-        raise typer.Exit(code=1) from error
+    results_path = results if results is not None else at_root(RESULTS_FILE)
+    case_list, rows = load_cases(cases), load_results(results_path)
     if not rows:
         typer.echo("No results yet: there is nothing to grade. Run the evaluation first.")
         return

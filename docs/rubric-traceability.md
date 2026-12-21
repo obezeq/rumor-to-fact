@@ -16,13 +16,20 @@ Most content rows are **Author pending** on purpose: the phenomenon, the test ca
 criteria, the human grading, the source verification and the analysis must be the author's
 own work. Update a row by hand when the part it describes is finished.
 
+The statuses below were last reviewed on 2026-12-21. On that date the root `casos.csv` and
+`resultados.csv` held only their header row, no dataset was published, and every "To be
+written by the author" box of the README was empty. "Checked in the live smoke run" means
+that the tooling behind a row was exercised against the real OpenRouter API on the AI-written
+demo fixtures ([`evidence/live-smoke-run.md`](evidence/live-smoke-run.md)). That run tests
+the tooling; it meets no requirement of the assignment.
+
 ## The eight rubric indicators
 
 | Criterion | Indicator (5 points each) | What the top mark requires | Where | Status |
 |---|---|---|---|---|
 | 3b | Design of the evaluation | 15 to 20 own cases of varied difficulty, with expected answers and precise criteria, published as a public Hugging Face dataset with a complete card | `casos.csv`, `ficha-dataset.md`, README Step 2 and Step 6; checked by `rtf validate` | Author pending (validator and card template: Tooling ready) |
 | 3b | Justification of the role of the linguist | Justifies, with examples from the own evaluation, why designing cases and criteria needs linguistic knowledge | README Step 2, the last line of its author box (justification with examples from the own cases and criteria) | Author pending |
-| 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | `evaluar.py`, `config/evaluation.toml`, `resultados.csv`, README Step 3 and Step 4 | Author pending (run, blind grading, judge and agreement: Tooling ready) |
+| 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | `evaluar.py`, `config/evaluation.toml`, `resultados.csv`, README Step 3 and Step 4 | Author pending (run, blind grading, judge and agreement: Tooling ready; run and judge checked in the live smoke run) |
 | 3c | Analysis of the results | Accuracy per model, the most interesting failures explained, patterns, assessment of the judge, comparison with the leaderboards | README Step 5 | Author pending (accuracy table: Tooling ready) |
 | 3e | Collaboration strategies | Sources of the collaboration report verified; the three strategies analysed critically with primary sources; a reasoned assessment that includes the opposing arguments | README Step 8 (report A) and Step 9 | Author pending |
 | 3e | Reflection on collaboration | Relates to the own experience what each profile contributes and why they need to collaborate | README Part 3, "What each profile contributes and why they need to collaborate" | Author pending |
@@ -35,7 +42,7 @@ own work. Update a row by hand when the part it describes is finished.
 
 | # | Requirement | Where | Status |
 |---|---|---|---|
-| D1 | A GitHub repository with `README.md`, `casos.csv`, `resultados.csv`, `ficha-dataset.md` and `evaluar.py` at the root | Repository root | Tooling ready (the five files exist; three of them wait for content) |
+| D1 | A GitHub repository with `README.md`, `casos.csv`, `resultados.csv`, `ficha-dataset.md` and `evaluar.py` at the root | Repository root | Tooling ready (the five files exist; `casos.csv`, `resultados.csv`, `ficha-dataset.md` and the author boxes of `README.md` wait for content) |
 | D2 | Link to the repository and link to the dataset on Hugging Face | README Step 6 | Author pending |
 | D3 | Class presentation of at most five minutes: the phenomenon and the three most interesting failures | Outside the repository | Author pending |
 
@@ -50,14 +57,14 @@ own work. Update a row by hand when the part it describes is finished.
 | 2.3 | The cases are the author's own: not copied, not asked from a model | `casos.csv` | Author pending (no tool or agent writes cases; `examples/demo/` is labelled as not part of the dataset) |
 | 2.4 | Cases of varied difficulty | `casos.csv`, README Step 2 | Author pending |
 | 2.5 | Precise grading criteria | `casos.csv`; `rtf validate` flags criteria that are too short | Author pending |
-| 3.1 | At least three OpenRouter models of different kinds: large commercial, open weights, small | `config/evaluation.toml`; enforced by `tests/test_repo_files.py` | Tooling ready (configured, not run yet) |
-| 3.2 | At least one model from Mistral AI | `config/evaluation.toml`; enforced by the same test | Tooling ready (configured, not run yet) |
-| 3.3 | A Python script `evaluar.py` that reads `casos.csv`, sends each case to the models and saves every answer in `resultados.csv` | `evaluar.py`, `src/rumor_to_fact/evaluation/` | Tooling ready |
-| 3.4 | The same system prompt and the same parameters for every model | `config/evaluation.toml` (one `[params]` table, no per-model override), `config/prompts/system.txt` | Tooling ready |
+| 3.1 | At least three OpenRouter models of different kinds: large commercial, open weights, small | `config/evaluation.toml`; enforced by `tests/test_repo_files.py` | Tooling ready (five models configured; all five answered in the live smoke run; not run on the author's cases) |
+| 3.2 | At least one model from Mistral AI | `config/evaluation.toml`; enforced by the same test | Tooling ready (two Mistral AI models configured; both answered in the live smoke run; not run on the author's cases) |
+| 3.3 | A Python script `evaluar.py` that reads `casos.csv`, sends each case to the models and saves every answer in `resultados.csv` | `evaluar.py`, `src/rumor_to_fact/evaluation/` | Tooling ready (checked in the live smoke run) |
+| 3.4 | The same system prompt and the same parameters for every model | `config/evaluation.toml` (one `[params]` table, no per-model override), `config/prompts/system.txt` | Tooling ready (every model accepted the shared parameters in the live smoke run) |
 | 4.1 | The author grades every answer (`correcta`, `parcialmente correcta`, `incorrecta`) with a short justification when it is not obvious | Columns `correccion` and `justificacion` of `resultados.csv`; `rtf grade` | Author pending (blind grading session: Tooling ready) |
-| 4.2 | A judge model grades the same answers with the same criteria, in another column | Columns `correccion_juez` and `justificacion_juez`; `rtf judge`, `config/prompts/` | Tooling ready |
-| 4.3 | Compare the two gradings: where they agree, where they differ, and who is right | README Step 4 | Author pending (agreement table: Tooling ready) |
-| 5.1 | A table with the accuracy of each model | README Step 5, block `AUTO:accuracy` | Tooling ready |
+| 4.2 | A judge model grades the same answers with the same criteria, in another column | Columns `correccion_juez` and `justificacion_juez`; `rtf judge`, `config/prompts/` | Tooling ready (both prompt versions checked in the live smoke run) |
+| 4.3 | Compare the two gradings: where they agree, where they differ, and who is right | README Step 4, block `AUTO:agreement`; `rtf ab-judge` | Author pending (agreement table and prompt comparison: Tooling ready; both need the author's grades) |
+| 5.1 | A table with the accuracy of each model | README Step 5, block `AUTO:accuracy` | Tooling ready (the block shows "No results yet" until answers are graded) |
 | 5.2 | The three most interesting failures, with input, answer and explanation | README Step 5 | Author pending |
 | 5.3 | What the failed cases have in common | README Step 5 | Author pending |
 | 5.4 | Differences between large, open and small models | README Step 5 | Author pending |

@@ -9,7 +9,7 @@ import random
 from collections.abc import Callable
 from enum import Enum
 
-from rumor_to_fact.domain import Case, Grade, ResultRow
+from rumor_to_fact.domain import Case, Grade, ResultRow, is_error_answer
 
 
 class _Command(Enum):
@@ -47,7 +47,8 @@ def grade_interactively(
     Only the author's two columns change, and the rows passed in are not modified. The
     grader types ``c``, ``p`` or ``i`` (or the full label), ``s`` to skip an answer and
     ``q`` to stop; the end of the input stops too. An answer whose case is unknown cannot
-    be graded and is not offered.
+    be graded and is not offered. A failed call is not offered either: it holds the
+    provider's error text, which can name the model, and there is no answer to grade.
 
     Args:
         rows: The result rows, graded or not.
@@ -65,7 +66,12 @@ def grade_interactively(
     """
     graded = [row.model_copy() for row in rows]
     cases_by_id = {case.id: case for case in cases}
-    gradable = [index for index, row in enumerate(graded) if row.id in cases_by_id]
+    known = [index for index, row in enumerate(graded) if row.id in cases_by_id]
+    gradable = [index for index in known if not is_error_answer(graded[index].respuesta)]
+    if len(gradable) < len(known):
+        output_fn(
+            f"Failed calls skipped: {len(known) - len(gradable)} (there is no answer to grade)."
+        )
     queue = [index for index in gradable if graded[index].correccion is None or not only_missing]
     if not queue:
         output_fn("Nothing to grade: every answer that can be graded already has a grade.")

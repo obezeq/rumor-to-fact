@@ -86,7 +86,9 @@ def _models_block(config: EvaluationConfig) -> str:
     return (
         f"{table}\n\n"
         f"Shared by every evaluated model: temperature {params.temperature}, "
-        f"max_tokens {params.max_tokens}, seed {seed}, repetitions {params.repetitions}.\n\n"
+        f"max_tokens {params.max_tokens}, seed {seed}, repetitions {params.repetitions}, "
+        f"reasoning effort {params.reasoning_effort or 'not set (each model uses its default)'}, "
+        f"require_parameters {str(params.require_parameters).lower()}.\n\n"
         f"Judge, as configured: `{judge.model}` (prompt version {judge.prompt_version}, "
         f"temperature {judge.temperature} requested, which the provider may ignore, "
         f"max_tokens {judge.max_tokens})."

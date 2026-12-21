@@ -187,11 +187,21 @@ def test_the_models_block_lists_the_config() -> None:
         "| Small | `other/small` | Small | Other | Europe |\n"
         "\n"
         "Shared by every evaluated model: temperature 0.0, max_tokens 700, seed 7, "
-        "repetitions 1.\n"
+        "repetitions 1, reasoning effort not set (each model uses its default), "
+        "require_parameters true.\n"
         "\n"
         "Judge, as configured: `third/judge` (prompt version v2, temperature 0.0 requested, "
         "which the provider may ignore, max_tokens 500)."
     )
+
+
+def test_the_models_block_names_a_shared_reasoning_effort() -> None:
+    params = RunParams(reasoning_effort="low", require_parameters=False)
+    configured = config().model_copy(update={"params": params})
+
+    models = build_readme_blocks([], [], configured)["models"]
+
+    assert "reasoning effort low, require_parameters false." in models
 
 
 def test_the_models_block_says_when_there_is_no_seed() -> None:

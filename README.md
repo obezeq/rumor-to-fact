@@ -180,7 +180,7 @@ IberBench; `open_weights` is any larger open-weights model. The evaluated models
 | Mistral Small 4 | `mistralai/mistral-small-2603` | Open weights | Mistral AI | Europe |
 | Llama 3.2 3B Instruct | `meta-llama/llama-3.2-3b-instruct` | Small | Meta | USA |
 
-Shared by every evaluated model: temperature 0.0, max_tokens 700, seed 7, repetitions 1.
+Shared by every evaluated model: temperature 0.0, max_tokens 700, seed 7, repetitions 1, reasoning effort not set (each model uses its default), require_parameters true.
 
 Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperature 0.0 requested, which the provider may ignore, max_tokens 500).
 

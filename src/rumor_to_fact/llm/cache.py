@@ -6,9 +6,11 @@ difference maps to another one. An entry holds the request and the result, never
 key: neither of them carries credentials.
 """
 
+import contextlib
 import hashlib
 import json
 import threading
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -36,16 +38,32 @@ def cache_key(request: ChatRequest) -> str:
 class CachedChatClient:
     """A chat client that answers from disk when it has seen the same request before."""
 
-    def __init__(self, inner: ChatClient, directory: Path | None = None) -> None:
-        """Wrap ``inner``, keeping entries in ``directory`` (``.cache/llm`` by default)."""
+    def __init__(
+        self,
+        inner: ChatClient,
+        directory: Path | None = None,
+        *,
+        accept: Callable[[ChatResult], bool] | None = None,
+    ) -> None:
+        """Wrap ``inner``, keeping entries in ``directory`` (``.cache/llm`` by default).
+
+        Args:
+            inner: The client asked on a miss.
+            directory: Where the entries are kept.
+            accept: Tells whether a result is worth storing; a result it refuses is
+                returned and asked again next time. By default every result is accepted.
+        """
         self._inner = inner
         self._directory = directory if directory is not None else default_cache_dir()
+        self._accept = accept
 
     def complete(self, request: ChatRequest) -> ChatResult:
         """Return the stored result marked ``cached=True``, or ask the wrapped client.
 
-        Only answers with text are stored: a failure raises before anything is written and
-        an empty answer is usually transient, so both are asked again next time.
+        Only answers with text that the ``accept`` check lets through are stored: a failure
+        raises before anything is written and an empty answer is usually transient, so
+        both are asked again next time. An entry that cannot be written is skipped: the
+        cache is a convenience and must never cost an answer that was already obtained.
 
         Raises:
             LLMError: If the wrapped client fails on a request that is not cached.
@@ -55,8 +73,9 @@ class CachedChatClient:
         if stored is not None:
             return stored.model_copy(update={"cached": True})
         result = self._inner.complete(request)
-        if result.text.strip():
-            _write_entry(entry, request, result)
+        if result.text.strip() and (self._accept is None or self._accept(result)):
+            with contextlib.suppress(OSError):
+                _write_entry(entry, request, result)
         return result
 
 

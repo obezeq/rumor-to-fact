@@ -162,3 +162,25 @@ def test_is_usable_wherever_a_chat_client_is_expected(tmp_path: Path) -> None:
     client: ChatClient = CachedChatClient(FakeChatClient(), tmp_path)
 
     assert client.complete(make_request()).text == "ok"
+
+
+def test_a_reply_the_caller_does_not_accept_is_not_stored(tmp_path: Path) -> None:
+    replies = iter(["prosa sin veredicto", '{"grade": "correcta"}'])
+    inner = FakeChatClient(lambda request: next(replies))
+    client = CachedChatClient(inner, tmp_path, accept=lambda result: result.text.startswith("{"))
+
+    first = client.complete(make_request())
+    second = client.complete(make_request())
+    third = client.complete(make_request())
+
+    assert (first.text, second.text) == ("prosa sin veredicto", '{"grade": "correcta"}')
+    assert third.cached is True
+    assert len(inner.calls) == 2
+
+
+def test_a_cache_that_cannot_be_written_does_not_lose_the_answer(tmp_path: Path) -> None:
+    blocker = tmp_path / "not-a-directory"
+    blocker.write_text("x", encoding="utf-8")
+    client = CachedChatClient(FakeChatClient("Una respuesta."), blocker / "llm")
+
+    assert client.complete(make_request()).text == "Una respuesta."

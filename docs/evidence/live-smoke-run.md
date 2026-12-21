@@ -191,6 +191,7 @@ break inside an answer is shown as ⏎. The grade is the one in `correccion_juez
 The key was read from `.env` by the tool and never printed. After the run, the whole
 working tree except `.env` (the run records, the cache and the guard log included) and the
 whole git history were searched for the exact value of the key, printing counts only: 0
-files and 0 lines. The key prefix `sk-or` appears 0 times in `data/`, `examples/`,
-`docs/evidence/` and `.cache/`. Elsewhere in the repository the prefix appears only in the
-redaction module and in four test files, which use made-up keys to test the redaction.
+files and 0 lines. A search for the five-character prefix that every OpenRouter key starts
+with finds 0 lines in `data/`, `examples/`, `docs/evidence/` and `.cache/`. Elsewhere in
+the repository the prefix appears only in the redaction module and in four test files,
+which use made-up keys to test the redaction.

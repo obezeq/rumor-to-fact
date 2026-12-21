@@ -49,6 +49,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   API: the answers and judge grades in `examples/demo/`, the raw logs and manifests in
   `data/`, and the run report, the comparison of the two judge prompts, the test report and
   the quality gates in `docs/evidence/`. None of it is a result of the project.
+- An index of every evidence file at the top of `docs/evidence/README.md`.
+- A CI workflow that pins its actions by commit, enforces a coverage floor of 95 % on the
+  tests and fails when the generated README blocks do not match the data.
+- Test isolation: no test can read the real `.env` or open a socket.
 
 ### Changed
 
@@ -71,5 +75,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A relative `--config` path is relative to the current directory in every command.
 - The demo fixtures and the test strings are about an unrelated toy task, and the banner
   shows only the verb form.
+- The README, the rubric traceability table and the reproducibility guide describe the state
+  after the live smoke run: the model ids and the shared parameters are checked against the
+  real API, the AI tools disclosure names the smoke run, the claims index and how the
+  research reports were produced, and the guide lists the demo commands, the CI commands and
+  the `--models` and `--workers` options.
 
 [Unreleased]: https://github.com/obezeq/rumor-to-fact/commits/main

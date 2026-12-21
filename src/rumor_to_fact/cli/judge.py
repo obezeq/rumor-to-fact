@@ -1,12 +1,12 @@
 """The ``rtf judge`` command: grade the answers with the judge model."""
 
-import importlib
 from pathlib import Path
 from typing import Annotated, NoReturn
 
 import typer
 
 from rumor_to_fact.domain import Case, ResultRow, is_error_answer
+from rumor_to_fact.evaluation.wiring import build_client
 from rumor_to_fact.grading.store import JUDGE_COLUMNS, save_columns
 from rumor_to_fact.judging.judge import (
     FAILED_MARKER,
@@ -15,7 +15,7 @@ from rumor_to_fact.judging.judge import (
     rows_to_judge,
 )
 from rumor_to_fact.judging.prompts import JudgePromptError, build_judge_messages
-from rumor_to_fact.llm.base import ChatClient, ChatMessage, LLMError
+from rumor_to_fact.llm.base import ChatMessage, LLMError
 from rumor_to_fact.settings import ConfigError, JudgeConfig, load_config, load_settings, repo_root
 from rumor_to_fact.storage.cases import read_cases
 from rumor_to_fact.storage.results import read_results, write_results
@@ -90,7 +90,7 @@ def judge_answers(
         return
 
     try:
-        client = build_client()
+        client = build_client(load_settings(), dry_run=False, use_cache=True)
     except LLMError as error:
         _fail(str(error))
     with typer.progressbar(length=len(pending), label="Judging") as bar:
@@ -108,21 +108,6 @@ def judge_answers(
         save_columns(results_path, judged, JUDGE_COLUMNS)
     typer.echo(f"Saved to {out if separate_file else results_path}")
     _report_outcome(pending, judged)
-
-
-def build_client() -> ChatClient:
-    """Return the OpenRouter client behind the disk cache.
-
-    The adapters are imported here, when a judge run needs them, so ``--help`` and
-    ``--dry-run`` work without the HTTP stack and without an API key.
-
-    Raises:
-        LLMError: If no API key is configured.
-    """
-    openrouter = importlib.import_module("rumor_to_fact.llm.openrouter")
-    cache = importlib.import_module("rumor_to_fact.llm.cache")
-    client: ChatClient = cache.CachedChatClient(openrouter.OpenRouterClient(load_settings()))
-    return client
 
 
 def _judge_config(config_path: Path, prompt_version: str | None) -> JudgeConfig:

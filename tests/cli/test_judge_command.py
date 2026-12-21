@@ -1,10 +1,7 @@
 import csv
-import sys
 from pathlib import Path
-from types import ModuleType
 
 import pytest
-from pydantic import SecretStr
 from typer.testing import CliRunner
 
 from rumor_to_fact.cli import judge as judge_command
@@ -61,8 +58,9 @@ class Workspace:
         self.clients_built = 0
         monkeypatch.setattr(judge_command, "build_client", self._build_client)
 
-    def _build_client(self) -> ChatClient:
+    def _build_client(self, settings: Settings, **options: bool) -> ChatClient:
         self.clients_built += 1
+        self.client_options = options
         return self.client
 
     def write_cases(self, *case_ids: int) -> None:
@@ -302,7 +300,7 @@ def test_a_human_grade_typed_while_the_judge_runs_is_not_lost(workspace: Workspa
 def test_a_client_that_cannot_be_built_stops_before_anything_is_written(
     workspace: Workspace, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def no_key() -> ChatClient:
+    def no_key(settings: Settings, **options: bool) -> ChatClient:
         raise LLMError("OPENROUTER_API_KEY is not set")
 
     monkeypatch.setattr(judge_command, "build_client", no_key)
@@ -376,31 +374,13 @@ def test_the_help_lists_every_option() -> None:
         assert option in result.output
 
 
-def test_the_real_client_is_the_openrouter_adapter_behind_the_cache(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    class OpenRouterClient:
-        def __init__(self, settings: Settings) -> None:
-            self.settings = settings
+def test_a_real_run_asks_for_the_online_client_behind_the_cache(workspace: Workspace) -> None:
+    write_results(workspace.results, [make_row(1)])
 
-    class CachedChatClient:
-        def __init__(self, inner: OpenRouterClient) -> None:
-            self.inner = inner
+    exit_code, _ = workspace.run()
 
-    openrouter = ModuleType("rumor_to_fact.llm.openrouter")
-    openrouter.OpenRouterClient = OpenRouterClient  # type: ignore[attr-defined]
-    cache = ModuleType("rumor_to_fact.llm.cache")
-    cache.CachedChatClient = CachedChatClient  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, openrouter.__name__, openrouter)
-    monkeypatch.setitem(sys.modules, cache.__name__, cache)
-    settings = Settings(openrouter_api_key=SecretStr("test-key-123"))
-    monkeypatch.setattr(judge_command, "load_settings", lambda: settings)
-
-    client = judge_command.build_client()
-
-    assert isinstance(client, CachedChatClient)
-    assert isinstance(client.inner, OpenRouterClient)
-    assert client.inner.settings is settings
+    assert exit_code == 0
+    assert workspace.client_options == {"dry_run": False, "use_cache": True}
 
 
 def read_prompt(version: str) -> str:

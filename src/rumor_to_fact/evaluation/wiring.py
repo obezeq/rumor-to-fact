@@ -1,4 +1,4 @@
-"""Composition helpers shared by ``evaluar.py`` and ``rtf run``."""
+"""Composition helpers shared by ``evaluar.py``, ``rtf run`` and ``rtf judge``."""
 
 from collections.abc import Sequence
 

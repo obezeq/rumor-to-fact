@@ -4,7 +4,8 @@ from typing import Any
 
 import pytest
 
-from rumor_to_fact.storage.raw_log import REDACTED, RawLog
+from rumor_to_fact.redaction import REDACTED
+from rumor_to_fact.storage.raw_log import RawLog
 
 
 def read_records(path: Path) -> list[dict[str, Any]]:

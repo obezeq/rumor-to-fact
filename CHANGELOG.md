@@ -30,5 +30,18 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Documentation: architecture, reproducibility and rubric traceability.
 - MIT licence for the code and CC BY 4.0 notice for the data, citation metadata,
   contributing guide, security policy, and issue and pull request templates.
+- OpenRouter chat client with retries and backoff, error messages that never carry the key,
+  and an on-disk response cache keyed by the SHA-256 hash of the request.
+- Evaluation runner behind `evaluar.py` and `rtf run`: a failed or empty call becomes an
+  explicit error row, every exchange goes to a raw log, each run writes a manifest, and a
+  re-run keeps the grades of unchanged answers. `--dry-run` rehearses a run offline.
+- Judge prompts in two versions, a strict verdict parser that marks unreadable replies as
+  unparsed, and `rtf judge`.
+- Blind, shuffled and resumable human grading session, `rtf grade`.
+- Per-model accuracy, human-judge agreement with Cohen's kappa, and the comparison of judge
+  prompt versions, `rtf ab-judge`.
+- `rtf validate` for the rules the assignment sets on `casos.csv`, `rtf status`,
+  `rtf report` for the generated README blocks (with `--check` for CI), and `rtf evidence`
+  for the run summaries in `docs/evidence/`.
 
 [Unreleased]: https://github.com/obezeq/rumor-to-fact/commits/main

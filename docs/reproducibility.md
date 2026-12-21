@@ -37,10 +37,17 @@ uv run rtf grade            # 3. human grading, blind to the model
 uv run rtf judge            # 4. the judge model grades the same answers
 uv run rtf report           # 5. regenerate the AUTO blocks of README.md
 uv run rtf report --check   # 6. verify that README.md matches the data (what CI runs)
+uv run rtf evidence         # 7. summarise every run into docs/evidence/
 ```
 
 `uv run rtf status` summarises how far the data is along these steps. Steps 2 and 4 call the
 OpenRouter API and cost money; the other steps are local.
+
+Step 2 can be rehearsed first: `uv run python evaluar.py --dry-run` needs no network and no
+API key. It writes labelled placeholder answers, a raw log and a manifest under the
+git-ignored `.cache/dry-run/` folder and leaves `resultados.csv` alone.
+`uv run rtf judge --dry-run` prints the first request the judge would receive and writes
+nothing.
 
 The quality gates are local too and do not need an API key:
 
@@ -53,6 +60,22 @@ uv run pytest -q
 
 `make check` runs the four of them. The tests never touch the network: they use an in-memory
 chat client or mocked HTTP responses.
+
+## Comparing versions of the judge prompt
+
+Each version of the judge prompt is a file `config/prompts/judge_<version>.md`. To compare
+two of them, grade every answer with each version into its own file and then measure each
+file against the human grades:
+
+```bash
+uv run rtf judge --prompt-version v1 --out judge-v1.csv
+uv run rtf judge --prompt-version v2 --out judge-v2.csv
+uv run rtf ab-judge --variant v1=judge-v1.csv --variant v2=judge-v2.csv
+```
+
+With `--out`, `resultados.csv` is read and not modified. `rtf ab-judge` takes the human
+grades from `resultados.csv` and prints, for each version, the number of answers compared,
+the raw agreement and Cohen's kappa.
 
 ## The cache
 

@@ -224,8 +224,9 @@ No results yet: no answer has been graded by both the author and the judge.
 
 ### Step 5: Analysis (Paso 5: Analiza los resultados)
 
-The table below is computed from `resultados.csv`. By default it uses the human grades, and
-a partially correct answer counts as half a point.
+The table below is computed from `resultados.csv`. For each model it gives the accuracy
+according to the human grades and according to the judge grades, next to a lenient score in
+which a partially correct answer counts as half a point.
 
 <!-- AUTO:accuracy:START -->
 
@@ -481,7 +482,7 @@ in Spanish for that reason. The design of the package is explained in
 | Raw API responses, one JSON line per call | `data/raw/` |
 | Run manifests, one JSON file per run | `data/runs/` |
 | Answers and both gradings | [`resultados.csv`](resultados.csv) |
-| Evidence summaries derived from the runs | [`docs/evidence/`](docs/evidence/) |
+| Evidence summaries derived from the runs by `uv run rtf evidence` | [`docs/evidence/`](docs/evidence/) |
 | Where each requirement of the assignment is met, and its status | [`docs/rubric-traceability.md`](docs/rubric-traceability.md) |
 | Quality gates on every push | [CI workflow](https://github.com/obezeq/rumor-to-fact/actions/workflows/ci.yml) |
 

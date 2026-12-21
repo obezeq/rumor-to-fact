@@ -24,9 +24,9 @@ The data moves through three stages, and each stage can be rebuilt from the one 
 
 | Stage | Files | Written by | Rule |
 |---|---|---|---|
-| Bronze | `data/raw/*.jsonl` | `rtf run` | Raw API exchanges, append-only and never edited. Credentials are scrubbed before a line is written. |
+| Bronze | `data/raw/*.jsonl`, `data/runs/*.json` | `rtf run`, `evaluar.py` | Raw API exchanges, append-only and never edited, plus one manifest per run with the prompt, the parameters and the models. Credentials are scrubbed before a line is written. |
 | Silver | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` | One row per case, model and repetition: the answer, the human grade and the judge grade. |
-| Gold | The `AUTO` blocks of `README.md`, `docs/evidence/` | The reporting layer (`rtf report`) | Tables computed from the silver file. Never edited by hand; `rtf report --check` fails in CI when the README blocks are stale. |
+| Gold | The `AUTO` blocks of `README.md`, `docs/evidence/` | `rtf report`, `rtf evidence` | The README tables are computed from the silver file, the evidence pages from the bronze files. Never edited by hand; `rtf report --check` fails in CI when the README blocks are stale. |
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
     api[("OpenRouter API")]
 
     subgraph bronze["Bronze: raw evidence"]
-        raw["data/raw/*.jsonl"]
+        raw["data/raw/*.jsonl<br/>data/runs/*.json"]
     end
     subgraph silver["Silver: answers and grades"]
         results["resultados.csv"]
@@ -61,7 +61,8 @@ flowchart LR
     results --> report
     config --> report
     report --> readme
-    report --> evidence
+    raw --> summarise["rtf evidence"]
+    summarise --> evidence
 ```
 
 ## Design decisions (SOLID)

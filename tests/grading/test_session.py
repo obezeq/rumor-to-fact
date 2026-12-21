@@ -272,14 +272,24 @@ def test_graded_answers_are_shown_again_only_when_asked() -> None:
     assert graded[1].correccion is None
 
 
-def test_error_answers_and_answers_without_a_case_are_not_offered() -> None:
-    rows = [make_row(1, respuesta="[ERROR] timeout"), make_row(99), make_row(2)]
+def test_an_error_answer_is_offered_like_any_other_so_no_row_stays_ungraded() -> None:
+    rows = [make_row(1, respuesta="[ERROR: empty response]"), make_row(2)]
+    script = Script("i", "El modelo no respondió.", "c", "")
+
+    graded = grade(script, rows, CASES)
+
+    assert [row.correccion for row in graded] == [Grade.INCORRECT, Grade.CORRECT]
+    assert "[ERROR: empty response]" in script.screen
+
+
+def test_answers_without_a_case_are_not_offered() -> None:
+    rows = [make_row(99), make_row(2)]
     script = Script("c", "")
 
     graded = grade(script, rows, CASES)
 
-    assert [row.correccion for row in graded] == [None, None, Grade.CORRECT]
-    assert "[ERROR]" not in script.screen
+    assert [row.correccion for row in graded] == [None, Grade.CORRECT]
+    assert "Left to grade: 0" in script.shown[-1]
     assert script.unread == []
 
 

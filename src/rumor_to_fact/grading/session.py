@@ -10,7 +10,6 @@ from collections.abc import Callable
 from enum import Enum
 
 from rumor_to_fact.domain import Case, Grade, ResultRow
-from rumor_to_fact.grading.answers import is_error_answer
 
 
 class _Command(Enum):
@@ -47,8 +46,8 @@ def grade_interactively(
 
     Only the author's two columns change, and the rows passed in are not modified. The
     grader types ``c``, ``p`` or ``i`` (or the full label), ``s`` to skip an answer and
-    ``q`` to stop; the end of the input stops too. Answers that are error markers or
-    whose case is unknown are not offered.
+    ``q`` to stop; the end of the input stops too. An answer whose case is unknown cannot
+    be graded and is not offered.
 
     Args:
         rows: The result rows, graded or not.
@@ -66,11 +65,7 @@ def grade_interactively(
     """
     graded = [row.model_copy() for row in rows]
     cases_by_id = {case.id: case for case in cases}
-    gradable = [
-        index
-        for index, row in enumerate(graded)
-        if row.id in cases_by_id and not is_error_answer(row.respuesta)
-    ]
+    gradable = [index for index, row in enumerate(graded) if row.id in cases_by_id]
     queue = [index for index in gradable if graded[index].correccion is None or not only_missing]
     if not queue:
         output_fn("Nothing to grade: every answer that can be graded already has a grade.")

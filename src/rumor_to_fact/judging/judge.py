@@ -14,11 +14,11 @@ from typing import Any
 from pydantic import BaseModel
 
 from rumor_to_fact.domain import Case, Grade, ResultRow
-from rumor_to_fact.grading.answers import is_error_answer
 from rumor_to_fact.judging.prompts import build_judge_messages, verdict_response_format
 from rumor_to_fact.llm.base import ChatClient, ChatMessage, ChatRequest, LLMError
 from rumor_to_fact.settings import JudgeConfig
 
+ERROR_PREFIX = "[ERROR"
 UNPARSED_MARKER = "[UNPARSED]"
 FAILED_MARKER = "[ERROR]"
 
@@ -55,6 +55,14 @@ def parse_verdict(text: str) -> JudgeVerdict:
     if len({verdict.grade for verdict in verdicts}) > 1:
         raise JudgeParseError("the reply holds verdicts with different grades")
     return verdicts[0]
+
+
+def is_error_answer(answer: str) -> bool:
+    """Tell whether ``answer`` is the marker recorded when a model gave no answer.
+
+    Such a row holds no text for the judge to grade.
+    """
+    return answer.lstrip().startswith(ERROR_PREFIX)
 
 
 def rows_to_judge(

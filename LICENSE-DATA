@@ -1,0 +1,42 @@
+Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 obezeq
+
+This notice applies to the data of this project:
+
+  - casos.csv, the hand-written test cases;
+  - the dataset published from casos.csv on Hugging Face, together with its
+    dataset card (ficha-dataset.md).
+
+That material is licensed under the Creative Commons Attribution 4.0
+International License.
+
+You are free to:
+
+  - Share: copy and redistribute the material in any medium or format.
+  - Adapt: remix, transform and build upon the material for any purpose, even
+    commercially.
+
+Under the following terms:
+
+  - Attribution: you must give appropriate credit, provide a link to the
+    licence, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+  - No additional restrictions: you may not apply legal terms or technological
+    measures that legally restrict others from doing anything the licence
+    permits.
+
+The summary above is not a substitute for the licence. The full legal text is
+at https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution:
+
+  rumor-to-fact, by obezeq, licensed under CC BY 4.0.
+  https://github.com/obezeq/rumor-to-fact
+
+Not covered by this notice:
+
+  - the source code, which is under the MIT License (see LICENSE);
+  - the files in examples/demo/, which are AI-written fixtures for testing the
+    tooling and are not part of the dataset.

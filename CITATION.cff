@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or its dataset, please cite it using the metadata in this file."
+title: "rumor-to-fact: an evaluation of the Spanish reportative conditional in language models"
+abstract: >-
+  An evaluation harness and a small hand-written dataset that test whether language models
+  keep the hedge of the Spanish reportative conditional (condicional de rumor) or restate a
+  rumour as a fact. Answers are graded by a human and by an LLM judge.
+type: software
+authors:
+  - name: obezeq
+repository-code: "https://github.com/obezeq/rumor-to-fact"
+url: "https://github.com/obezeq/rumor-to-fact"
+license: MIT
+version: 0.1.0
+keywords:
+  - Spanish
+  - reportative conditional
+  - evidentiality
+  - language model evaluation
+  - LLM as a judge

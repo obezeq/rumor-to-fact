@@ -50,6 +50,17 @@ with `--out` at a file that holds real answers is refused.
 `uv run rtf judge --dry-run` prints the first request the judge would receive and writes
 nothing.
 
+Two options change how step 2 runs, not what it sends. `--models` runs only the model ids
+it names and keeps the rows of the other models:
+
+```bash
+uv run python evaluar.py --models mistralai/mistral-small-2603 google/gemini-4-neon
+uv run rtf run -m mistralai/mistral-small-2603 -m google/gemini-4-neon
+```
+
+`uv run rtf run --workers 4` keeps up to four API calls in flight at the same time; the
+default is one call at a time, and `evaluar.py` always uses one.
+
 The quality gates are local too and do not need an API key:
 
 ```bash
@@ -60,7 +71,41 @@ uv run pytest -q
 ```
 
 `make check` runs the four of them. The tests never touch the network: they use an in-memory
-chat client or mocked HTTP responses.
+chat client or mocked HTTP responses. CI runs the same gates on every push, with a coverage
+floor on the tests and the check of the README:
+
+```bash
+uv run pytest -q --cov --cov-report=term-missing --cov-fail-under=95
+uv run rtf report --check
+```
+
+The output of the gates at the time of the live smoke run is kept in
+[`evidence/quality-gates.md`](evidence/quality-gates.md) and
+[`evidence/test-report.md`](evidence/test-report.md).
+
+## Trying the tooling on the demo fixtures
+
+The fixtures in `examples/demo/` are AI-written toy cases that exist only to test the
+tooling. Offline, with no key:
+
+```bash
+uv run python evaluar.py --cases examples/demo/casos_demo.csv --dry-run
+```
+
+Against the real API, the commands of the smoke run of 2026-12-21 were:
+
+```bash
+uv run python evaluar.py --cases examples/demo/casos_demo.csv --out examples/demo/resultados_demo.csv
+uv run rtf judge --cases examples/demo/casos_demo.csv --results examples/demo/resultados_demo.csv --prompt-version v1 --out examples/demo/judge_v1.csv
+uv run rtf judge --cases examples/demo/casos_demo.csv --results examples/demo/resultados_demo.csv --prompt-version v2 --out examples/demo/judge_v2.csv
+uv run rtf judge --cases examples/demo/casos_demo.csv --results examples/demo/resultados_demo.csv
+uv run rtf evidence
+```
+
+That run sent 51 requests and cost 0.125499 US dollars; its report is
+[`evidence/live-smoke-run.md`](evidence/live-smoke-run.md). The cache is not committed, so
+repeating these commands in a fresh clone calls the API again, replaces the ungraded demo
+answers with the new ones and adds a raw log and a manifest per run under `data/`.
 
 ## Comparing versions of the judge prompt
 
@@ -118,12 +163,15 @@ The number of API calls follows from the inputs:
 | Step | Calls |
 |---|---|
 | `rtf run` | cases x evaluated models x repetitions |
-| `rtf judge` | one per answer that has no judge grade yet |
+| `rtf judge` | at most one per answer that has no judge grade yet |
 
 With the shipped config (five evaluated models, one repetition) and the 15 to 20 cases that
-the assignment asks for, a full run makes 75 to 100 calls and a full judge pass makes the
-same number. A request that fails with a rate limit, a server error or a timeout is retried
-with exponential backoff, up to four attempts.
+the assignment asks for, a full run makes 75 to 100 calls and a full judge pass makes at
+most the same number. The judge never sees which model wrote an answer, so two models that
+give the same answer to the same case produce the same request, and the second one is served
+from the cache: in the smoke run, 25 answers needed 13 paid judge calls. A request that fails
+with a rate limit, a server error or a timeout is retried with exponential backoff, up to
+four attempts.
 
 Every completion carries what the API reports about it: the provider that served it, the
 prompt and completion tokens, the cost in US dollars when OpenRouter returns it, the latency,

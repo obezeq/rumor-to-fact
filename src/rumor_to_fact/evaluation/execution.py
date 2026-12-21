@@ -117,22 +117,19 @@ def execute_run(
 
 
 class _Saver:
-    """Merges the rows of a run into the results file a few at a time."""
+    """Merges the rows of a run into the results file a few at a time.
+
+    Attributes:
+        outcome: What every merge so far did, taken together.
+    """
 
     def __init__(self, paths: RunPaths, run_id: str, *, replace_graded: bool) -> None:
         self._paths = paths
         self._run_id = run_id
         self._replace_graded = replace_graded
         self._pending: list[ResultRow] = []
-        self._outcome: MergeOutcome | None = None
         self._backed_up = False
-
-    @property
-    def outcome(self) -> MergeOutcome:
-        """What every merge so far did, taken together."""
-        if self._outcome is None:
-            return MergeOutcome(rows=read_results(self._paths.results))
-        return self._outcome
+        self.outcome = MergeOutcome(rows=[])
 
     def add(self, row: ResultRow) -> None:
         """Take the row of a finished call; save when enough of them have gathered."""
@@ -156,7 +153,7 @@ class _Saver:
                 backup_results(results, self._paths.backup(self._run_id))
                 self._backed_up = True
             write_results(results, merged.rows)
-        self._outcome = merged if self._outcome is None else self._outcome.then(merged)
+        self.outcome = self.outcome.then(merged)
         self._pending = []
 
 

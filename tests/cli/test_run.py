@@ -309,3 +309,25 @@ def test_no_cache_turns_the_disk_cache_off(
 
     assert result.exit_code == 0
     assert seen == [{"dry_run": False, "use_cache": use_cache}]
+
+
+def test_an_interrupted_run_keeps_its_answers_and_says_so(
+    workspace: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[ChatRequest] = []
+
+    def reply(request: ChatRequest) -> str:
+        calls.append(request)
+        if len(calls) == 4:
+            raise KeyboardInterrupt
+        return "Una respuesta."
+
+    monkeypatch.setattr(
+        run_module, "build_client", lambda settings, **options: FakeChatClient(reply)
+    )
+
+    result = runner.invoke(app, workspace.args())
+
+    assert result.exit_code == 130
+    assert "interrupted" in result.output
+    assert len(read_results(workspace.out)) == 3

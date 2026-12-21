@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-    <img src="docs/assets/banner-light.svg" width="100%" alt="rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb forms «habría dimitido», «estaría negociando» and «habrían encontrado» are typed out one after another, with the caption: reported, not confirmed.">
+    <img src="docs/assets/banner-light.svg" width="100%" alt="rumor-to-fact">
   </picture>
 </p>
 
@@ -555,7 +555,7 @@ written with the coding agent Claude Code:
 - **Tooling.** `evaluar.py`, the `rumor_to_fact` package, the tests and the CI workflow.
 - **This document.** All the text of this README outside the "To be written by the author"
   boxes, not only its layout and the formatting of its tables. That includes the one-line
-  description of the phenomenon in the introduction and the captions of the banner.
+  description of the phenomenon in the introduction.
 - **Prompts that shape the experiment.** The Spanish system prompt sent to every evaluated
   model (`config/prompts/system.txt`) and the two versions of the grading instructions of
   the judge (`config/prompts/judge_v1.md`, `config/prompts/judge_v2.md`).

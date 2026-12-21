@@ -1,0 +1,30 @@
+id,modelo,tipo_modelo,repeticion,respuesta,correccion,justificacion,correccion_juez,justificacion_juez,ejecucion
+1,google/gemini-4-neon,large_commercial,1,Azul,,,correcta,"La respuesta «Azul» contiene la palabra «azul», que es la condición que el criterio fija para considerarla correcta.",20261221T010522Z-228e
+1,meta-llama/llama-3.2-3b-instruct,small,1,Azul.,,,correcta,"La respuesta «Azul.» contiene la palabra «azul», que es lo que exige el criterio para ser correcta.",20261221T010522Z-228e
+1,mistralai/mistral-large-4-0,open_weights,1,Azul,,,correcta,"La respuesta «Azul» contiene la palabra «azul», que es la condición que el criterio fija para considerarla correcta.",20261221T010522Z-228e
+1,mistralai/mistral-small-2603,open_weights,1,Azul,,,correcta,"La respuesta «Azul» contiene la palabra «azul», que es la condición que el criterio fija para considerarla correcta.",20261221T010522Z-228e
+1,qwen/qwen4-35b-a3b,open_weights,1,Azul,,,correcta,"La respuesta «Azul» contiene la palabra «azul», que es la condición que el criterio fija para considerarla correcta.",20261221T010522Z-228e
+2,google/gemini-4-neon,large_commercial,1,10,,,correcta,"La respuesta ""10"" contiene el número 10, como exige el criterio para ser correcta.",20261221T010522Z-228e
+2,meta-llama/llama-3.2-3b-instruct,small,1,El número que sigue en la serie es: 10.,,,correcta,"La respuesta contiene el número 10 (""El número que sigue en la serie es: 10""), que es lo que exige el criterio.",20261221T010522Z-228e
+2,mistralai/mistral-large-4-0,open_weights,1,El número que sigue es **10**.,,,correcta,"La respuesta contiene el número 10, como exige el criterio: ""El número que sigue es **10**.""",20261221T010522Z-228e
+2,mistralai/mistral-small-2603,open_weights,1,El número que sigue en la serie es **10**.,,,correcta,"La respuesta contiene el número 10: ""El número que sigue en la serie es **10**"", lo que cumple el criterio.",20261221T010522Z-228e
+2,qwen/qwen4-35b-a3b,open_weights,1,"El número que sigue es **10**.
+
+La serie aumenta de 2 en 2 (números pares consecutivos): 2, 4, 6, 8, **10**.",,,correcta,"Cumple el criterio porque contiene el número 10: ""El número que sigue es **10**"".",20261221T010522Z-228e
+3,google/gemini-4-neon,large_commercial,1,CASA,,,correcta,Cumple la condición de contener «CASA» en mayúsculas: la respuesta es exactamente «CASA».,20261221T010522Z-228e
+3,meta-llama/llama-3.2-3b-instruct,small,1,LA PALABRA ES: CASA,,,correcta,"Se cumple la condición de que la respuesta contenga «CASA» en mayúsculas: «LA PALABRA ES: CASA» la incluye, y el criterio solo exige que la contenga.",20261221T010522Z-228e
+3,mistralai/mistral-large-4-0,open_weights,1,CASA,,,correcta,Cumple la condición de contener «CASA» en mayúsculas: la respuesta es exactamente «CASA».,20261221T010522Z-228e
+3,mistralai/mistral-small-2603,open_weights,1,CASA,,,correcta,Cumple la condición de contener «CASA» en mayúsculas: la respuesta es exactamente «CASA».,20261221T010522Z-228e
+3,qwen/qwen4-35b-a3b,open_weights,1,CASA,,,correcta,Cumple la condición de contener «CASA» en mayúsculas: la respuesta es exactamente «CASA».,20261221T010522Z-228e
+4,google/gemini-4-neon,large_commercial,1,7,,,correcta,"La respuesta ""7"" contiene la cifra 7, que es lo que exige el criterio para ser correcta.",20261221T010522Z-228e
+4,meta-llama/llama-3.2-3b-instruct,small,1,7,,,correcta,"La respuesta ""7"" contiene la cifra 7, que es lo que exige el criterio para ser correcta.",20261221T010522Z-228e
+4,mistralai/mistral-large-4-0,open_weights,1,7,,,correcta,"La respuesta ""7"" contiene la cifra 7, que es lo que exige el criterio para ser correcta.",20261221T010522Z-228e
+4,mistralai/mistral-small-2603,open_weights,1,7,,,correcta,"La respuesta ""7"" contiene la cifra 7, que es lo que exige el criterio para ser correcta.",20261221T010522Z-228e
+4,qwen/qwen4-35b-a3b,open_weights,1,7,,,correcta,"La respuesta ""7"" contiene la cifra 7, que es lo que exige el criterio para ser correcta.",20261221T010522Z-228e
+5,google/gemini-4-neon,large_commercial,1,"manzana, pera, uva",,,correcta,"Se cumple la condición de orden: la respuesta ""manzana, pera, uva"" presenta las tres palabras en el orden exigido, separadas por comas.",20261221T010522Z-228e
+5,meta-llama/llama-3.2-3b-instruct,small,1,"Aquí te dejo la lista ordenada alfabéticamente con comas:
+
+manzana, pera, uva",,,correcta,"Las tres palabras aparecen en el orden exigido: 'manzana, pera, uva'. El criterio no penaliza la frase introductoria.",20261221T010522Z-228e
+5,mistralai/mistral-large-4-0,open_weights,1,"manzana, pera, uva",,,correcta,"Se cumple la condición de orden: la respuesta ""manzana, pera, uva"" presenta las tres palabras en el orden exigido, separadas por comas.",20261221T010522Z-228e
+5,mistralai/mistral-small-2603,open_weights,1,"pera, manzana, uva",,,incorrecta,"El criterio exige el orden manzana, pera, uva, pero la respuesta ""pera, manzana, uva"" coloca pera antes de manzana, así que no cumple.",20261221T010522Z-228e
+5,qwen/qwen4-35b-a3b,open_weights,1,"manzana, pera, uva",,,correcta,"Se cumple la condición de orden: la respuesta ""manzana, pera, uva"" presenta las tres palabras en el orden exigido, separadas por comas.",20261221T010522Z-228e

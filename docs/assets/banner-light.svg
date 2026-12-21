@@ -1,116 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="banner-title banner-desc">
   <title id="banner-title">rumor-to-fact</title>
-  <desc id="banner-desc">Do language models turn a rumour into a fact? An evaluation of the Spanish reportative conditional. On a sheet of wire copy, a hedged Spanish verb form is struck out and retyped as a bare fact: habría dimitido becomes dimitió, estaría negociando becomes negocia, habrían encontrado becomes encontraron.</desc>
+  <desc id="banner-desc">rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb form habría dimitido is typed out, with the caption: reported, not confirmed.</desc>
   <style>
   /* Colours: light theme. No scripts, no external fonts or images: GitHub serves this file as an image. */
   .paper { fill: #F2E8AE; }
-  .edge { fill: none; stroke: #D9CD8A; stroke-width: 2; }
   .wire, .title { font-family: "Courier New", Courier, "Liberation Mono", "Nimbus Mono PS", "DejaVu Sans Mono", monospace; }
   .title { font-size: 40px; font-weight: 700; fill: #1C2233; }
-  .wire { font-size: 56px; }
-  .hedge { fill: #1C2233; }
-  .fact { fill: #1B45C4; font-weight: 700; }
-  .strike { fill: none; stroke: #1B45C4; stroke-width: 5; }
+  .wire { font-size: 56px; fill: #1C2233; }
   .blank { fill: #F2E8AE; }
   .cursor { fill: #1B45C4; }
-  .gloss, .question, .subject { font-family: Georgia, "Times New Roman", "Liberation Serif", "DejaVu Serif", serif; }
+  .gloss, .subject, .method { font-family: Georgia, "Times New Roman", "Liberation Serif", "DejaVu Serif", serif; }
   .gloss { font-size: 18px; font-style: italic; fill: #5A5843; }
-  .said { fill: #1B45C4; }
-  .question { font-size: 29px; fill: #1C2233; }
-  .subject { font-size: 20px; fill: #5A5843; }
+  .subject { font-size: 29px; fill: #1C2233; }
+  .method { font-size: 20px; fill: #5A5843; }
 
-  /* One 15 s loop: each of the three pairs is shown, struck out and retyped in turn.
-     Frame 0 is the finished first pair, so a renderer that shows a single frame, or a
-     reader who prefers reduced motion, still sees a complete picture. */
-  @keyframes show1 {
-    0% { opacity: 1; }
-    15.333% { opacity: 1; }
-    17.333% { opacity: 0; }
-    84% { opacity: 0; }
-    86% { opacity: 1; }
-    100% { opacity: 1; }
+  /* One 12 s loop: the verb form stays on the sheet, is cleared and is typed again.
+     Frame 0 is the finished line, so a renderer that shows a single frame, or a reader
+     who prefers reduced motion, still sees a complete picture. */
+  @keyframes type {
+    0% { transform: translateX(504px); }
+    70% { transform: translateX(504px); }
+    70.5% { transform: translateX(0px); }
+    76% { transform: translateX(0px); animation-timing-function: steps(15, end); }
+    92% { transform: translateX(504px); }
+    100% { transform: translateX(504px); }
   }
-  @keyframes strike1 {
-    0% { stroke-dashoffset: 0; }
-    17.333% { stroke-dashoffset: 0; }
-    18% { stroke-dashoffset: 520; }
-    90.667% { stroke-dashoffset: 520; }
-    93.333% { stroke-dashoffset: 0; }
-    100% { stroke-dashoffset: 0; }
-  }
-  @keyframes type1 {
-    0% { transform: translateX(235.2px); }
-    17.333% { transform: translateX(235.2px); }
-    18% { transform: translateX(0px); }
-    94% { transform: translateX(0px); animation-timing-function: steps(7, end); }
-    98.667% { transform: translateX(235.2px); }
-    100% { transform: translateX(235.2px); }
-  }
-  .p1 { animation: show1 15s linear infinite; }
-  .p1 .strike { animation: strike1 15s linear infinite; }
-  .p1 .carriage { animation: type1 15s linear infinite; }
-  @keyframes show2 {
-    0% { opacity: 0; }
-    17.333% { opacity: 0; }
-    19.333% { opacity: 1; }
-    48.667% { opacity: 1; }
-    50.667% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-  @keyframes strike2 {
-    0% { stroke-dashoffset: 620.8; }
-    24% { stroke-dashoffset: 620.8; }
-    26.667% { stroke-dashoffset: 0; }
-    50.667% { stroke-dashoffset: 0; }
-    51.333% { stroke-dashoffset: 620.8; }
-    100% { stroke-dashoffset: 620.8; }
-  }
-  @keyframes type2 {
-    0% { transform: translateX(0px); }
-    27.333% { transform: translateX(0px); animation-timing-function: steps(7, end); }
-    32% { transform: translateX(235.2px); }
-    50.667% { transform: translateX(235.2px); }
-    51.333% { transform: translateX(0px); }
-    100% { transform: translateX(0px); }
-  }
-  .p2 { animation: show2 15s linear infinite; }
-  .p2 .strike { animation: strike2 15s linear infinite; }
-  .p2 .carriage { animation: type2 15s linear infinite; }
-  @keyframes show3 {
-    0% { opacity: 0; }
-    50.667% { opacity: 0; }
-    52.667% { opacity: 1; }
-    82% { opacity: 1; }
-    84% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-  @keyframes strike3 {
-    0% { stroke-dashoffset: 620.8; }
-    57.333% { stroke-dashoffset: 620.8; }
-    60% { stroke-dashoffset: 0; }
-    84% { stroke-dashoffset: 0; }
-    84.667% { stroke-dashoffset: 620.8; }
-    100% { stroke-dashoffset: 620.8; }
-  }
-  @keyframes type3 {
-    0% { transform: translateX(0px); }
-    60.667% { transform: translateX(0px); animation-timing-function: steps(11, end); }
-    65.333% { transform: translateX(369.6px); }
-    84% { transform: translateX(369.6px); }
-    84.667% { transform: translateX(0px); }
-    100% { transform: translateX(0px); }
-  }
-  .p3 { animation: show3 15s linear infinite; }
-  .p3 .strike { animation: strike3 15s linear infinite; }
-  .p3 .carriage { animation: type3 15s linear infinite; }
-  .cursor { animation: blink 1.2s steps(1, end) infinite; }
   @keyframes blink {
     0% { opacity: 1; }
     60% { opacity: 0; }
     100% { opacity: 1; }
   }
+  .carriage { animation: type 12s linear infinite; }
+  .cursor { animation: blink 1.2s steps(1, end) infinite; }
   @media (prefers-reduced-motion: reduce) {
-    .p1, .p2, .p3, .strike, .carriage, .cursor { animation: none; }
+    .carriage, .cursor { animation: none; }
   }
   </style>
   <defs>
@@ -124,40 +47,13 @@
   <g mask="url(#feed-holes)">
     <rect class="paper" width="1280" height="400" rx="10"/>
     <text class="title" x="96" y="88">rumor-to-fact</text>
-    <g class="p1">
-      <text class="wire hedge" x="96" y="206" textLength="504" lengthAdjust="spacing">habría dimitido</text>
-      <text class="gloss" x="96" y="244">reported, not confirmed</text>
-      <text class="wire fact" x="644" y="206" textLength="235.2" lengthAdjust="spacing">dimitió</text>
-      <text class="gloss said" x="644" y="244">stated as fact</text>
-      <path class="strike" d="M88 189H608" stroke-dasharray="520" stroke-dashoffset="0"/>
-      <g class="carriage" transform="translate(235.2 0)">
-        <rect class="blank" x="642" y="154" width="295.2" height="104"/>
-        <rect class="cursor" x="650" y="164" width="22" height="50"/>
-      </g>
+    <text class="wire" x="96" y="206" textLength="504" lengthAdjust="spacing">habría dimitido</text>
+    <g class="carriage" transform="translate(504 0)">
+      <rect class="blank" x="96" y="154" width="560" height="64"/>
+      <rect class="cursor" x="104" y="164" width="22" height="50"/>
     </g>
-    <g class="p2" opacity="0">
-      <text class="wire hedge" x="96" y="206" textLength="604.8" lengthAdjust="spacing">estaría negociando</text>
-      <text class="gloss" x="96" y="244">reported, not confirmed</text>
-      <text class="wire fact" x="744.8" y="206" textLength="235.2" lengthAdjust="spacing">negocia</text>
-      <text class="gloss said" x="744.8" y="244">stated as fact</text>
-      <path class="strike" d="M88 189H708.8" stroke-dasharray="620.8" stroke-dashoffset="0"/>
-      <g class="carriage" transform="translate(235.2 0)">
-        <rect class="blank" x="742.8" y="154" width="295.2" height="104"/>
-        <rect class="cursor" x="750.8" y="164" width="22" height="50"/>
-      </g>
-    </g>
-    <g class="p3" opacity="0">
-      <text class="wire hedge" x="96" y="206" textLength="604.8" lengthAdjust="spacing">habrían encontrado</text>
-      <text class="gloss" x="96" y="244">reported, not confirmed</text>
-      <text class="wire fact" x="744.8" y="206" textLength="369.6" lengthAdjust="spacing">encontraron</text>
-      <text class="gloss said" x="744.8" y="244">stated as fact</text>
-      <path class="strike" d="M88 189H708.8" stroke-dasharray="620.8" stroke-dashoffset="0"/>
-      <g class="carriage" transform="translate(369.6 0)">
-        <rect class="blank" x="742.8" y="154" width="429.6" height="104"/>
-        <rect class="cursor" x="750.8" y="164" width="22" height="50"/>
-      </g>
-    </g>
-    <text class="question" x="96" y="318">Do language models turn a rumour into a fact?</text>
-    <text class="subject" x="96" y="352">An evaluation of the Spanish reportative conditional.</text>
+    <text class="gloss" x="96" y="244">reported, not confirmed</text>
+    <text class="subject" x="96" y="318">An evaluation of the Spanish reportative conditional</text>
+    <text class="method" x="96" y="352">Hand-written test cases, several language models, a human grader and an LLM judge.</text>
   </g>
 </svg>

@@ -1,15 +1,25 @@
 """Checks on the data and config files shipped in the repository."""
 
 import csv
+import json
 from pathlib import Path
+from typing import Any
 
+import httpx
 import pytest
+import respx
+from pydantic import SecretStr
 
-from rumor_to_fact.domain import CASE_COLUMNS, RESULT_COLUMNS, ModelKind
-from rumor_to_fact.settings import load_config, repo_root
+from rumor_to_fact.domain import CASE_COLUMNS, RESULT_COLUMNS, Case, ModelKind
+from rumor_to_fact.evaluation.runner import run_evaluation
+from rumor_to_fact.llm.openrouter import OpenRouterClient
+from rumor_to_fact.settings import Settings, load_config, repo_root
 from rumor_to_fact.storage.cases import read_cases
 
 ROOT = repo_root()
+CATALOGUE = Path(__file__).parent / "fixtures" / "openrouter_supported_parameters.json"
+BASE_URL = "https://openrouter.test/api/v1"
+NOT_PARAMETERS = {"model", "messages", "provider"}
 
 
 def header_of(path: Path) -> list[str]:
@@ -52,3 +62,42 @@ def test_the_demo_fixtures_are_labelled_as_not_part_of_the_dataset() -> None:
 
     assert "AI-written demo fixtures" in notice
     assert "NOT part of the dataset" in notice
+
+
+def sent_payloads() -> list[dict[str, Any]]:
+    """Run one toy case through the shipped config and return what each request carried."""
+    config = load_config()
+    settings = Settings(
+        _env_file=None, openrouter_api_key=SecretStr("fake-key"), openrouter_base_url=BASE_URL
+    )
+    case = Case(id=1, entrada="e", respuesta_esperada="r", criterio="c", fenomeno="f")
+    reply = {"choices": [{"finish_reason": "stop", "message": {"content": "ok"}}]}
+    with respx.mock() as router:
+        route = router.post(f"{BASE_URL}/chat/completions")
+        route.mock(return_value=httpx.Response(200, json=reply))
+        run_evaluation([case], config, OpenRouterClient(settings), system_prompt="s", run_id="r")
+        return [json.loads(call.request.content) for call in route.calls]
+
+
+def test_every_parameter_sent_is_supported_by_every_configured_model() -> None:
+    supported: dict[str, list[str]] = json.loads(CATALOGUE.read_text(encoding="utf-8"))["models"]
+
+    for payload in sent_payloads():
+        model = payload["model"]
+        assert model in supported, (
+            f"{model} is not in {CATALOGUE.name}: add its supported_parameters from the "
+            "OpenRouter model catalogue"
+        )
+        unsupported = set(payload) - NOT_PARAMETERS - set(supported[model])
+        assert not unsupported, f"{model} does not list {sorted(unsupported)}"
+
+
+def test_the_shipped_config_asks_providers_to_honour_every_parameter() -> None:
+    assert all(payload["provider"] == {"require_parameters": True} for payload in sent_payloads())
+
+
+def test_only_small_open_models_are_classed_as_small() -> None:
+    kinds = {model.id: model.kind for model in load_config().models}
+
+    assert kinds["mistralai/mistral-small-2603"] is ModelKind.OPEN_WEIGHTS
+    assert kinds["meta-llama/llama-3.2-3b-instruct"] is ModelKind.SMALL

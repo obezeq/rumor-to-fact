@@ -7,16 +7,39 @@
 #   - the same system prompt and the same parameters for every model (they are shared
 #     below on purpose: there is no per-model override).
 #
-# `id` is the OpenRouter model id (https://openrouter.ai/models). Every model listed
-# here accepts `temperature` and `seed` according to the OpenRouter catalogue.
+# `id` is the OpenRouter model id (https://openrouter.ai/models).
+#
+# `kind` follows one rule, by size and by whether the weights are published:
+#   - large_commercial: the weights are not published;
+#   - small: open weights and at most 14 billion parameters (the upper bound of the
+#     models in IberBench, which the assignment uses as the reference for small models);
+#   - open_weights: open weights and more than 14 billion parameters.
+# The author can move a model to another kind; the analysis of "large, open and small
+# models" depends on it.
 
 system_prompt_file = "config/prompts/system.txt"
 
+# Shared by every evaluated model. The request sends `temperature`, `max_tokens` and
+# `seed`; every model below lists the three among its supported parameters in the
+# OpenRouter catalogue (checked by tests/test_repo_files.py against a snapshot).
+#
+# require_parameters = true tells OpenRouter to route only to a provider that accepts
+# every parameter of the request, so a model that cannot honour one fails with an
+# explicit error instead of ignoring it.
+#
+# reasoning_effort is not set: each model reasons with its own default, and hidden
+# reasoning tokens count against max_tokens. An answer cut at the limit is recorded as
+# "[ERROR: truncated at max_tokens]", never as an answer. To send one reasoning setting
+# to every model, add for example  reasoning_effort = "low"  (none, minimal, low, medium
+# or high). Llama 3.2 3B does not list `reasoning` in the catalogue, so with
+# require_parameters = true it would then fail: set require_parameters = false, or
+# replace that model, if you set a reasoning effort.
 [params]
 temperature = 0.0
 max_tokens = 700
 seed = 7
 repetitions = 1
+require_parameters = true
 
 [[models]]
 id = "google/gemini-4-neon"
@@ -26,7 +49,7 @@ vendor = "Google"
 region = "USA"
 
 # The OpenRouter catalogue lists this model as open weights (Hugging Face id
-# mistralai/Mistral-Large-4-1T-A52B), so it is classified by that and not by its size.
+# mistralai/Mistral-Large-4-1T-A52B).
 [[models]]
 id = "mistralai/mistral-large-4-0"
 label = "Mistral Large 4"
@@ -41,11 +64,12 @@ kind = "open_weights"
 vendor = "Alibaba"
 region = "China"
 
-# The two small models are also listed as open weights; they are grouped by size.
+# "Small" is only its name: the catalogue gives the Hugging Face id
+# mistralai/Mistral-Small-4-119B-2603 (119 billion parameters), so it is open_weights.
 [[models]]
 id = "mistralai/mistral-small-2603"
 label = "Mistral Small 4"
-kind = "small"
+kind = "open_weights"
 vendor = "Mistral AI"
 region = "Europe"
 
@@ -58,7 +82,8 @@ region = "USA"
 
 # The judge comes from a vendor with no evaluated model, so it never grades its own
 # family. The OpenRouter catalogue does not list `temperature` among the parameters this
-# model supports, so the value below may not be applied by the provider.
+# model supports, so the value below is requested and may not be applied by the provider
+# (judge requests are sent without require_parameters for that reason).
 [judge]
 model = "anthropic/claude-sonnet-5.5"
 prompt_version = "v2"

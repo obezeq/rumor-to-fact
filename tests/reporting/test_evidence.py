@@ -242,6 +242,13 @@ def test_a_broken_raw_line_fails_loudly_with_its_line_number(data: Path) -> None
         summarize(data)
 
 
+def test_a_raw_line_that_is_not_an_object_fails_loudly(data: Path) -> None:
+    (data / "raw" / "run-1.jsonl").write_text("[1, 2]\n", encoding="utf-8")
+
+    with pytest.raises(EvidenceError, match=r"line 1: the record must be a JSON object"):
+        summarize(data)
+
+
 def test_secrets_never_reach_the_summaries(data: Path) -> None:
     write_manifest(
         data,

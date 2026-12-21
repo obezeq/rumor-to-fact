@@ -13,6 +13,7 @@ from typing import Any
 import httpx
 
 from rumor_to_fact.llm.base import ChatRequest, ChatResult, LLMError
+from rumor_to_fact.redaction import redact, scrub
 from rumor_to_fact.settings import Settings
 
 MAX_ATTEMPTS = 4
@@ -22,23 +23,28 @@ MAX_RETRY_AFTER_SECONDS = 60.0
 _REQUEST_TIMEOUT_STATUS = 408
 _RATE_LIMIT_STATUS = 429
 _MAX_DETAIL_LENGTH = 300
-_REDACTED = "[REDACTED]"
 
 
 class _RetryableError(Exception):
     """A failed attempt that is worth repeating: rate limit, server error or timeout."""
 
-    def __init__(self, message: str, retry_after: float | None = None) -> None:
+    def __init__(
+        self, message: str, retry_after: float | None = None, status: int | None = None
+    ) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        self.status = status
 
 
 class OpenRouterClient:
     """A chat client that calls the OpenRouter chat-completions endpoint.
 
-    Rate limits (429), request timeouts (408), server errors (5xx), network failures and
-    timeouts are retried with exponential backoff plus jitter, up to ``MAX_ATTEMPTS``
-    attempts in total. Every other failure is reported at once.
+    Rate limits (429), request timeouts (408), server errors (5xx), timeouts and every
+    other failure of the HTTP exchange are retried with exponential backoff plus jitter,
+    up to ``MAX_ATTEMPTS`` attempts in total. Every other failure is reported at once.
+
+    The text and the raw body of every result are redacted before they are returned, so
+    a key echoed by the API cannot reach the cache, the raw log or the results file.
     """
 
     def __init__(
@@ -81,15 +87,17 @@ class OpenRouterClient:
                 names the cause and never contains the API key or any header.
         """
         payload = _payload(request)
-        failure = ""
+        failure, status = "", None
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
                 return self._attempt(payload, request.model)
             except _RetryableError as error:
-                failure = str(error)
+                failure, status = str(error), error.status
                 if attempt < MAX_ATTEMPTS:
                     self._sleep(self._wait_before_retry(attempt, error.retry_after))
-        raise LLMError(f"OpenRouter request failed after {MAX_ATTEMPTS} attempts: {failure}")
+        raise LLMError(
+            f"OpenRouter request failed after {MAX_ATTEMPTS} attempts: {failure}", status=status
+        )
 
     def _attempt(self, payload: dict[str, Any], requested_model: str) -> ChatResult:
         started = time.perf_counter()
@@ -99,7 +107,9 @@ class OpenRouterClient:
             )
         except httpx.TimeoutException:
             raise _RetryableError(f"the request timed out after {TIMEOUT_SECONDS:.0f} s") from None
-        except httpx.TransportError as error:
+        except httpx.InvalidURL:
+            raise LLMError("the OpenRouter base URL is an invalid URL") from None
+        except httpx.HTTPError as error:
             raise _RetryableError(f"network error ({type(error).__name__})") from None
         latency_ms = round((time.perf_counter() - started) * 1000)
 
@@ -107,7 +117,7 @@ class OpenRouterClient:
         self._raise_for_failure(response, body)
         if body is None:
             raise LLMError("OpenRouter returned a malformed response: not a JSON object")
-        return _to_result(body, requested_model, latency_ms)
+        return _to_result(scrub(body, [self._secret()]), requested_model, latency_ms)
 
     def _raise_for_failure(self, response: httpx.Response, body: dict[str, Any] | None) -> None:
         """Raise if the HTTP status or an ``error`` object in the body reports a failure."""
@@ -118,13 +128,14 @@ class OpenRouterClient:
         status = code if code is not None else response.status_code
         message = f"HTTP {status}: {self._safe(detail)}" if detail else f"HTTP {status}"
         if not _is_retryable(status):
-            raise LLMError(f"OpenRouter rejected the request ({message})")
+            raise LLMError(f"OpenRouter rejected the request ({message})", status=status)
         retry_after = _retry_after_seconds(response)
         if retry_after is not None and retry_after > MAX_RETRY_AFTER_SECONDS:
             raise LLMError(
-                f"OpenRouter asks to wait {retry_after:.0f} s before retrying ({message})"
+                f"OpenRouter asks to wait {retry_after:.0f} s before retrying ({message})",
+                status=status,
             )
-        raise _RetryableError(message, retry_after)
+        raise _RetryableError(message, retry_after, status)
 
     def _wait_before_retry(self, attempt: int, retry_after: float | None) -> float:
         backoff = float(2 ** (attempt - 1))
@@ -132,13 +143,16 @@ class OpenRouterClient:
 
     def _headers(self) -> dict[str, str]:
         return {
-            "Authorization": f"Bearer {self._api_key.get_secret_value()}",
+            "Authorization": f"Bearer {self._secret()}",
             **self._attribution,
         }
 
+    def _secret(self) -> str:
+        return self._api_key.get_secret_value()
+
     def _safe(self, detail: str) -> str:
         """Make text sent back by the API safe to show: one line, short, without the key."""
-        one_line = " ".join(detail.replace(self._api_key.get_secret_value(), _REDACTED).split())
+        one_line = " ".join(redact(detail, [self._secret()]).split())
         if len(one_line) <= _MAX_DETAIL_LENGTH:
             return one_line
         return f"{one_line[:_MAX_DETAIL_LENGTH]}..."
@@ -158,12 +172,16 @@ def _payload(request: ChatRequest) -> dict[str, Any]:
         "model": request.model,
         "messages": [message.model_dump() for message in request.messages],
         "temperature": request.temperature,
-        "max_completion_tokens": request.max_tokens,
+        "max_tokens": request.max_tokens,
     }
     if request.seed is not None:
         payload["seed"] = request.seed
     if request.response_format is not None:
         payload["response_format"] = request.response_format
+    if request.reasoning_effort is not None:
+        payload["reasoning"] = {"effort": request.reasoning_effort}
+    if request.require_parameters:
+        payload["provider"] = {"require_parameters": True}
     return payload
 
 
@@ -228,11 +246,13 @@ def _to_result(body: dict[str, Any], requested_model: str, latency_ms: int) -> C
     usage = usage if isinstance(usage, dict) else {}
     model = body.get("model")
     provider = body.get("provider")
+    finish_reason = choice.get("finish_reason") if choice is not None else None
     cost = usage.get("cost")
     return ChatResult(
         text=content or "",
         model=model if isinstance(model, str) else requested_model,
         provider=provider if isinstance(provider, str) else None,
+        finish_reason=finish_reason if isinstance(finish_reason, str) else None,
         prompt_tokens=_token_count(usage.get("prompt_tokens")),
         completion_tokens=_token_count(usage.get("completion_tokens")),
         cost_usd=float(cost) if isinstance(cost, int | float) else None,

@@ -25,7 +25,7 @@ A run is fully described by four things, all of them in the repository:
 |---|---|
 | The test cases | `casos.csv` |
 | The evaluated models, their kind, and the judge | `config/evaluation.toml` |
-| The shared sampling parameters (temperature, maximum tokens, seed, repetitions) | The `[params]` table of `config/evaluation.toml` |
+| The shared request parameters (temperature, maximum tokens, seed, repetitions, the optional reasoning effort, and whether providers must honour all of them) | The `[params]` table of `config/evaluation.toml` |
 | The system prompt and the judge prompts | `config/prompts/` |
 
 ## The commands, in order
@@ -45,7 +45,8 @@ OpenRouter API and cost money; the other steps are local.
 
 Step 2 can be rehearsed first: `uv run python evaluar.py --dry-run` needs no network and no
 API key. It writes labelled placeholder answers, a raw log and a manifest under the
-git-ignored `.cache/dry-run/` folder and leaves `resultados.csv` alone.
+git-ignored `.cache/dry-run/` folder and leaves `resultados.csv` alone. A dry run pointed
+with `--out` at a file that holds real answers is refused.
 `uv run rtf judge --dry-run` prints the first request the judge would receive and writes
 nothing.
 
@@ -74,20 +75,39 @@ uv run rtf ab-judge --variant v1=judge-v1.csv --variant v2=judge-v2.csv
 ```
 
 With `--out`, `resultados.csv` is read and not modified. `rtf ab-judge` takes the human
-grades from `resultados.csv` and prints, for each version, the number of answers compared,
-the raw agreement and Cohen's kappa.
+grades from `resultados.csv` and scores every version on the same answers: those the author
+graded and every version graded. For each version it prints its coverage (the share of the
+author-graded answers for which it produced a grade), the number of answers compared, the
+raw agreement and Cohen's kappa. It names a winner only when at least ten answers are
+compared and every version has the same coverage, so a prompt whose replies often cannot be
+parsed is not rewarded for the answers it dropped.
+
+Without `--out`, `rtf judge` fills only the answers that have no judge grade, and refuses to
+do so with a judge model or a prompt version other than the one that graded the rest (it
+reads the last judge manifest in `data/runs/`). `--all` judges every answer again.
 
 ## The cache
 
 Responses are cached on disk under `.cache/llm/`, which is git-ignored. The key is the
 SHA-256 hash of the canonical JSON of the whole request: model, messages, temperature,
-maximum tokens, seed and response format. The consequences are:
+maximum tokens, seed, response format, reasoning effort and the provider requirement. The
+consequences are:
 
 - Running the same command twice does not call the API again and does not cost anything.
 - Changing a case, a prompt, a parameter or a model changes the key, so only the affected
   requests are sent again.
-- Deleting `.cache/llm/` forces fresh calls. Do this to measure how stable the answers are,
-  not to reproduce a past run: the past run is in `data/raw/`.
+- `--no-cache` (on `evaluar.py`, `rtf run` and `rtf judge`) or deleting `.cache/llm/` forces
+  fresh calls. Do this to measure how stable the answers are, not to reproduce a past run:
+  the past run is in `data/raw/`.
+- A fresh call rarely returns the same text. A row that the author has already graded
+  therefore keeps its stored answer and its grades; the new answer is only in the raw log.
+  `--replace-graded` replaces graded rows too, after copying the previous file to
+  `data/runs/<run id>.resultados-before.csv`.
+- A judge reply is cached only when its verdict could be read, so an unparsed reply is asked
+  again on the next run.
+- Repetitions need a seed: repetition `n` uses `seed + n - 1`. Without a seed every
+  repetition would be the same request, answered once and copied, so the config rejects
+  `repetitions` above 1 with no seed.
 
 The cache is a convenience, not evidence. The evidence is the raw log.
 
@@ -107,9 +127,13 @@ with exponential backoff, up to four attempts.
 
 Every completion carries what the API reports about it: the provider that served it, the
 prompt and completion tokens, the cost in US dollars when OpenRouter returns it, the latency,
-and whether the answer came from the cache. An evaluation run appends each raw exchange to a
-JSONL file under `data/raw/` and writes a manifest under `data/runs/`. No price is hard-coded
-anywhere: the cost of a run is the sum of what the API reported for its calls.
+the reason it stopped, and whether the answer came from the cache. An evaluation run appends
+each raw exchange to `data/raw/<run id>.jsonl` and writes a manifest to
+`data/runs/<run id>.json`; a judge run does the same under the name `judge-<run id>`, and its
+raw log keeps the judge's full reply. No price is hard-coded anywhere: the cost of a run is
+the sum of what the API reported for the calls it paid for. A call served from the cache
+is counted as a call and adds no tokens and no cost, because it was paid for in the run
+that made it.
 
 ## What is not exactly reproducible
 
@@ -121,7 +145,10 @@ anywhere: the cost of a run is the sum of what the API reported for its calls.
   logs record what they answered.
 - **The human grades.** They are a judgement made by the author with the criteria in
   `casos.csv`. They are stored in `resultados.csv`, and re-running the models never
-  overwrites them unless the answer itself changed.
+  overwrites them: a graded row is replaced only with `--replace-graded`.
+- **The link between a result and its case.** Results are tied to cases by `id` only. If a
+  case is edited or renumbered after a run, the stored answers and grades still point at that
+  id. Run the evaluation and the judge again after changing a case.
 
 What is exactly reproducible is everything downstream of the stored files: given the
 committed `casos.csv` and `resultados.csv`, `uv run rtf report` always produces the same

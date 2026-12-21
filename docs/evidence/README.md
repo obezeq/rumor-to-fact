@@ -12,8 +12,8 @@ author's cases.
 
 | Evidence | Location | Written by |
 |---|---|---|
-| Raw API exchanges, one JSON line per call, credentials scrubbed | `data/raw/` | `rtf run` |
-| Run manifests, one JSON file per run | `data/runs/` | `rtf run` |
+| Raw API exchanges, one JSON line per call, credentials scrubbed | `data/raw/` | `rtf run` (`<run id>.jsonl`), `rtf judge` (`judge-<run id>.jsonl`) |
+| Run manifests, one JSON file per run | `data/runs/` | `rtf run`, `rtf judge` |
 | Answers, human grades and judge grades | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` |
 | Tables in the project document | The `AUTO` blocks of `README.md` | `rtf report` |
 | Evidence summaries | This folder | `rtf evidence` |
@@ -23,7 +23,9 @@ author's cases.
 Every figure in the README tables is computed from `resultados.csv`. Every row of
 `resultados.csv` carries the id of the run that produced it in the column `ejecucion`, and
 the raw responses of that run are in `data/raw/`. A percentage can therefore be followed back
-to the rows it counts, and each row to the response the model actually returned.
+to the rows it counts, and each row to the response the model actually returned. The judge
+columns are traced through the judge logs: each record names the case, the model that wrote
+the answer and the repetition, and holds the judge's full reply.
 
 Any run on the fixtures in `examples/demo/` is a test of the tooling. Its output is not a
 result of the project and is never reported as one.

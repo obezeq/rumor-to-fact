@@ -44,4 +44,26 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `rtf report` for the generated README blocks (with `--check` for CI), and `rtf evidence`
   for the run summaries in `docs/evidence/`.
 
+### Changed
+
+- A re-run never replaces a row the author has graded; `--replace-graded` does, after a
+  backup. Answers are saved every few calls and when a run is interrupted.
+- Any failure of a call, an empty answer and an answer cut at the token limit become an
+  explicit error row; failed calls are left out of the accuracy and of blind grading.
+- Requests send `max_tokens` with `provider.require_parameters`, and can carry one shared
+  reasoning effort; a test checks the parameters against a catalogue snapshot.
+- A dry run writes placeholders that name no model and refuses a file with real answers.
+- The judge parser reads only top-level JSON objects and refuses two grades in one reply;
+  structured output is dropped only when the provider rejects the format itself.
+- Judge runs write a raw log and a manifest, cache only readable verdicts, accept
+  `--no-cache` and refuse to mix judges or prompt versions in one file.
+- `rtf ab-judge` scores every prompt version on the same answers and reports coverage.
+- Accuracy percentages appear only for fully graded models; the status counts only rows of
+  the current cases and config.
+- Saves to `resultados.csv` are locked, and credentials are redacted in one module before a
+  response is stored anywhere.
+- A relative `--config` path is relative to the current directory in every command.
+- The demo fixtures and the test strings are about an unrelated toy task, and the banner
+  shows only the verb form.
+
 [Unreleased]: https://github.com/obezeq/rumor-to-fact/commits/main

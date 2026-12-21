@@ -18,7 +18,7 @@
 
 **rumor-to-fact** is a small linguistic evaluation of the Spanish reportative conditional
 (*condicional de rumor*), the verb form that marks a piece of news as reported but not
-confirmed, as in *habría dimitido*. The tooling sends hand-written test cases to several
+confirmed. The tooling sends hand-written test cases to several
 OpenRouter models of different kinds, lets every answer be graded twice, blind by a human and
 by an LLM judge, and computes the accuracy of each model and the agreement between the two
 graders. This repository is the deliverable for the assignment "Project 2: The robot linguist"

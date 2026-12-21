@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-    <img src="docs/assets/banner-light.svg" width="100%" alt="rumor-to-fact. Do language models turn a rumour into a fact? An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the hedged verb form «habría dimitido» is struck out and retyped as the bare fact «dimitió».">
+    <img src="docs/assets/banner-light.svg" width="100%" alt="rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb form «habría dimitido» is typed out, with the caption: reported, not confirmed.">
   </picture>
 </p>
 
@@ -11,26 +11,27 @@
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-1B45C4" alt="Code licence: MIT"></a>
   <a href="LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-1B45C4" alt="Data licence: CC BY 4.0"></a>
-  <a href="#step-6-published-dataset-paso-6-publica-tu-evaluación"><img src="https://img.shields.io/badge/dataset-coming%20soon-9A9A9A?logo=huggingface&logoColor=white" alt="Hugging Face dataset: coming soon"></a>
+  <a href="#step-6-published-dataset"><img src="https://img.shields.io/badge/dataset-coming%20soon-9A9A9A?logo=huggingface&logoColor=white" alt="Hugging Face dataset: coming soon"></a>
 </p>
 
 # rumor-to-fact
 
-**rumor-to-fact** is a small linguistic evaluation of how language models handle the Spanish
-reportative conditional (*condicional de rumor*), the verb form that presents a piece of news
-as reported but not confirmed, as in *habría dimitido* ("has reportedly resigned"). It sends
-hand-written test cases to several OpenRouter models of different kinds, has every answer
-graded twice, blind by a human and by an LLM judge, and reports the accuracy of each model and
-the agreement between the two graders. This repository is the deliverable for the assignment
-"Project 2: The robot linguist" (*Proyecto 2: El robot lingüista*, MIA 2026-27), so it also
-holds the dataset card and the verified research that the assignment asks for.
+**rumor-to-fact** is a small linguistic evaluation of the Spanish reportative conditional
+(*condicional de rumor*), the verb form that marks a piece of news as reported but not
+confirmed, as in *habría dimitido*. The tooling sends hand-written test cases to several
+OpenRouter models of different kinds, lets every answer be graded twice, blind by a human and
+by an LLM judge, and computes the accuracy of each model and the agreement between the two
+graders. This repository is the deliverable for the assignment "Project 2: The robot linguist"
+(MIA 2026-27), so it also holds the dataset card and the research part that the assignment
+asks for.
 
 > [!NOTE]
 > **How to read this document.** Text outside the "To be written by the author" boxes
 > describes the tooling and is factual. Each of those boxes marks a part that the assignment
 > reserves for the author's own work (the phenomenon, the test cases, the criteria, the human
 > grading, the source verification and the analysis). Those parts stay empty until the author
-> writes them, and no result is described here before it exists.
+> writes them, and no result is described here before it exists. What was written with AI
+> tools is listed in the [AI tools disclosure](#ai-tools-disclosure).
 
 ## Project status
 
@@ -51,20 +52,20 @@ document: they are rewritten from the data and must not be edited by hand.
 
 - [Project status](#project-status)
 - [Quick start](#quick-start)
-- [Part 1: Linguistic evaluation](#part-1-linguistic-evaluation-parte-1-una-evaluación-lingüística)
-  - [Step 1: The phenomenon](#step-1-the-phenomenon-paso-1-elige-un-fenómeno)
-  - [Step 2: Test cases](#step-2-test-cases-paso-2-diseña-los-casos-de-prueba)
-  - [Step 3: Models and parameters](#step-3-models-and-parameters-paso-3-pasa-los-casos-por-varios-modelos)
-  - [Step 4: Grading: human and LLM judge](#step-4-grading-human-and-llm-judge-paso-4-corrige-las-respuestas)
-  - [Step 5: Analysis](#step-5-analysis-paso-5-analiza-los-resultados)
-  - [Step 6: Published dataset](#step-6-published-dataset-paso-6-publica-tu-evaluación)
-- [Part 2: Verified research](#part-2-verified-research-parte-2-investigación-verificada)
-  - [Step 7: Deep research](#step-7-deep-research-paso-7-investiga-con-una-herramienta-de-investigación-profunda)
-  - [Step 8: Source verification](#step-8-source-verification-paso-8-verifica-las-fuentes)
-  - [Step 9: Three strategies: ALIA, Latxa, #Somos600M](#step-9-three-strategies-alia-latxa-somos600m-paso-9-tres-formas-de-mejorar-los-modelos-en-español)
-  - [Step 10: Training versus real job offers and study plans](#step-10-training-versus-real-job-offers-and-study-plans-paso-10-contrasta-la-formación-con-fuentes-reales)
-- [Part 3: Reflection](#part-3-reflection-parte-3-reflexión)
-- [AI tools disclosure](#ai-tools-disclosure-uso-de-herramientas-de-ia)
+- [Part 1: Linguistic evaluation](#part-1-linguistic-evaluation)
+  - [Step 1: The phenomenon](#step-1-the-phenomenon)
+  - [Step 2: Test cases](#step-2-test-cases)
+  - [Step 3: Models and parameters](#step-3-models-and-parameters)
+  - [Step 4: Grading: human and LLM judge](#step-4-grading-human-and-llm-judge)
+  - [Step 5: Analysis](#step-5-analysis)
+  - [Step 6: Published dataset](#step-6-published-dataset)
+- [Part 2: Verified research](#part-2-verified-research)
+  - [Step 7: Deep research](#step-7-deep-research)
+  - [Step 8: Source verification](#step-8-source-verification)
+  - [Step 9: Three strategies: ALIA, Latxa, #Somos600M](#step-9-three-strategies-alia-latxa-somos600m)
+  - [Step 10: Training versus real job offers and study plans](#step-10-training-versus-real-job-offers-and-study-plans)
+- [Part 3: Reflection](#part-3-reflection)
+- [AI tools disclosure](#ai-tools-disclosure)
 - [Reproducibility](#reproducibility)
 - [Repository layout](#repository-layout)
 - [Evidence](#evidence)
@@ -92,19 +93,19 @@ uv run rtf report           # regenerate the AUTO blocks of this README
 `make check` runs the four quality gates (lint, format, types, tests). The tests never touch
 the network.
 
-## Part 1: Linguistic evaluation (Parte 1: Una evaluación lingüística)
+## Part 1: Linguistic evaluation
 
-### Step 1: The phenomenon (Paso 1: Elige un fenómeno)
+### Step 1: The phenomenon
 
-The phenomenon evaluated in this project is the Spanish reportative conditional
-(*condicional de rumor*). Why it was chosen and what it is expected to show is the author's
-part:
+The phenomenon named in this project is the Spanish reportative conditional (*condicional de
+rumor*). What it is, why it was chosen and what it is expected to show is the author's part:
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> The assignment asks: "Explain in the document why you chose that phenomenon and what you expect to happen."
+> The assignment asks to choose "a phenomenon of Spanish that you think can put a language model in difficulty" and to "explain in the document why you chose that phenomenon and what you expect to happen".
+> Describe the phenomenon in your own words, confirm that choosing it was your own decision, and state your expectation before looking at any result.
 
-### Step 2: Test cases (Paso 2: Diseña los casos de prueba)
+### Step 2: Test cases
 
 The test cases live in [`casos.csv`](casos.csv), one case per row, with the five columns that
 the assignment fixes. The column names stay in Spanish because the assignment defines them.
@@ -125,14 +126,17 @@ The validator checks the form of the cases only; whether a criterion is a good o
 linguistic judgement that no script makes.
 
 [`examples/demo/`](examples/demo/) holds five AI-written demo fixtures that exist only to test
-the tooling. They are not part of the dataset and are never copied into `casos.csv`.
+the tooling. They are about an unrelated toy task (one-word answers such as naming a colour),
+not about the phenomenon; they are not part of the dataset and are never copied into
+`casos.csv`.
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks for 15 to 20 cases of the author's own, "of varying difficulty, from some that any model should solve to others that you expect to fail", each with a precise grading criterion.
 > Describe here how the cases are organised and how difficult each group is expected to be.
+> Justify with concrete examples from your own cases and criteria why designing them requires linguistic knowledge (rubric 3b, "justification of the role of the linguist").
 
-### Step 3: Models and parameters (Paso 3: Pasa los casos por varios modelos)
+### Step 3: Models and parameters
 
 [`evaluar.py`](evaluar.py) reads `casos.csv`, sends every case to every model listed in
 [`config/evaluation.toml`](config/evaluation.toml) through the OpenRouter API, and writes one
@@ -142,11 +146,29 @@ code as `uv run rtf run`.
 To keep the comparison fair, every model receives the same system prompt
 ([`config/prompts/system.txt`](config/prompts/system.txt)) and the same sampling parameters.
 Both are declared once in the config file and there is no per-model override. The shipped
-parameters are temperature 0.0, at most 700 output tokens, seed 7 and one repetition per case.
+parameters are temperature 0.0, at most 700 output tokens (`max_tokens`), seed 7 and one
+repetition per case. Every request also carries `provider.require_parameters = true`, so
+OpenRouter only routes it to a provider that accepts all of those parameters: a model that
+cannot honour one of them fails with an explicit error instead of ignoring it silently.
+
+Two limits of that guarantee:
+
+- **Reasoning.** The shipped config sets no reasoning option, so each model runs with its own
+  default, and for a reasoning model the hidden reasoning tokens count against the 700-token
+  limit. An answer that the provider cut at the limit (`finish_reason` `length`) is recorded
+  as `[ERROR: truncated at max_tokens]`, not as an answer, so it is never graded as a
+  linguistic failure. `reasoning_effort` in the `[params]` table sends one shared reasoning
+  setting to every model; the comment in the config file explains the trade-off.
+- **Not verified live yet.** The parameter names were checked against a snapshot of the
+  OpenRouter catalogue (a test fails if a configured model does not list a parameter that is
+  sent), not with real calls.
 
 The assignment asks for at least three models of different kinds (a large commercial model,
 an open-weights model and a small model), at least one of them from Mistral AI. A test in the
-suite fails if the config stops meeting that requirement. The evaluated models are:
+suite fails if the config stops meeting that requirement. The kinds are assigned by this
+rule: `large_commercial` is a model whose weights are not published; `small` is an
+open-weights model of at most 14 billion parameters, the upper bound of the models in
+IberBench; `open_weights` is any larger open-weights model. The evaluated models are:
 
 <!-- AUTO:models:START -->
 
@@ -155,33 +177,38 @@ suite fails if the config stops meeting that requirement. The evaluated models a
 | Gemini 4 Neon | `google/gemini-4-neon` | Large commercial | Google | USA |
 | Mistral Large 4 | `mistralai/mistral-large-4-0` | Open weights | Mistral AI | Europe |
 | Qwen4 35B A3B | `qwen/qwen4-35b-a3b` | Open weights | Alibaba | China |
-| Mistral Small 4 | `mistralai/mistral-small-2603` | Small | Mistral AI | Europe |
+| Mistral Small 4 | `mistralai/mistral-small-2603` | Open weights | Mistral AI | Europe |
 | Llama 3.2 3B Instruct | `meta-llama/llama-3.2-3b-instruct` | Small | Meta | USA |
 
 Shared by every evaluated model: temperature 0.0, max_tokens 700, seed 7, repetitions 1.
 
-Judge: `anthropic/claude-sonnet-5.5` (prompt version v2, temperature 0.0, max_tokens 500).
+Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperature 0.0 requested, which the provider may ignore, max_tokens 500).
 
 <!-- AUTO:models:END -->
 
 What the run guarantees:
 
-- **Human grades survive a re-run.** Rows are matched by case, model and repetition. If the
-  new answer is identical to the stored one, the grades already in `resultados.csv` are kept;
-  if the answer changed, the row starts ungraded, because the old grades describe another
-  text.
-- **One failing model does not stop the run.** A model that returns an error or an empty
-  answer gets a row with an explicit error marker, and the run goes on.
-- **Every raw response is kept.** Each API exchange is appended to a JSONL file under
-  `data/raw/`, with credentials scrubbed, so every cell of `resultados.csv` can be traced back
-  to the response it came from.
+- **Human grades survive a re-run.** Rows are matched by case, model and repetition. A row
+  that the author has graded is never replaced: it keeps its answer and its grades, and the
+  new answer stays in the raw log only. An ungraded row takes the new answer. Replacing
+  graded answers needs the explicit option `--replace-graded`, which first copies the
+  previous file to `data/runs/`.
+- **One failing model does not stop the run.** A model that returns an error, an empty
+  answer or a truncated answer gets a row with an explicit error marker, and the run goes on.
+  The results file is saved every few calls, so an interrupted run keeps what it obtained.
+- **Every raw response is kept.** Each API exchange, of the evaluated models and of the
+  judge, is appended to a JSONL file under `data/raw/`, with credentials scrubbed, so the
+  answer and the judge columns of `resultados.csv` can be traced back to the response they
+  came from.
 - **Repeated calls are free.** Responses are cached on disk under `.cache/llm/` (git-ignored),
   keyed by a hash of the full request.
+- **A dry run never touches real answers.** `--dry-run` writes labelled placeholders to
+  `.cache/dry-run/` and refuses a results file that holds real answers.
 
-### Step 4: Grading: human and LLM judge (Paso 4: Corrige las respuestas)
+### Step 4: Grading: human and LLM judge
 
-Every answer in `resultados.csv` is graded twice with the same three labels, which stay in
-Spanish because the assignment defines them: `correcta`, `parcialmente correcta` and
+Every answer in `resultados.csv` is to be graded twice with the same three labels, which stay
+in Spanish because the assignment defines them: `correcta`, `parcialmente correcta` and
 `incorrecta`.
 
 | Column of `resultados.csv` | Content |
@@ -195,8 +222,9 @@ Spanish because the assignment defines them: `correcta`, `parcialmente correcta`
 **Human grading.** `uv run rtf grade` shows one answer at a time next to its case and its
 criterion and asks for a grade and an optional justification. The session is blind: it never
 shows which model wrote the answer, it never shows the grade of the judge, and it presents
-the answers in shuffled order. Progress is saved, so a session can be interrupted and resumed.
-The grades can also be typed straight into the CSV file.
+the answers in shuffled order. Failed calls are not offered: there is no answer to grade.
+Progress is saved, so a session can be interrupted and resumed. The grades can also be typed
+straight into the CSV file.
 
 **LLM judge.** `uv run rtf judge` sends each answer to the judge model declared in the
 `[judge]` section of the config, together with the case and its criterion from `casos.csv`.
@@ -205,7 +233,10 @@ sees the name of the model that wrote the answer, and the answer is delimited as
 data, so instructions inside it are not followed. The judge must reply with one of the three
 labels and a reason. A reply that cannot be parsed is marked as unparsed and is never mapped
 silently to a grade. The shipped config takes the judge from a vendor that has no evaluated
-model, so it never grades an answer from its own family.
+model, so it never grades an answer from its own family. Each judge run appends its exchanges
+to `data/raw/judge-<run id>.jsonl`, including the judge's full reply, and writes a manifest
+with the judge model and the prompt version to `data/runs/`; the command refuses to fill
+missing grades with a judge or a prompt version other than the one that graded the rest.
 
 **Agreement.** `uv run rtf report` compares the two gradings over the answers that have both
 grades: the number of answers compared, the raw agreement, Cohen's kappa (agreement corrected
@@ -222,11 +253,13 @@ No results yet: no answer has been graded by both the author and the judge.
 > **To be written by the author.**
 > The assignment asks: "Compare the two gradings. In which cases do they agree? In which do they not? When they do not agree, who is right?"
 
-### Step 5: Analysis (Paso 5: Analiza los resultados)
+### Step 5: Analysis
 
 The table below is computed from `resultados.csv`. For each model it gives the accuracy
 according to the human grades and according to the judge grades, next to a lenient score in
-which a partially correct answer counts as half a point.
+which a partially correct answer counts as half a point. A percentage is shown only when
+every answer of that model has been graded, so models are never compared on different subsets
+of cases, and a failed call is left out of the percentages and counted in its own column.
 
 <!-- AUTO:accuracy:START -->
 
@@ -252,6 +285,13 @@ No results yet.
 > **To be written by the author.**
 > The assignment asks: "What differences have you observed between the large models, the open ones and the small ones?"
 
+#### The European model
+
+> [!IMPORTANT]
+> **To be written by the author.**
+> The assignment asks for at least one model from Mistral AI, "so you can check whether a model developed in Europe behaves better with Spanish than the US or Chinese ones".
+> Does the European model handle the phenomenon better than the US and Chinese models? The models table in Step 3 has a Region column.
+
 #### Assessment of the judge model
 
 > [!IMPORTANT]
@@ -263,8 +303,9 @@ No results yet.
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks for a comparison with two leaderboards that evaluate models in Spanish, IberBench and the Spanish index of Artificial Analysis: "Does what you observed match the position of those models in the leaderboards? What does each leaderboard measure and what does your evaluation measure? Why can a model rank very high on a leaderboard and fail with your phenomenon?"
+> The assignment notes that IberBench was published with 23 open models of 100 million to 14 billion parameters, "so it is unlikely that you find the models you used: look for others of the same families".
 
-### Step 6: Published dataset (Paso 6: Publica tu evaluación)
+### Step 6: Published dataset
 
 The assignment asks to publish `casos.csv` as a public dataset on Hugging Face under the
 CC BY 4.0 licence, to write its dataset card and to copy the card into this repository.
@@ -279,9 +320,9 @@ CC BY 4.0 licence, to write its dataset card and to copy the card into this repo
 > The assignment asks to create the dataset in the author's Hugging Face account with public visibility, upload `casos.csv`, write its card and "link the dataset from the document".
 > Replace the "not published yet" line above with the link, and update the dataset badge at the top.
 
-## Part 2: Verified research (Parte 2: Investigación verificada)
+## Part 2: Verified research
 
-### Step 7: Deep research (Paso 7: Investiga con una herramienta de investigación profunda)
+### Step 7: Deep research
 
 The assignment asks to research two questions with a deep research tool and to keep the link
 to each conversation or report:
@@ -291,15 +332,15 @@ to each conversation or report:
 2. Which academic training and technical skills a researcher in natural language processing
    needs.
 
-The two reports are kept in [`docs/research/`](docs/research/); its README lists each report,
-the tool that generated it and the link to the conversation. The reports are AI-generated
-material to be verified in Step 8, not conclusions of this project.
+The two reports will be kept in [`docs/research/`](docs/research/), whose README lists each
+report, the tool that generated it and the link to the conversation. The reports are
+AI-generated material to be verified in Step 8, not conclusions of this project.
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks: "Save the link to each conversation or report. In the document, state which tool you used and why."
 
-### Step 8: Source verification (Paso 8: Verifica las fuentes)
+### Step 8: Source verification
 
 The assignment asks to choose at least eight claims with a citation from each report, to open
 every source, and to check whether it exists and whether it supports the claim.
@@ -317,10 +358,16 @@ every source, and to check whether it exists and whether it supports the claim.
 |  |  |  |  |  |
 |  |  |  |  |  |
 
+Summary of report A:
+
+| Correct | Inexact | Non-existent | Total |
+|---|---|---|---|
+|  |  |  |  |
+
 > [!IMPORTANT]
 > **To be written by the author.**
-> Fill the table with at least eight claims from report A, after opening each cited source.
-> The assignment then asks to "summarise how many citations were correct, how many were inexact and how many did not exist".
+> Fill the first table with at least eight claims from report A, after opening each cited source, and the summary table with the final count.
+> The assignment asks to "summarise how many citations were correct, how many were inexact and how many did not exist".
 
 #### Report B: training and skills of a researcher in natural language processing
 
@@ -335,12 +382,18 @@ every source, and to check whether it exists and whether it supports the claim.
 |  |  |  |  |  |
 |  |  |  |  |  |
 
+Summary of report B:
+
+| Correct | Inexact | Non-existent | Total |
+|---|---|---|---|
+|  |  |  |  |
+
 > [!IMPORTANT]
 > **To be written by the author.**
-> Fill the table with at least eight claims from report B, after opening each cited source.
-> The assignment then asks to "summarise how many citations were correct, how many were inexact and how many did not exist".
+> Fill the first table with at least eight claims from report B, after opening each cited source, and the summary table with the final count.
+> The assignment asks to "summarise how many citations were correct, how many were inexact and how many did not exist".
 
-### Step 9: Three strategies: ALIA, Latxa, #Somos600M (Paso 9: Tres formas de mejorar los modelos en español)
+### Step 9: Three strategies: ALIA, Latxa, #Somos600M
 
 The assignment names three strategies for obtaining models that work well in Spanish and in
 the co-official languages of Spain:
@@ -366,20 +419,36 @@ news or with the deep research report":
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Answer the four questions above for ALIA, with primary sources.
+> Answer the four questions above for ALIA, with primary sources. Replace each line below with your answer.
+>
+> 1. Work of the linguists and work of the computer scientists:
+> 2. Data in Spanish and in the co-official languages, and its share of the total:
+> 3. How the result is evaluated, and what independent evaluations such as IberBench say:
+> 4. Advantages and drawbacks:
+>
 > The assignment also asks to read the cards of the base model and of the instructed model, "above all the sections on training data and limitations", and to contrast them with the press coverage of the launch.
 
 #### Latxa: adapting an existing open model
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Answer the four questions above for Latxa, with primary sources.
+> Answer the four questions above for Latxa, with primary sources. Replace each line below with your answer.
+>
+> 1. Work of the linguists and work of the computer scientists:
+> 2. Data in Spanish and in the co-official languages, and its share of the total:
+> 3. How the result is evaluated, and what independent evaluations such as IberBench say:
+> 4. Advantages and drawbacks:
 
 #### #Somos600M: open data and evaluations built by a community
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Answer the four questions above for #Somos600M, with primary sources.
+> Answer the four questions above for #Somos600M, with primary sources. Replace each line below with your answer.
+>
+> 1. Work of the linguists and work of the computer scientists:
+> 2. Data in Spanish and in the co-official languages, and its share of the total:
+> 3. How the result is evaluated, and what independent evaluations such as IberBench say:
+> 4. Advantages and drawbacks:
 
 #### How to split a public budget
 
@@ -387,64 +456,108 @@ news or with the deep research report":
 > **To be written by the author.**
 > The assignment asks: "If you had to distribute a public budget to improve artificial intelligence in Spanish and in the co-official languages, how would you do it? Set out as well the arguments of someone who would defend the option you do not choose."
 
-### Step 10: Training versus real job offers and study plans (Paso 10: Contrasta la formación con fuentes reales)
+### Step 10: Training versus real job offers and study plans
+
+Job offers related to natural language processing (at least five):
+
+| Offer | Employer | Link | Date | What it asks for |
+|---|---|---|---|---|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+Study plans (at least two):
+
+| Programme | Institution | Link | Relevant content |
+|---|---|---|---|
+|  |  |  |  |
+|  |  |  |  |
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks to "find at least five real job offers related to natural language processing and two study plans (degrees, master's degrees or specialisation courses)" and to "compare what they ask for with what the deep research report said".
+> Fill the two tables with offers and plans you found yourself, then write the comparison with report B.
 
-## Part 3: Reflection (Parte 3: Reflexión)
+#### Training and skills of a researcher in natural language processing
+
+> [!IMPORTANT]
+> **To be written by the author.**
+> Describe the training and the skills that a researcher in natural language processing needs, as they follow from the offers and the study plans (rubric 3f, "contrast with real sources").
+
+## Part 3: Reflection
 
 The assignment closes with three questions, to be answered from the experience of doing the
-project.
+project. The rubric adds a fourth point on collaboration.
 
-#### What a computer scientist could not have done
+### What a computer scientist could not have done
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks: "Which part of your evaluation could a computer scientist without knowledge of language not have done?"
 
-#### What a linguist could not have done
+### What a linguist could not have done
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks: "Which part could a linguist without knowledge of computing not have done?"
 
-#### Trusting a deep research report
+### Trusting a deep research report
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks: "Would you trust a deep research report without verifying it? Why?"
 
-## AI tools disclosure (Uso de herramientas de IA)
+### What each profile contributes and why they need to collaborate
+
+> [!IMPORTANT]
+> **To be written by the author.**
+> The rubric (3e, "reflection on collaboration") asks to relate to your own experience in the project what each profile contributed and why linguists and computer scientists need to collaborate.
+
+## AI tools disclosure
 
 The assignment allows coding agents for writing `evaluar.py` and for formatting tables, and
 asks to declare their use. It also requires the phenomenon, the test cases, the criteria, the
 human grading, the source verification and the analysis to be the author's own work.
 
-What was done with AI tools:
+The use of AI tools in this repository goes beyond the two uses the assignment names. What was
+written with the coding agent Claude Code:
 
-- **Tooling.** The repository tooling was built with the coding agent Claude Code:
-  `evaluar.py`, the `rumor_to_fact` package, the tests, the CI workflow, the layout of this
-  README and the formatting of its tables, the supporting documents under `docs/` and the
-  banner.
-- **Deep research reports.** The two reports in `docs/research/` are generated with an AI
-  research tool, as Step 7 of the assignment requires. They are the object of the verification
-  in Step 8, not its result.
-- **Demo fixtures.** `examples/demo/` contains AI-written fixtures used only to test the
-  tooling. They are not part of the dataset.
+- **Tooling.** `evaluar.py`, the `rumor_to_fact` package, the tests and the CI workflow.
+- **This document.** All the text of this README outside the "To be written by the author"
+  boxes, not only its layout and the formatting of its tables. That includes the one-line
+  description of the phenomenon in the introduction and the captions of the banner.
+- **Prompts that shape the experiment.** The Spanish system prompt sent to every evaluated
+  model (`config/prompts/system.txt`) and the two versions of the grading instructions of
+  the judge (`config/prompts/judge_v1.md`, `config/prompts/judge_v2.md`).
+- **Experimental setup.** The choice of the five evaluated models, of the judge model and of
+  the sampling parameters in `config/evaluation.toml`, and the rule that assigns each model
+  its kind.
+- **Dataset card template.** The structure of `ficha-dataset.md` and its Hugging Face
+  metadata. Its four required sections are empty boxes for the author.
+- **Supporting documents.** The documents under `docs/`, the banner, `CHANGELOG.md`,
+  `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff` and the licence notices.
+- **Demo fixtures.** `examples/demo/` contains AI-written fixtures on an unrelated toy task,
+  used only to test the tooling. They are not part of the dataset.
+
+Produced by a language model by design, as the assignment requires:
+
+- **Deep research reports.** The two reports of Step 7 are generated by an AI research tool
+  and kept in `docs/research/`, whose README names the tool. They are the object of the
+  verification in Step 8, not its result.
 - **Judge model.** The second grading in `resultados.csv` (`correccion_juez`) is produced by a
-  language model, as Step 4 of the assignment requires.
+  language model, as Step 4 requires.
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Complete the disclosure: state any other use of AI tools in this project, and confirm which parts are the author's own work.
+> Complete the disclosure. State whether you reviewed and adopted the system prompt, the judge prompts, the model list and the parameters listed above, or rewrite them; state any other use of AI tools in this project; and confirm which parts are your own work.
 
 ## Reproducibility
 
-Everything needed to repeat the evaluation is in the repository: the cases, the config with
-the model ids and the shared parameters, the prompts, the locked dependencies (`uv.lock`) and
-the raw responses of every run. The exact commands, what the cache does, and how calls and
+Once the evaluation has been run, everything needed to repeat it is in the repository: the
+cases, the config with the model ids and the shared parameters, the prompts, the locked
+dependencies (`uv.lock`) and the raw responses of every run. The exact commands, what the cache does, and how calls and
 cost are accounted for are in [`docs/reproducibility.md`](docs/reproducibility.md).
 
 Two limits are worth knowing. Model providers can change or retire a model behind the same
@@ -465,8 +578,8 @@ rumor-to-fact/
 ├── src/rumor_to_fact/   the package behind evaluar.py and the rtf command
 ├── tests/               the test suite, which never touches the network
 ├── examples/demo/       AI-written demo fixtures, not part of the dataset
-├── data/raw/            raw API responses of every run (JSONL)
-├── data/runs/           one manifest per run (JSON)
+├── data/raw/            raw API responses of every run (JSONL; created by the first run)
+├── data/runs/           one manifest per run (JSON; created by the first run)
 ├── docs/                architecture, reproducibility, rubric traceability, evidence, research
 └── .github/             CI workflow, Dependabot, issue and pull request templates
 ```
@@ -479,8 +592,8 @@ in Spanish for that reason. The design of the package is explained in
 
 | What | Where |
 |---|---|
-| Raw API responses, one JSON line per call | `data/raw/` |
-| Run manifests, one JSON file per run | `data/runs/` |
+| Raw API responses, one JSON line per call | `data/raw/` (created by the first run) |
+| Run manifests, one JSON file per run | `data/runs/` (created by the first run) |
 | Answers and both gradings | [`resultados.csv`](resultados.csv) |
 | Evidence summaries derived from the runs by `uv run rtf evidence` | [`docs/evidence/`](docs/evidence/) |
 | Where each requirement of the assignment is met, and its status | [`docs/rubric-traceability.md`](docs/rubric-traceability.md) |
@@ -489,8 +602,9 @@ in Spanish for that reason. The design of the package is explained in
 ## Licence and citation
 
 - Code: [MIT](LICENSE).
-- Data (`casos.csv` and the dataset published from it): [CC BY 4.0](LICENSE-DATA), as the
-  assignment requires.
+- Data (`casos.csv` and the dataset published from it, and the author's grades and
+  justifications in `resultados.csv`): [CC BY 4.0](LICENSE-DATA), as the assignment requires.
+  The same notice says what applies to the model outputs and to the research reports.
 
 To cite the project, use the metadata in [`CITATION.cff`](CITATION.cff); GitHub shows it
 under "Cite this repository". Changes are listed in [`CHANGELOG.md`](CHANGELOG.md), and

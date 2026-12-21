@@ -134,7 +134,7 @@ def _judge_config(config_path: Path, prompt_version: str | None) -> JudgeConfig:
 def _read_inputs(cases_path: Path, results_path: Path) -> tuple[list[Case], list[ResultRow]]:
     try:
         return read_cases(cases_path), read_results(results_path)
-    except TableFileError as error:
+    except (TableFileError, OSError) as error:
         _fail(str(error))
 
 
@@ -179,5 +179,5 @@ def _report_outcome(pending: list[ResultRow], judged: list[ResultRow]) -> None:
 
 
 def _fail(message: str) -> NoReturn:
-    typer.echo(f"Error: {message}", err=True)
+    typer.echo(f"error: {message}", err=True)
     raise typer.Exit(code=1)

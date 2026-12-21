@@ -338,6 +338,18 @@ def test_a_broken_results_file_is_a_clear_error(workspace: Workspace) -> None:
     assert workspace.clients_built == 0
 
 
+def test_an_unreadable_cases_file_is_a_clear_error(workspace: Workspace) -> None:
+    write_results(workspace.results, [make_row(1)])
+    workspace.cases.unlink()
+    workspace.cases.mkdir()
+
+    exit_code, output = workspace.run()
+
+    assert exit_code == 1
+    assert "error:" in output
+    assert workspace.clients_built == 0
+
+
 def test_a_missing_config_is_a_clear_error(workspace: Workspace) -> None:
     write_results(workspace.results, [make_row(1)])
     workspace.config.unlink()

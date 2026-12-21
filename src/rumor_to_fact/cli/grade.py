@@ -44,8 +44,8 @@ def grade_answers(
     cases_path = cases if cases is not None else repo_root() / "casos.csv"
     try:
         case_list, rows = read_cases(cases_path), read_results(results_path)
-    except TableFileError as error:
-        typer.echo(f"Error: {error}", err=True)
+    except (TableFileError, OSError) as error:
+        typer.echo(f"error: {error}", err=True)
         raise typer.Exit(code=1) from error
     if not rows:
         typer.echo("No results yet: there is nothing to grade. Run the evaluation first.")

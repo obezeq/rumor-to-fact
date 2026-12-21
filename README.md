@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-    <img src="docs/assets/banner-light.svg" width="100%" alt="rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb form «habría dimitido» is typed out, with the caption: reported, not confirmed.">
+    <img src="docs/assets/banner-light.svg" width="100%" alt="rumor-to-fact. An evaluation of the Spanish reportative conditional. On a sheet of wire copy, the verb forms «habría dimitido», «estaría negociando» and «habrían encontrado» are typed out one after another, with the caption: reported, not confirmed.">
   </picture>
 </p>
 

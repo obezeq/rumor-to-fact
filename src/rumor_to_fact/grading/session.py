@@ -20,6 +20,7 @@ class _Command(Enum):
     QUIT = "q"
 
 
+_COMMANDS = {command.value: command for command in _Command}
 _GRADES = {"c": Grade.CORRECT, "p": Grade.PARTIAL, "i": Grade.INCORRECT} | {
     grade.value: grade for grade in Grade
 }
@@ -113,14 +114,13 @@ def _ask_choice(
     input_fn: Callable[[str], str], output_fn: Callable[[str], None]
 ) -> Grade | _Command:
     """Ask until the grader types a grade or a command; the end of the input quits."""
-    commands = {command.value: command for command in _Command}
     while True:
         typed = _read(input_fn, _GRADE_PROMPT)
         if typed is None:
             return _Command.QUIT
         key = " ".join(typed.casefold().split())
-        if key in commands:
-            return commands[key]
+        if key in _COMMANDS:
+            return _COMMANDS[key]
         if key in _GRADES:
             return _GRADES[key]
         output_fn("Not a grade: type c, p, i, s or q.")

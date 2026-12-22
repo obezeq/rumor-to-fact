@@ -11,38 +11,46 @@
   .mark-fill { fill: #FF7B5C; stroke: #FF7B5C; }
   .to { font-family: Georgia, "Times New Roman", "Liberation Serif", "Nimbus Roman", serif; font-size: 58px; font-style: italic; fill: #FF7B5C; }
 
-  /* One 9 s loop. Frame 0 is the finished picture, so a renderer that shows a single frame,
-     or a reader who prefers reduced motion, sees all of it: "rumor" is an open outline of
-     dots and "fact" is a solid word.
-     In the loop the fill of "fact" fades, so both words are open. Then a soft window travels
-     from left to right. Inside the window the dots of "rumor" close into a solid line, and
-     when the window reaches "fact" the word fills again behind it.
+  /* One 9 s loop without rests: something visible moves in every part of it. Frame 0 is the
+     finished picture, so a renderer that shows a single frame, or a reader who prefers reduced
+     motion, sees all of it: "rumor" is an open outline of dots and "fact" is a solid word.
+     A soft window travels from left to right at a constant speed for the whole loop. Inside
+     the window the dots of "rumor" close into a solid line. Meanwhile the fill of "fact"
+     fades, and when the window reaches "fact" the word fills again behind it. The window
+     leaves on the right as the loop ends, and the next pass starts at once on the left.
+     Both ends of its path are outside the letters, so the restart is not visible.
      The window is a static mask on a group that moves, and the content of the group moves
      back by the same amount, so nothing inside a mask is animated. The veil is a rectangle
-     in the colour of the panel that hides the fill of "fact" ahead of the window. */
+     in the colour of the panel that hides the fill of "fact" ahead of the window. It joins
+     the window at 25%, when the fill is transparent: 77 = -292 + 0.25 * (1184 + 292).
+     The dots crawl 96 units per loop, which is eight whole dash periods of 12. */
   .veil, .window { transform: translateX(1184px); }
   .window-content { transform: translateX(-1184px); }
   @keyframes crawl {
-    to { stroke-dashoffset: -36; }
+    to { stroke-dashoffset: -96; }
   }
   @keyframes fade {
-    0%, 6% { opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
-    17% { opacity: 0; animation-timing-function: step-end; }
-    20.5%, 100% { opacity: 1; }
+    0% { opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.25, 0.6, 1); }
+    23% { opacity: 0; animation-timing-function: step-end; }
+    27%, 100% { opacity: 1; }
   }
   @keyframes travel {
-    0%, 20% { transform: translateX(1184px); animation-timing-function: step-end; }
-    20.01% { transform: translateX(-292px); animation-timing-function: cubic-bezier(0.35, 0.25, 0.55, 1); }
-    80%, 100% { transform: translateX(1184px); }
+    from { transform: translateX(-292px); }
+    to { transform: translateX(1184px); }
   }
   @keyframes travel-back {
-    0%, 20% { transform: translateX(-1184px); animation-timing-function: step-end; }
-    20.01% { transform: translateX(292px); animation-timing-function: cubic-bezier(0.35, 0.25, 0.55, 1); }
-    80%, 100% { transform: translateX(-1184px); }
+    from { transform: translateX(292px); }
+    to { transform: translateX(-1184px); }
+  }
+  @keyframes cover {
+    0% { transform: translateX(1184px); animation-timing-function: step-end; }
+    25% { transform: translateX(77px); }
+    100% { transform: translateX(1184px); }
   }
   .open { animation: crawl 9s linear infinite; }
   .fact-fill { animation: fade 9s linear infinite; }
-  .veil, .window { animation: travel 9s linear infinite; }
+  .veil { animation: cover 9s linear infinite; }
+  .window { animation: travel 9s linear infinite; }
   .window-content { animation: travel-back 9s linear infinite; }
   @media (prefers-reduced-motion: reduce) {
     .open, .fact-fill, .veil, .window, .window-content { animation: none; }

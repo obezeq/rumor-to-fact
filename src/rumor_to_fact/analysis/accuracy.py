@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Literal
 
-from rumor_to_fact.domain import Grade, ResultRow, is_error_answer, is_model_answer
+from rumor_to_fact.domain import Case, Grade, ResultRow, is_error_answer, is_model_answer
 
 PARTIAL_CREDIT = 0.5
 
@@ -17,9 +17,9 @@ class ModelAccuracy:
     Attributes:
         model: The model as written in the ``modelo`` column.
         kind: The model kind as written in the ``tipo_modelo`` column.
-        answers: Rows that hold an answer the model wrote, graded or not. Failed calls
-            and dry-run placeholders are not answers.
-        graded: Answers that have a grade.
+        expected: Answers the current cases ask for: one per case and repetition.
+        graded: Expected answers that are there and have a grade. Failed calls and dry-run
+            placeholders are not answers.
         correct: Answers graded ``correcta``.
         partial: Answers graded ``parcialmente correcta``.
         incorrect: Answers graded ``incorrecta``.
@@ -32,7 +32,7 @@ class ModelAccuracy:
 
     model: str
     kind: str
-    answers: int
+    expected: int
     graded: int
     correct: int
     partial: int
@@ -43,8 +43,12 @@ class ModelAccuracy:
 
     @property
     def complete(self) -> bool:
-        """Whether every answer has a grade, so the scores cover the same cases for all."""
-        return 0 < self.answers == self.graded
+        """Whether every expected answer has a grade.
+
+        The scores of two complete models cover the same cases; those of a model with a
+        failed, missing or ungraded answer do not.
+        """
+        return 0 < self.expected == self.graded
 
 
 def effective_grade(row: ResultRow, source: GradeSource) -> Grade | None:
@@ -61,14 +65,20 @@ def effective_grade(row: ResultRow, source: GradeSource) -> Grade | None:
 
 def accuracy_by_model(
     rows: list[ResultRow],
+    cases: list[Case],
     *,
+    repetitions: int = 1,
     source: GradeSource = "human",
     partial_credit: float = PARTIAL_CREDIT,
 ) -> list[ModelAccuracy]:
     """Score every model, in order of first appearance in ``rows``.
 
+    Rows left behind by a removed case or by a higher number of repetitions are not scored.
+
     Args:
         rows: The rows of ``resultados.csv``.
+        cases: The rows of ``casos.csv``: every model is expected to answer all of them.
+        repetitions: How many times each case is sent to each model.
         source: Whose grades to score: the human grader's or the judge model's.
         partial_credit: Points given to ``parcialmente correcta`` in the lenient score.
 
@@ -77,28 +87,36 @@ def accuracy_by_model(
     """
     if not 0.0 <= partial_credit <= 1.0:
         raise ValueError(f"partial_credit must be between 0 and 1, got {partial_credit}")
+    expected = {(case.id, number) for case in cases for number in range(1, repetitions + 1)}
     by_model: dict[str, list[ResultRow]] = {}
     for row in rows:
         by_model.setdefault(row.modelo, []).append(row)
-    return [_score(model, group, source, partial_credit) for model, group in by_model.items()]
+    return [
+        _score(model, group, expected, source, partial_credit) for model, group in by_model.items()
+    ]
 
 
 def _score(
-    model: str, rows: list[ResultRow], source: GradeSource, partial_credit: float
+    model: str,
+    rows: list[ResultRow],
+    expected: set[tuple[int, int]],
+    source: GradeSource,
+    partial_credit: float,
 ) -> ModelAccuracy:
-    grades = [grade for row in rows if (grade := effective_grade(row, source)) is not None]
+    scored = [row for row in rows if (row.id, row.repeticion) in expected]
+    grades = [grade for row in scored if (grade := effective_grade(row, source)) is not None]
     graded = len(grades)
     correct = grades.count(Grade.CORRECT)
     partial = grades.count(Grade.PARTIAL)
     return ModelAccuracy(
         model=model,
         kind=rows[0].tipo_modelo,
-        answers=sum(is_model_answer(row.respuesta) for row in rows),
+        expected=len(expected),
         graded=graded,
         correct=correct,
         partial=partial,
         incorrect=grades.count(Grade.INCORRECT),
-        errors=sum(is_error_answer(row.respuesta) for row in rows),
+        errors=sum(is_error_answer(row.respuesta) for row in scored),
         strict_accuracy=correct / graded if graded else None,
         lenient_score=(correct + partial_credit * partial) / graded if graded else None,
     )

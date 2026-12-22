@@ -68,7 +68,7 @@ def build_readme_blocks(
     return {
         "status": render_checklist(progress(cases, rows, config)),
         "models": _models_block(config),
-        "accuracy": _accuracy_block(rows, config),
+        "accuracy": _accuracy_block(cases, rows, config),
         "agreement": _agreement_block(agreement(rows), _display_names(config)),
     }
 
@@ -95,14 +95,16 @@ def _models_block(config: EvaluationConfig) -> str:
     )
 
 
-def _accuracy_block(rows: list[ResultRow], config: EvaluationConfig) -> str:
+def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: EvaluationConfig) -> str:
     if not rows:
         return f"{NO_RESULTS}."
     names = _display_names(config)
     order = {name: position for position, name in enumerate(names)}
-    judge_scores = {score.model: score for score in accuracy_by_model(rows, source="judge")}
+    repetitions = config.params.repetitions
+    by_judge = accuracy_by_model(rows, cases, repetitions=repetitions, source="judge")
+    judge_scores = {score.model: score for score in by_judge}
     human_scores = sorted(
-        accuracy_by_model(rows, source="human"),
+        accuracy_by_model(rows, cases, repetitions=repetitions, source="human"),
         key=lambda score: order.get(score.model, len(order)),
     )
     headers = ["Model", "Kind"]
@@ -126,18 +128,21 @@ def _accuracy_block(rows: list[ResultRow], config: EvaluationConfig) -> str:
     labels = [f"`{grade.value}`" for grade in GRADE_ORDER]
     return (
         f"{table}\n\n"
+        "Graded is out of the answers expected from the model: one per case and repetition. "
         f"Accuracy counts only {labels[0]}; the lenient score also gives {PARTIAL_CREDIT:g} "
         f"points to {labels[1]}. C / P / I are the counts of {labels[0]}, {labels[1]} and "
-        f"{labels[2]}. A percentage is shown only when every answer of the model has a "
+        f"{labels[2]}. A percentage is shown only when every expected answer of the model has a "
         "grade, so that all models are scored on the same cases. A failed call is not an "
-        "answer: it is left out of the percentages and counted under Failed calls."
+        "answer: it is counted under Failed calls, and the model has no percentage while one "
+        "remains. With so few cases, one answer moves a percentage by several points: a small "
+        "gap between two models does not show that one is better."
     )
 
 
 def _score_cells(score: ModelAccuracy) -> list[str]:
     """Return the cells of one grader; the percentages only once the grading is complete."""
     return [
-        f"{score.graded} of {score.answers}",
+        f"{score.graded} of {score.expected}",
         f"{score.correct} / {score.partial} / {score.incorrect}",
         percent(score.strict_accuracy if score.complete else None),
         percent(score.lenient_score if score.complete else None),

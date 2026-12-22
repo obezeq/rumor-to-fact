@@ -54,6 +54,10 @@ def case(case_id: int) -> Case:
     return Case(id=case_id, entrada="e", respuesta_esperada="r", criterio="c", fenomeno="f")
 
 
+def cases(count: int) -> list[Case]:
+    return [case(number) for number in range(1, count + 1)]
+
+
 def row(
     case_id: int,
     spec: ModelSpec,
@@ -215,33 +219,48 @@ def test_the_accuracy_block_puts_human_and_judge_side_by_side() -> None:
         row(1, SMALL, C, C),
         row(2, SMALL, P, I),
         row(3, SMALL, I, I),
-        row(4, SMALL, None, None, respuesta="[ERROR: HTTP 500]"),
         row(1, LARGE, C, None),
         row(2, LARGE, None, None),
+        row(3, LARGE, None, None, respuesta="[ERROR: HTTP 500]"),
     ]
 
-    lines = build_readme_blocks([], rows, config())["accuracy"].splitlines()
+    lines = build_readme_blocks(cases(3), rows, config())["accuracy"].splitlines()
 
     assert lines[0] == (
         "| Model | Kind | Human graded | Human C / P / I | Human accuracy | Human lenient "
         "| Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |"
     )
     assert lines[2] == (
-        "| Large | Large commercial | 1 of 2 | 1 / 0 / 0 | n/a | n/a "
-        "| 0 of 2 | 0 / 0 / 0 | n/a | n/a | 0 |"
+        "| Large | Large commercial | 1 of 3 | 1 / 0 / 0 | n/a | n/a "
+        "| 0 of 3 | 0 / 0 / 0 | n/a | n/a | 1 |"
     )
     assert lines[3] == (
         "| Small | Small | 3 of 3 | 1 / 1 / 1 | 33.3% | 50.0% "
-        "| 3 of 3 | 1 / 0 / 2 | 33.3% | 33.3% | 1 |"
+        "| 3 of 3 | 1 / 0 / 2 | 33.3% | 33.3% | 0 |"
     )
     assert len(lines) == 6
     assert "0.5 points" in lines[5]
-    assert "only when every answer of the model has a grade" in lines[5]
+    assert "only when every expected answer of the model has a grade" in lines[5]
     assert "A failed call is not an answer" in lines[5]
 
 
+@pytest.mark.parametrize(
+    "missing",
+    [[], [row(3, SMALL, respuesta="[ERROR: HTTP 500]")]],
+    ids=["never sent", "failed call"],
+)
+def test_a_model_without_every_case_shows_no_percentage(missing: list[ResultRow]) -> None:
+    rows = [row(1, SMALL, C, C), row(2, SMALL, C, C), *missing]
+
+    lines = build_readme_blocks(cases(3), rows, config(SMALL))["accuracy"].splitlines()
+
+    assert "| 2 of 3 | 2 / 0 / 0 | n/a | n/a | 2 of 3 | 2 / 0 / 0 | n/a | n/a |" in lines[2]
+
+
 def test_the_accuracy_block_handles_a_single_model() -> None:
-    lines = build_readme_blocks([], [row(1, SMALL, C, C)], config(SMALL))["accuracy"].splitlines()
+    rows = [row(1, SMALL, C, C)]
+
+    lines = build_readme_blocks(cases(1), rows, config(SMALL))["accuracy"].splitlines()
 
     assert [line.split(" | ")[0] for line in lines[2:3]] == ["| Small"]
     assert lines[3] == ""
@@ -268,7 +287,7 @@ def test_rows_that_name_the_model_by_its_label_are_matched_too() -> None:
 
 
 def test_results_without_grades_show_not_available_instead_of_dividing_by_zero() -> None:
-    blocks = build_readme_blocks([], [row(1, SMALL)], config(SMALL))
+    blocks = build_readme_blocks(cases(1), [row(1, SMALL)], config(SMALL))
 
     assert "| 0 of 1 | 0 / 0 / 0 | n/a | n/a |" in blocks["accuracy"]
     assert blocks["agreement"].startswith("No results yet")

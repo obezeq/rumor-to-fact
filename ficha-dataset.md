@@ -7,6 +7,9 @@ task_categories:
   - text-generation
 size_categories:
   - n<1K
+tags:
+  - evaluation
+  - linguistics
 pretty_name: "rumor-to-fact: the Spanish reportative conditional"
 configs:
   - config_name: default
@@ -22,8 +25,8 @@ configs:
 > on Hugging Face together with `casos.csv`. The metadata block above and the sections on the
 > file format are ready. The four sections that the assignment requires are reserved for the
 > author and are marked "To be written by the author". Before publishing, remove this notice
-> and every "To be written by the author" box (Hugging Face does not render these boxes), and
-> replace `<hf-username>` in the loading example.
+> and every "To be written by the author" box, and replace `<hf-username>` in the loading
+> example.
 
 A small evaluation set of hand-written test cases about the Spanish reportative conditional
 (*condicional de rumor*). It is the dataset of the project

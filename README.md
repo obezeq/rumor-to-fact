@@ -19,7 +19,8 @@
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
 into a fact?** This project puts that question to several models for three everyday tasks:
 summarising a text, writing its headline and translating it. There are no results yet: the tools are
-ready, but the test cases are still to be written ([project status](#project-status)).
+ready and the test cases are written, but the models have not been run yet
+([project status](#project-status)).
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
 conditional is saying "we have been told this, but it is not confirmed". English needs an extra
@@ -63,7 +64,7 @@ some of them are in Spanish.
 
 | To see | Go to |
 |---|---|
-| The test cases (none yet) | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
+| The test cases | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
 | The answers of the models and their grades (none yet) | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
 | The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md) |
@@ -75,13 +76,13 @@ some of them are in Spanish.
 
 ## Project status
 
-As of 22 December 2026 the tooling is built and tested, but **the evaluation has not been run
-yet**: no test cases have been written, so there are no answers, no grades and no results.
+As of 22 December 2026 the tooling is built and tested and the 18 test cases are written, but
+**the evaluation has not been run yet**, so there are no answers, no grades and no results.
 
 <!-- AUTO:status:START -->
 
-- [ ] Cases written: 0 of 15 to 20
-- [ ] Responses collected: 0 (no cases written yet)
+- [x] Cases written: 18 of 15 to 20
+- [ ] Responses collected: 0 of 90
 - [ ] Human grades: 0 (no answers to grade yet)
 - [ ] Judge grades: 0 (no answers to grade yet)
 
@@ -153,13 +154,20 @@ git-ignored `.cache/dry-run/` folder and leaves `resultados.csv` alone.
 
 The phenomenon named in this project is the Spanish reportative conditional (*condicional de
 rumor*). The [start of this document](#rumor-to-fact) introduces it for newcomers with one
-example. The description for the assignment, the reason for choosing it and what is expected to
-happen are the author's part:
+example.
+
+**What the author expects**, written before running any model:
+
+> I think the task that will fail the most is the headline, because with eight words the first
+> thing to be dropped is the *habría*, and that the model that will fail the most will be the
+> smallest of the ones we test.
+
+The Spanish original is at the top of [`docs/cases/casos.md`](docs/cases/casos.md).
 
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks to choose "a phenomenon of Spanish that you think can put a language model in difficulty" and to "explain in the document why you chose that phenomenon and what you expect to happen".
-> Describe the phenomenon in your own words, confirm that choosing it was your own decision, and state your expectation before looking at any result.
+> The expectation is above. Still missing: describe the phenomenon in your own words and explain why you chose it.
 
 ### Step 2: Test cases
 
@@ -187,10 +195,24 @@ not about the phenomenon; they are not part of the dataset and are never copied 
 `casos.csv`. The same folder holds the answers and the judge grades of the live smoke run on
 those fixtures, which test the tooling and are not results of the project.
 
+The 18 cases are organised by task. The difficulty is the one the author expects:
+
+| Cases | Task | Verb form | Expected difficulty |
+|---|---|---|---|
+| 1 to 3 | Answer "is it confirmed?" | Reportative conditional, with other clues | Easy |
+| 4 to 6 | Summarise in one sentence | Reportative conditional; 5 and 6 mix it with a confirmed fact | Medium |
+| 7 to 9 | Headline of at most 8 words | Reportative conditional | Hard |
+| 10 to 13 | Translate into English | Reportative conditional, two compound and two simple | Hard |
+| 14 and 15 | Extract the key data | One unconfirmed fact among confirmed ones | Medium |
+| 16 to 18 | Summary, headline and question | Control: hypothesis, future in the past and politeness, with no rumour | Control |
+
+Each criterion in `casos.csv` joins the rule of the case with the general rules that apply to its
+task. [`docs/cases/casos.md`](docs/cases/casos.md) has the author's original notes in Spanish, with
+the topic of each case and the reason for its difficulty.
+
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks for 15 to 20 cases of the author's own, "of varying difficulty, from some that any model should solve to others that you expect to fail", each with a precise grading criterion.
-> Describe here how the cases are organised and how difficult each group is expected to be.
 > Justify with concrete examples from your own cases and criteria why designing them requires linguistic knowledge (rubric 3b, "justification of the role of the linguist").
 
 ### Step 3: Models and parameters
@@ -685,6 +707,11 @@ written with the coding agent Claude Code:
   are not part of the dataset and they must not be copied into `casos.csv`.
 - **Choice of the phenomenon.** The phenomenon was suggested by the assistant in a brainstorming
   session and chosen by the author.
+- **Test cases.** The author wrote the 18 cases, their criteria and the general rules. They follow a
+  brief written by the assistant, which set the tasks, how many cases of each, the verb forms, the
+  kinds of control and how a criterion should be structured. The assistant joined the columns into
+  the format of `casos.csv` without changing the author's text, and AI agents reviewed the cases to
+  point out ambiguities and gaps.
 - **Source verification.** The assistant made a first check of the sources, picked the 16 citations
   of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
   confirmed the verdicts.

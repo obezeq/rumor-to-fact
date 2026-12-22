@@ -138,7 +138,12 @@ SHA-256 hash of the canonical JSON of the whole request: model, messages, temper
 maximum tokens, seed, response format, reasoning effort and the provider requirement. The
 consequences are:
 
-- Running the same command twice does not call the API again and does not cost anything.
+- Running the same command twice does not call the API again for the calls that were
+  answered. A failed call, an empty answer and an answer cut at `max_tokens` are not cached:
+  they are sent, and paid, again.
+- An answer cut at `max_tokens` will mostly be cut again if the same request is repeated.
+  Raise `max_tokens` in `config/evaluation.toml` for every model instead. That changes every
+  request, so all the answers are asked again: settle it before grading.
 - Changing a case, a prompt, a parameter or a model changes the key, so only the affected
   requests are sent again.
 - `--no-cache` (on `evaluar.py`, `rtf run` and `rtf judge`) or deleting `.cache/llm/` forces
@@ -188,7 +193,10 @@ that made it.
 - **The answers of the models.** A temperature of 0 and a fixed seed reduce variation but do
   not guarantee identical output: providers may ignore the seed, route a request to different
   hardware, or update a model behind the same id. A fresh run can therefore differ from the
-  recorded one.
+  recorded one: in the [live run of 2026-12-22](evidence/realistic-live-run.md) an identical
+  request to one model failed and then succeeded. With one repetition per case, a single
+  answer does not show how stable it is; `repetitions = 3` would, at the price of three times
+  as many answers to grade.
 - **The catalogue.** A model id can be retired. The config records the ids used; the raw
   logs record what they answered.
 - **The human grades.** They are a judgement made by the author with the criteria in
@@ -196,8 +204,32 @@ that made it.
   overwrites them: a graded row is replaced only with `--replace-graded`.
 - **The link between a result and its case.** Results are tied to cases by `id` only. If a
   case is edited or renumbered after a run, the stored answers and grades still point at that
-  id. Run the evaluation and the judge again after changing a case.
+  id, and no command says that they no longer match. See
+  [After changing a case](#after-changing-a-case).
 
 What is exactly reproducible is everything downstream of the stored files: given the
 committed `casos.csv` and `resultados.csv`, `uv run rtf report` always produces the same
 tables.
+
+## After changing a case
+
+Running `evaluar.py` and `rtf judge` again is not enough once the case has been graded: a
+graded row keeps its old answer, and by default the judge only grades answers that have no judge grade.
+
+- **After changing `entrada`**, let the new answers replace the graded ones, then grade what
+  lost its grade:
+
+  ```bash
+  uv run python evaluar.py --replace-graded
+  uv run rtf grade
+  uv run rtf judge
+  ```
+
+  Do it on the machine that holds `.cache/llm/`. The other cases are then answered from the
+  cache with the same text and keep their grades. Without the cache every case is asked
+  again, and each answer that comes back different loses its grade. The previous file is
+  copied to `data/runs/<run id>.resultados-before.csv` before any grade is removed.
+- **After changing only `criterio` or `respuesta_esperada`**, the answers are still valid and
+  the grades are not. `uv run rtf grade --all` offers every answer again and
+  `uv run rtf judge --all` judges every answer again; judge requests that did not change come
+  from the cache.

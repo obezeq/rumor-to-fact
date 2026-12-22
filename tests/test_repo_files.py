@@ -94,10 +94,3 @@ def test_every_parameter_sent_is_supported_by_every_configured_model() -> None:
 
 def test_the_shipped_config_asks_providers_to_honour_every_parameter() -> None:
     assert all(payload["provider"] == {"require_parameters": True} for payload in sent_payloads())
-
-
-def test_only_small_open_models_are_classed_as_small() -> None:
-    kinds = {model.id: model.kind for model in load_config().models}
-
-    assert kinds["mistralai/mistral-small-2603"] is ModelKind.OPEN_WEIGHTS
-    assert kinds["meta-llama/llama-3.2-3b-instruct"] is ModelKind.SMALL

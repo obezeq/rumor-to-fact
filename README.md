@@ -222,9 +222,9 @@ The evaluated models are:
 | Mistral Small 4 | `mistralai/mistral-small-2603` | Open weights | Mistral AI | Europe |
 | Llama 3.2 3B Instruct | `meta-llama/llama-3.2-3b-instruct` | Small | Meta | USA |
 
-Shared by every evaluated model: temperature 0.0, max_tokens 700, seed 7, repetitions 1, reasoning effort not set (each model uses its default), require_parameters true.
+Shared by every evaluated model: temperature 0.0, max_tokens 4000, seed 7, repetitions 1, reasoning effort not set (each model uses its default), require_parameters true.
 
-Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperature 0.0 requested, which the provider may ignore, max_tokens 500).
+Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperature 0.0 requested, which the provider may ignore, max_tokens 1000).
 
 <!-- AUTO:models:END -->
 
@@ -232,12 +232,13 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
 
 - **Size and reasoning are mixed.** Some models write hidden reasoning before they answer, and the
   config leaves each one at its own default. On 2026-12-22 the OpenRouter catalogue listed
-  reasoning as on by default for Gemini 4 Neon, Mistral Large 4 and Qwen4 35B A3B, off by default
-  for Mistral Small 4, and not available for Llama 3.2 3B. A gap between two models can therefore
+  reasoning as always on for Gemini 4 Neon, on by default for Mistral Large 4 and Qwen4 35B A3B, off
+  by default for Mistral Small 4, and not available for Llama 3.2 3B. A gap between two models can therefore
   come from reasoning and not from size.
 - **One model id can have several providers.** OpenRouter chooses who serves each call, and
   providers can run different builds of the same open-weights model. This affects Qwen4 35B A3B
-  most: in the smoke run, four providers served its five calls. The raw log records the provider
+  most: four providers served its five calls in the smoke run, and six served its eight calls in the
+  [run on realistic prompts](docs/evidence/realistic-live-run.md). The raw log records the provider
   of every call.
 
 <details>
@@ -248,7 +249,9 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
   parameters. A model that cannot honour one fails with an explicit error.
 - **Cut answers are not graded.** Hidden reasoning counts against the output limit
   (`max_tokens`). An answer cut at the limit (`finish_reason` `length`) is recorded as
-  `[ERROR: truncated at max_tokens]`, so it is never graded as a linguistic failure.
+  `[ERROR: truncated at max_tokens]`, so it is never graded as a linguistic failure. The limit is
+  4000 because 700 was too low in a [test on realistic prompts](docs/evidence/realistic-live-run.md):
+  7 of 40 answers were cut.
 - **Reasoning can be set for all models at once** with `reasoning_effort` in the `[params]`
   table. The comment in the config file explains the trade-off.
 
@@ -269,8 +272,9 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
   judge, is appended to a JSONL file under `data/raw/`, with credentials scrubbed, so the
   answer and the judge columns of `resultados.csv` can be traced back to the response they
   came from.
-- **Repeated calls are free.** Responses are cached on disk under `.cache/llm/` (git-ignored),
-  keyed by a hash of the full request.
+- **Repeating a complete answer is free.** Complete answers are cached on disk under `.cache/llm/`
+  (git-ignored), keyed by a hash of the full request. Failed calls, empty answers and cut answers
+  are not cached, so they are sent and paid again.
 - **A dry run never touches real answers.** `--dry-run` writes labelled placeholders to
   `.cache/dry-run/` and refuses a results file that holds real answers.
 
@@ -284,6 +288,11 @@ catalogue, a parameter that is sent. On 2026-12-21 the five models and the judge
 demo fixtures through the real API: every model id and every parameter was accepted, and every
 model was served under the id requested ([live smoke run](docs/evidence/live-smoke-run.md)). That
 run used toy cases, so it says nothing about the phenomenon.
+
+On 2026-12-22 a second live run used eight realistic prompts written by an AI agent. It showed that
+the old limit of 700 tokens cut answers and led to the current one
+([live run on realistic prompts](docs/evidence/realistic-live-run.md)). Its prompts are not in the
+repository, and it is not a result of the project either.
 
 </details>
 
@@ -333,10 +342,14 @@ grades: the number of answers compared, the raw agreement, Cohen's kappa (agreem
 for chance), the 3 x 3 confusion matrix and the list of answers where the two graders differ.
 `uv run rtf ab-judge` repeats the comparison for each version of the judge prompt.
 
-Two limits apply. Only one person grades, so there is no agreement between people to compare the
-judge with. And Cohen's kappa treats the three labels as unordered: taking `correcta` for
-`parcialmente correcta` counts as much as taking it for `incorrecta`. The confusion matrix shows
-which kind of disagreement it is.
+Three limits apply:
+
+- **One human grader.** There is no agreement between people to compare the judge with.
+- **Unordered labels.** Cohen's kappa counts taking `correcta` for `parcialmente correcta` as much
+  as taking it for `incorrecta`. The confusion matrix shows which kind of disagreement it is.
+- **Possible judge bias.** A [published study](https://arxiv.org/abs/2410.20774) found that the LLM
+  judges it tested marked down answers that express uncertainty. This project is about
+  keeping such expressions, so the bias could matter here; it has not been measured.
 
 <!-- AUTO:agreement:START -->
 
@@ -352,14 +365,14 @@ No results yet: no answer has been graded by both the author and the judge.
 
 The table below is computed from `resultados.csv`. For each model it gives the accuracy
 according to the human grades and according to the judge grades, next to a lenient score in
-which a partially correct answer counts as half a point. No percentage is shown for a model until
-all its answers are graded.
+which a partially correct answer counts as half a point. A percentage is shown for a model
+only when every case has an answer and a grade.
 
 Two cautions for reading it:
 
-- **Failed calls.** They are not answers, so they are counted in their own column. A model with
-  failed calls answered fewer cases than the others, and its score is not comparable with theirs
-  until those calls are repeated.
+- **Failed calls.** They are not answers, so they are counted in their own column. One failed call
+  leaves the model without a percentage until it is repeated and graded, because its score would
+  cover fewer cases than the others.
 - **Small numbers.** With 15 to 20 cases, one case is worth between 5 and 7 percentage points. The
   set can show how a model fails, but it cannot rank models whose scores are close.
 

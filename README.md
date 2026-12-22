@@ -131,7 +131,8 @@ uv run rtf report           # regenerate the AUTO blocks of this README
 
 `uv run rtf status` summarises the state of the data, `uv run rtf --help` lists every command, and
 `make check` runs the four quality gates (lint, format, types, tests). The tests never touch
-the network.
+the network. Everything between `AUTO` markers in the source of this document is written by
+`uv run rtf report` from the data files, so it must not be edited by hand.
 
 The tooling can be tried without a key and without the network on the demo fixtures:
 
@@ -147,7 +148,9 @@ git-ignored `.cache/dry-run/` folder and leaves `resultados.csv` alone.
 ### Step 1: The phenomenon
 
 The phenomenon named in this project is the Spanish reportative conditional (*condicional de
-rumor*). What it is, why it was chosen and what it is expected to show is the author's part:
+rumor*). The [start of this document](#rumor-to-fact) introduces it for newcomers with one
+example. The description for the assignment, the reason for choosing it and what is expected to
+happen are the author's part:
 
 > [!IMPORTANT]
 > **To be written by the author.**
@@ -194,39 +197,20 @@ row per case, model and repetition to [`resultados.csv`](resultados.csv). It run
 code as `uv run rtf run`.
 
 To keep the comparison fair, every model receives the same system prompt
-([`config/prompts/system.txt`](config/prompts/system.txt)) and the same sampling parameters.
-Both are declared once in the config file and there is no per-model override. The shipped
-parameters are temperature 0.0, at most 700 output tokens (`max_tokens`), seed 7 and one
-repetition per case. Every request also carries `provider.require_parameters = true`, so
-OpenRouter only routes it to a provider that accepts all of those parameters: a model that
-cannot honour one of them fails with an explicit error instead of ignoring it silently.
+([`config/prompts/system.txt`](config/prompts/system.txt)) and the same parameters. Both are
+declared once in the config file, and no model can override them. The values are listed under the
+table below.
 
-Two limits of that guarantee:
+The assignment asks for at least three models of different kinds, at least one of them from
+Mistral AI, and a test fails if the config stops meeting that. The kinds follow one rule:
 
-- **Reasoning.** The shipped config sets no reasoning option, so each model runs with its own
-  default, and for a reasoning model the hidden reasoning tokens count against the 700-token
-  limit. An answer that the provider cut at the limit (`finish_reason` `length`) is recorded
-  as `[ERROR: truncated at max_tokens]`, not as an answer, so it is never graded as a
-  linguistic failure. `reasoning_effort` in the `[params]` table sends one shared reasoning
-  setting to every model; the comment in the config file explains the trade-off.
-- **Providers.** OpenRouter can serve the same model id from several providers, and a
-  provider can run its own build of an open-weights model. The shared parameters do not
-  remove that source of variation between calls. The provider that served each call is
-  recorded in the raw log.
+- **Large commercial**: the weights are not published.
+- **Small**: published weights and at most 14 billion parameters. That is the size of the largest
+  models in IberBench, the leaderboard of Step 5.
+- **Open weights**: published weights and more than 14 billion parameters. Mistral Small 4 is in
+  this group despite its name, because it has 119 billion.
 
-The setup has been checked in two ways. A test fails if a configured model does not list, in
-a committed snapshot of the OpenRouter catalogue, a parameter that is sent. And on 2026-12-21
-the five models and the judge answered the demo fixtures through the real API: every model id
-and every parameter was accepted, and every model was served under the id requested
-([`docs/evidence/live-smoke-run.md`](docs/evidence/live-smoke-run.md)). That run used toy
-cases, so it says nothing about the phenomenon.
-
-The assignment asks for at least three models of different kinds (a large commercial model,
-an open-weights model and a small model), at least one of them from Mistral AI. A test in the
-suite fails if the config stops meeting that requirement. The kinds are assigned by this
-rule: `large_commercial` is a model whose weights are not published; `small` is an
-open-weights model of at most 14 billion parameters, the upper bound of the models in
-IberBench; `open_weights` is any larger open-weights model. The evaluated models are:
+The evaluated models are:
 
 <!-- AUTO:models:START -->
 
@@ -244,7 +228,34 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
 
 <!-- AUTO:models:END -->
 
-What the run guarantees:
+**Limits of the comparison.** The same parameters do not make the models fully comparable:
+
+- **Size and reasoning are mixed.** Some models write hidden reasoning before they answer, and the
+  config leaves each one at its own default. On 2026-12-22 the OpenRouter catalogue listed
+  reasoning as on by default for Gemini 4 Neon, Mistral Large 4 and Qwen4 35B A3B, off by default
+  for Mistral Small 4, and not available for Llama 3.2 3B. A gap between two models can therefore
+  come from reasoning and not from size.
+- **One model id can have several providers.** OpenRouter chooses who serves each call, and
+  providers can run different builds of the same open-weights model. This affects Qwen4 35B A3B
+  most: in the smoke run, four providers served its five calls. The raw log records the provider
+  of every call.
+
+<details>
+<summary><b>How parameters, reasoning and cut answers are handled</b></summary>
+
+- **Parameters are never ignored silently.** Every request carries
+  `provider.require_parameters = true`, so OpenRouter only uses a provider that accepts all the
+  parameters. A model that cannot honour one fails with an explicit error.
+- **Cut answers are not graded.** Hidden reasoning counts against the output limit
+  (`max_tokens`). An answer cut at the limit (`finish_reason` `length`) is recorded as
+  `[ERROR: truncated at max_tokens]`, so it is never graded as a linguistic failure.
+- **Reasoning can be set for all models at once** with `reasoning_effort` in the `[params]`
+  table. The comment in the config file explains the trade-off.
+
+</details>
+
+<details>
+<summary><b>What a run guarantees: grades kept, errors marked, raw answers saved</b></summary>
 
 - **Human grades survive a re-run.** Rows are matched by case, model and repetition. A row
   that the author has graded is never replaced: it keeps its answer and its grades, and the
@@ -262,6 +273,19 @@ What the run guarantees:
   keyed by a hash of the full request.
 - **A dry run never touches real answers.** `--dry-run` writes labelled placeholders to
   `.cache/dry-run/` and refuses a results file that holds real answers.
+
+</details>
+
+<details>
+<summary><b>How the setup was checked</b></summary>
+
+A test fails if a configured model does not list, in a committed snapshot of the OpenRouter
+catalogue, a parameter that is sent. On 2026-12-21 the five models and the judge also answered the
+demo fixtures through the real API: every model id and every parameter was accepted, and every
+model was served under the id requested ([live smoke run](docs/evidence/live-smoke-run.md)). That
+run used toy cases, so it says nothing about the phenomenon.
+
+</details>
 
 ### Step 4: Grading: human and LLM judge
 
@@ -284,22 +308,35 @@ the answers in shuffled order. Failed calls are not offered: there is no answer 
 Progress is saved, so a session can be interrupted and resumed. The grades can also be typed
 straight into the CSV file.
 
-**LLM judge.** `uv run rtf judge` sends each answer to the judge model declared in the
-`[judge]` section of the config, together with the case and its criterion from `casos.csv`.
-The prompt comes from a versioned file, `config/prompts/judge_<version>.md`. The judge never
-sees the name of the model that wrote the answer, and the answer is delimited as untrusted
-data, so instructions inside it are not followed. The judge must reply with one of the three
-labels and a reason. A reply that cannot be parsed is marked as unparsed and is never mapped
-silently to a grade. The shipped config takes the judge from a vendor that has no evaluated
-model, so it never grades an answer from its own family. Each judge run appends its exchanges
-to `data/raw/judge-<run id>.jsonl`, including the judge's full reply, and writes a manifest
-with the judge model and the prompt version to `data/runs/`; the command refuses to fill
-missing grades with a judge or a prompt version other than the one that graded the rest.
+**LLM judge.** An LLM judge is a language model that grades the answers of other models.
+`uv run rtf judge` sends it each answer with the case and its criterion, and it must reply with
+one of the three labels and a reason. It never sees which model wrote the answer, and it comes
+from a vendor with no evaluated model, so it never grades its own family.
+
+<details>
+<summary><b>How the judge is kept in check</b></summary>
+
+- The prompt comes from a versioned file, `config/prompts/judge_<version>.md`.
+- The answer is delimited as untrusted data, and the judge is told not to follow instructions
+  inside it.
+- A reply that cannot be parsed is marked as unparsed and is never mapped silently to a grade.
+- Each judge run appends its exchanges, with the judge's full reply, to
+  `data/raw/judge-<run id>.jsonl` and writes a manifest with the judge model and the prompt
+  version to `data/runs/`.
+- The command refuses to fill missing grades with a judge or a prompt version other than the one
+  that graded the rest.
+
+</details>
 
 **Agreement.** `uv run rtf report` compares the two gradings over the answers that have both
 grades: the number of answers compared, the raw agreement, Cohen's kappa (agreement corrected
 for chance), the 3 x 3 confusion matrix and the list of answers where the two graders differ.
 `uv run rtf ab-judge` repeats the comparison for each version of the judge prompt.
+
+Two limits apply. Only one person grades, so there is no agreement between people to compare the
+judge with. And Cohen's kappa treats the three labels as unordered: taking `correcta` for
+`parcialmente correcta` counts as much as taking it for `incorrecta`. The confusion matrix shows
+which kind of disagreement it is.
 
 <!-- AUTO:agreement:START -->
 
@@ -315,9 +352,16 @@ No results yet: no answer has been graded by both the author and the judge.
 
 The table below is computed from `resultados.csv`. For each model it gives the accuracy
 according to the human grades and according to the judge grades, next to a lenient score in
-which a partially correct answer counts as half a point. A percentage is shown only when
-every answer of that model has been graded, so models are never compared on different subsets
-of cases, and a failed call is left out of the percentages and counted in its own column.
+which a partially correct answer counts as half a point. No percentage is shown for a model until
+all its answers are graded.
+
+Two cautions for reading it:
+
+- **Failed calls.** They are not answers, so they are counted in their own column. A model with
+  failed calls answered fewer cases than the others, and its score is not comparable with theirs
+  until those calls are repeated.
+- **Small numbers.** With 15 to 20 cases, one case is worth between 5 and 7 percentage points. The
+  set can show how a model fails, but it cannot rank models whose scores are close.
 
 <!-- AUTO:accuracy:START -->
 

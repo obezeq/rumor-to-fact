@@ -53,12 +53,12 @@ tooling; they meet no requirement of the assignment.
 | # | Requirement | Where | Status |
 |---|---|---|---|
 | 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Author pending (the reportative conditional, suggested by the assistant and chosen by the author; the description and the reasons are not written) |
-| 1.2 | Explain why it was chosen and what is expected to happen | README Step 1 | Author pending |
-| 2.1 | Between 15 and 20 test cases in `casos.csv` | `casos.csv`; checked by `rtf validate` | Author pending (the file holds only the header row) |
+| 1.2 | Explain why it was chosen and what is expected to happen | README Step 1 | Author pending (expectation written before any run; the reasons are missing) |
+| 2.1 | Between 15 and 20 test cases in `casos.csv` | `casos.csv`; checked by `rtf validate` | Done (18 cases) |
 | 2.2 | Columns `id`, `entrada`, `respuesta_esperada`, `criterio`, `fenomeno`, the last one identical in every row | `casos.csv` header; `storage/cases.py` rejects any other header | Tooling ready |
-| 2.3 | The cases are the author's own: not copied, not asked from a model | `casos.csv` | Author pending (no tool or agent writes cases; `examples/demo/` is labelled as not part of the dataset) |
-| 2.4 | Cases of varied difficulty | `casos.csv`, README Step 2 | Author pending |
-| 2.5 | Precise grading criteria | `casos.csv`; `rtf validate` flags criteria that are too short | Author pending |
+| 2.3 | The cases are the author's own: not copied, not asked from a model | `casos.csv` | Written by the author from a brief drafted by the assistant, as the AI tools disclosure says |
+| 2.4 | Cases of varied difficulty | `casos.csv`, README Step 2 | Done (3 easy, 5 medium, 7 hard, 3 controls) |
+| 2.5 | Precise grading criteria | `casos.csv`; `rtf validate` flags criteria that are too short | Author pending (written; under review before the run) |
 | 3.1 | At least three OpenRouter models of different kinds: large commercial, open weights, small | `config/evaluation.toml`; enforced by `tests/test_repo_files.py` | Tooling ready (five models configured; all five answered in the live smoke run; not run on the author's cases) |
 | 3.2 | At least one model from Mistral AI | `config/evaluation.toml`; enforced by the same test | Tooling ready (two Mistral AI models configured; both answered in the live smoke run; not run on the author's cases) |
 | 3.3 | A Python script `evaluar.py` that reads `casos.csv`, sends each case to the models and saves every answer in `resultados.csv` | `evaluar.py`, `src/rumor_to_fact/evaluation/` | Tooling ready (checked in the live smoke run) |

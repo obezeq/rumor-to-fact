@@ -80,7 +80,7 @@ def test_report_shows_the_results(
     write_results(
         project / "resultados.csv",
         [
-            row(1, "vendor/large", Grade.CORRECT, Grade.CORRECT),
+            *(row(n, "vendor/large", Grade.CORRECT, Grade.CORRECT) for n in range(1, 16)),
             row(1, "other/small", Grade.INCORRECT, Grade.PARTIAL),
         ],
     )
@@ -90,8 +90,9 @@ def test_report_shows_the_results(
     text = readme.read_text(encoding="utf-8")
     assert result.exit_code == 0
     assert "- [x] Cases written: 15 of 15 to 20" in text
-    assert "| Large | Large commercial | 1 of 1 | 1 / 0 / 0 | 100.0% |" in text
-    assert "- Raw agreement: 50.0%" in text
+    assert "| Large | Large commercial | 15 of 15 | 15 / 0 / 0 | 100.0% |" in text
+    assert "| Small | Small | 1 of 15 | 0 / 0 / 1 | n/a |" in text
+    assert "- Raw agreement: 93.8%" in text
     assert "<summary>Disagreements (1)</summary>" in text
 
 

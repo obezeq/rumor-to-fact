@@ -53,6 +53,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A CI workflow that pins its actions by commit, enforces a coverage floor of 95 % on the
   tests and fails when the generated README blocks do not match the data.
 - Test isolation: no test can read the real `.env` or open a socket.
+- An automated check of every citation of the two research reports, made by an AI agent, in
+  `docs/research/ai-source-check.md`. It is not the Step 8 verification.
+- The report of a live run on realistic AI-written prompts, in
+  `docs/evidence/realistic-live-run.md`. It is not a result of the project.
 
 ### Changed
 
@@ -68,8 +72,12 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Judge runs write a raw log and a manifest, cache only readable verdicts, accept
   `--no-cache` and refuse to mix judges or prompt versions in one file.
 - `rtf ab-judge` scores every prompt version on the same answers and reports coverage.
-- Accuracy percentages appear only for fully graded models; the status counts only rows of
-  the current cases and config.
+- Accuracy percentages appear only for models with an answer and a grade for every case and
+  repetition, and the table counts the graded answers out of the expected ones; the status
+  counts only rows of the current cases and config.
+- `max_tokens` is 4000 for every evaluated model (it was 700) and 1000 for the judge (it was
+  500), because hidden reasoning emptied 7 of 40 answers in the live run on realistic prompts.
+- The CI actions are pinned to releases that run on Node 24.
 - Saves to `resultados.csv` are locked, and credentials are redacted in one module before a
   response is stored anywhere.
 - A relative `--config` path is relative to the current directory in every command.
@@ -80,5 +88,17 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   real API, the AI tools disclosure names the smoke run, the claims index and how the
   research reports were produced, and the guide lists the demo commands, the CI commands and
   the `--models` and `--workers` options.
+
+### Fixed
+
+- An answer whose whole token limit went on hidden reasoning is recorded as truncated, not as
+  empty, and a truncated answer is never cached.
+- A run stops before any call when two cases share an id; one of them used to be lost.
+- An API response with half of a surrogate pair no longer stops a run.
+- A model with failed or missing answers no longer shows a percentage computed on fewer cases
+  than the others.
+- The reproducibility guide says how to replace the graded answers of a case that changed.
+- The tests no longer fail when a configured model is replaced and its entry is added to the
+  catalogue snapshot.
 
 [Unreleased]: https://github.com/obezeq/rumor-to-fact/commits/main

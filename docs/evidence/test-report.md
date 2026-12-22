@@ -6,6 +6,8 @@
 - Environment: Python 3.12.3, pytest 9.2.0, Linux, one process (no parallel runner).
 - Re-run on `main` on the same day, after the smoke run was merged: the same 704 tests
   passed with the same coverage.
+- Re-run on 2026-12-22 on the branch `fix/audit-findings`: 716 tests passed, with a coverage
+  of 99.96 % (1906 statements, 370 branches). The figures below are those of 2026-12-21.
 - Network: the tests never reach the network and never read the real `.env`; see
   [`tests/README.md`](../../tests/README.md).
 

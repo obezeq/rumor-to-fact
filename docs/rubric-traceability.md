@@ -16,12 +16,14 @@ Most content rows are **Author pending** on purpose: the phenomenon, the test ca
 criteria, the human grading, the source verification and the analysis must be the author's
 own work. Update a row by hand when the part it describes is finished.
 
-The statuses below were last reviewed on 2026-12-21. On that date the root `casos.csv` and
+The statuses below were last reviewed on 2026-12-22. On that date the root `casos.csv` and
 `resultados.csv` held only their header row, no dataset was published, and every "To be
 written by the author" box of the README was empty. "Checked in the live smoke run" means
 that the tooling behind a row was exercised against the real OpenRouter API on the AI-written
-demo fixtures ([`evidence/live-smoke-run.md`](evidence/live-smoke-run.md)). That run tests
-the tooling; it meets no requirement of the assignment.
+demo fixtures ([`evidence/live-smoke-run.md`](evidence/live-smoke-run.md)). A second live run
+used realistic AI-written prompts that are not in the repository
+([`evidence/realistic-live-run.md`](evidence/realistic-live-run.md)). Both runs test the
+tooling; they meet no requirement of the assignment.
 
 ## The eight rubric indicators
 
@@ -60,11 +62,11 @@ the tooling; it meets no requirement of the assignment.
 | 3.1 | At least three OpenRouter models of different kinds: large commercial, open weights, small | `config/evaluation.toml`; enforced by `tests/test_repo_files.py` | Tooling ready (five models configured; all five answered in the live smoke run; not run on the author's cases) |
 | 3.2 | At least one model from Mistral AI | `config/evaluation.toml`; enforced by the same test | Tooling ready (two Mistral AI models configured; both answered in the live smoke run; not run on the author's cases) |
 | 3.3 | A Python script `evaluar.py` that reads `casos.csv`, sends each case to the models and saves every answer in `resultados.csv` | `evaluar.py`, `src/rumor_to_fact/evaluation/` | Tooling ready (checked in the live smoke run) |
-| 3.4 | The same system prompt and the same parameters for every model | `config/evaluation.toml` (one `[params]` table, no per-model override), `config/prompts/system.txt` | Tooling ready (every model accepted the shared parameters in the live smoke run) |
+| 3.4 | The same system prompt and the same parameters for every model | `config/evaluation.toml` (one `[params]` table, no per-model override), `config/prompts/system.txt` | Tooling ready (every model accepted the shared parameters in both live runs; `max_tokens` was raised to 4000 for all of them after the second) |
 | 4.1 | The author grades every answer (`correcta`, `parcialmente correcta`, `incorrecta`) with a short justification when it is not obvious | Columns `correccion` and `justificacion` of `resultados.csv`; `rtf grade` | Author pending (blind grading session: Tooling ready) |
-| 4.2 | A judge model grades the same answers with the same criteria, in another column | Columns `correccion_juez` and `justificacion_juez`; `rtf judge`, `config/prompts/` | Tooling ready (both prompt versions checked in the live smoke run) |
+| 4.2 | A judge model grades the same answers with the same criteria, in another column | Columns `correccion_juez` and `justificacion_juez`; `rtf judge`, `config/prompts/` | Tooling ready (both prompt versions checked in both live runs, on AI-written labels in the second) |
 | 4.3 | Compare the two gradings: where they agree, where they differ, and who is right | README Step 4, block `AUTO:agreement`; `rtf ab-judge` | Author pending (agreement table and prompt comparison: Tooling ready; both need the author's grades) |
-| 5.1 | A table with the accuracy of each model | README Step 5, block `AUTO:accuracy` | Tooling ready (the block shows "No results yet" until answers are graded) |
+| 5.1 | A table with the accuracy of each model | README Step 5, block `AUTO:accuracy` | Tooling ready (the block shows "No results yet" until there are answers, and a percentage only for a model with every case answered and graded) |
 | 5.2 | The three most interesting failures, with input, answer and explanation | README Step 5 | Author pending |
 | 5.3 | What the failed cases have in common | README Step 5 | Author pending |
 | 5.4 | Differences between large, open and small models | README Step 5 | Author pending |
@@ -84,7 +86,7 @@ the tooling; it meets no requirement of the assignment.
 | 7.3 | The link to each conversation or report | `docs/research/README.md`, README Step 7 | Tooling ready (the report files are linked; the agent run that produced them has no shareable conversation link) |
 | 7.4 | Which tool was used and why | README Step 7 | Author pending |
 | 8.1 | At least eight cited claims chosen from each report | README Step 8 | Author pending (`docs/research/claims-index.md` lists the cited passages to choose from) |
-| 8.2 | Every source opened and checked: does it exist, does it support the claim | README Step 8 | Author pending |
+| 8.2 | Every source opened and checked: does it exist, does it support the claim | README Step 8 | Author pending (`docs/research/ai-source-check.md` is an automated quality control of the reports, not this verification) |
 | 8.3 | The verification documented in a table with the five columns of the assignment | README Step 8 | Author pending (two empty tables with the required columns: Tooling ready) |
 | 8.4 | A summary of how many citations were correct, inexact or non-existent | README Step 8 | Author pending |
 | 9.1 | ALIA analysed with the four questions and primary sources, including the two model cards against the press coverage | README Step 9 | Author pending |

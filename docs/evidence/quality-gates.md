@@ -5,6 +5,9 @@
 - Tools: ruff 0.17.8, mypy 2.5.0 (strict mode, pydantic plugin), Python 3.12.3, uv 0.12.18.
 - Re-run on `main` on the same day, after the smoke run was merged: every gate passed again,
   with 124 formatted files, 49 source files, 704 tests and a coverage of 99.96 %.
+- Re-run on 2026-12-22 on the branch `fix/audit-findings`, after the fixes listed in the
+  [changelog](../../CHANGELOG.md): lint, format (126 files), types (49 source files) and
+  tests (716, coverage 99.96 %) passed. The output below is the one of 2026-12-21.
 
 Every gate passed. The test suite is the fourth gate; its output is in
 [`test-report.md`](test-report.md).

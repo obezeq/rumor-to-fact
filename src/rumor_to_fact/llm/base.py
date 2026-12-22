@@ -68,6 +68,11 @@ class ChatResult(BaseModel, frozen=True):
     cached: bool = False
     raw: dict[str, Any] = Field(default_factory=dict)
 
+    @property
+    def truncated(self) -> bool:
+        """Whether the provider cut the answer at the token limit, with or without text."""
+        return self.finish_reason == "length"
+
 
 class ChatClient(Protocol):
     """Anything that can answer a chat request."""

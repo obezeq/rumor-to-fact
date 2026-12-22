@@ -636,6 +636,15 @@ project. The rubric adds a fourth point on collaboration.
 > **To be written by the author.**
 > The rubric (3e, "reflection on collaboration") asks to relate to your own experience in the project what each profile contributed and why linguists and computer scientists need to collaborate.
 
+### Does being a European company guarantee better Spanish?
+
+Not by itself. It depends on the data the model was trained on, and a European company does not
+have to be better at European languages. It may often be the case: most of its employees are
+probably in Europe, so the first review of the data may have started with the languages they know,
+and the way data is collected may depend on the policies of each country. But correlation is not
+causation. That is why it is worth testing it empirically, by giving the same cases to every
+model under the same conditions, instead of assuming that a European model will be better.
+
 ## AI tools disclosure
 
 The assignment allows coding agents for writing `evaluar.py` and for formatting tables, and
@@ -648,7 +657,9 @@ written with the coding agent Claude Code:
 - **Tooling.** `evaluar.py`, the `rumor_to_fact` package, the tests and the CI workflow.
 - **This document.** All the text of this README outside the "To be written by the author"
   boxes, not only its layout and the formatting of its tables. That includes the explanation of
-  the phenomenon at the start, its example and the "Why it matters" section.
+  the phenomenon at the start, its example and the "Why it matters" section. One exception: the
+  answer on European companies in Part 3 was written by the author in Spanish; the assistant
+  suggested the question, translated the answer and tidied its wording.
 - **Prompts that shape the experiment.** The Spanish system prompt sent to every evaluated
   model (`config/prompts/system.txt`) and the two versions of the grading instructions of
   the judge (`config/prompts/judge_v1.md`, `config/prompts/judge_v2.md`).

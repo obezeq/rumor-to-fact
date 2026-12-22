@@ -51,9 +51,9 @@ def row(
 def test_an_empty_project_has_everything_pending() -> None:
     assert progress([], [], config()) == [
         ProgressItem(label="Cases written", detail="0 of 15 to 20", done=False),
-        ProgressItem(label="Responses collected", detail="0 of 0", done=False),
-        ProgressItem(label="Human grades", detail="0 of 0", done=False),
-        ProgressItem(label="Judge grades", detail="0 of 0", done=False),
+        ProgressItem(label="Responses collected", detail="0 (no cases written yet)", done=False),
+        ProgressItem(label="Human grades", detail="0 (no answers to grade yet)", done=False),
+        ProgressItem(label="Judge grades", detail="0 (no answers to grade yet)", done=False),
     ]
 
 
@@ -154,7 +154,9 @@ def test_dry_run_placeholders_are_not_collected_responses_and_need_no_grade() ->
     assert items[1] == ProgressItem(
         label="Responses collected", detail="0 of 2 (2 dry-run placeholders)", done=False
     )
-    assert items[2] == ProgressItem(label="Human grades", detail="0 of 0", done=False)
+    assert items[2] == ProgressItem(
+        label="Human grades", detail="0 (no answers to grade yet)", done=False
+    )
 
 
 def test_a_row_that_names_its_model_by_label_is_a_collected_response() -> None:

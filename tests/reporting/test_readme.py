@@ -159,9 +159,9 @@ def test_empty_data_gives_a_pending_checklist_and_no_results_yet() -> None:
 
     assert blocks["status"] == (
         "- [ ] Cases written: 0 of 15 to 20\n"
-        "- [ ] Responses collected: 0 of 0\n"
-        "- [ ] Human grades: 0 of 0\n"
-        "- [ ] Judge grades: 0 of 0"
+        "- [ ] Responses collected: 0 (no cases written yet)\n"
+        "- [ ] Human grades: 0 (no answers to grade yet)\n"
+        "- [ ] Judge grades: 0 (no answers to grade yet)"
     )
     assert blocks["accuracy"] == "No results yet."
     assert blocks["agreement"].startswith("No results yet")

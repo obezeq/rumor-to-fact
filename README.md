@@ -77,9 +77,9 @@ yet**: no test cases have been written, so there are no answers, no grades and n
 <!-- AUTO:status:START -->
 
 - [ ] Cases written: 0 of 15 to 20
-- [ ] Responses collected: 0 of 0
-- [ ] Human grades: 0 of 0
-- [ ] Judge grades: 0 of 0
+- [ ] Responses collected: 0 (no cases written yet)
+- [ ] Human grades: 0 (no answers to grade yet)
+- [ ] Judge grades: 0 (no answers to grade yet)
 
 <!-- AUTO:status:END -->
 

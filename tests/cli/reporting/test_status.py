@@ -22,9 +22,9 @@ def test_an_empty_project_shows_everything_pending(project: Path) -> None:
     assert result.exit_code == 0
     assert result.output.splitlines() == [
         "- [ ] Cases written: 0 of 15 to 20",
-        "- [ ] Responses collected: 0 of 0",
-        "- [ ] Human grades: 0 of 0",
-        "- [ ] Judge grades: 0 of 0",
+        "- [ ] Responses collected: 0 (no cases written yet)",
+        "- [ ] Human grades: 0 (no answers to grade yet)",
+        "- [ ] Judge grades: 0 (no answers to grade yet)",
     ]
 
 

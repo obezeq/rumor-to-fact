@@ -62,7 +62,7 @@ def _responses(cases: list[Case], rows: list[ResultRow], config: EvaluationConfi
         _counted(sum(is_placeholder_answer(row.respuesta) for row in ours), "dry-run placeholder"),
         _counted(len(rows) - len(ours), "row", " not in the current config"),
     ]
-    detail = f"{collected} of {len(wanted)}"
+    detail = f"{collected} of {len(wanted)}" if wanted else "0 (no cases written yet)"
     if any(notes):
         detail += f" ({', '.join(note for note in notes if note)})"
     return ProgressItem(
@@ -74,9 +74,8 @@ def _grades(label: str, rows: list[ResultRow], source: GradeSource) -> ProgressI
     """Count the graded answers; failed calls and placeholders have nothing to grade."""
     answers = [row for row in rows if is_model_answer(row.respuesta)]
     graded = sum(effective_grade(row, source) is not None for row in answers)
-    return ProgressItem(
-        label=label, detail=f"{graded} of {len(answers)}", done=0 < len(answers) == graded
-    )
+    detail = f"{graded} of {len(answers)}" if answers else "0 (no answers to grade yet)"
+    return ProgressItem(label=label, detail=detail, done=0 < len(answers) == graded)
 
 
 def _wanted_keys(cases: list[Case], config: EvaluationConfig) -> set[RowKey]:

@@ -11,8 +11,6 @@ their cited claims.
 
 [`claims-index.md`](claims-index.md) lists every passage of the two reports that carries a
 citation, with the citation number and the URL of the cited source.
-[`ai-source-check.md`](ai-source-check.md) is an automated check of those citations, made by
-an AI agent as quality control of the reports. It is not the verification of Step 8.
 
 ## What these reports are, and what they are not
 
@@ -22,7 +20,7 @@ source may not exist or may not say what the report claims.
 
 **The author has not verified the citations in either report.** Each report says so in its
 header, and it stays true until the author has opened the sources and filled the
-verification tables of Step 8; the automated check does not change it. Nothing in a report is a finding of this project before that. The verification of
+verification tables of Step 8. Nothing in a report is a finding of this project before that. The verification of
 the citations (Step 8), the analysis of the three strategies with primary sources (Step 9)
 and the contrast with real job offers and study plans (Step 10) are the author's own work
 and are written in the [README](../../README.md), not here.
@@ -63,8 +61,8 @@ the verification to the author) was not saved, so it cannot be quoted here.
 ## For the author
 
 - Choose at least eight cited claims from each report, open each source and fill the two
-  tables of Step 8 in the README. The claims index is only a list to choose from, and the
-  automated check must not be copied into those tables: the assignment asks for your own.
+  tables of Step 8 in the README. The claims index is only a list to choose from:
+  the assignment asks for your own verification.
 - State in Step 7 of the README which tool was used and why.
 - To use a different deep research tool, replace the two report files with its output and
-  delete the claims index and the automated check, which describe these two files only.
+  delete the claims index, which describes these two files only.

@@ -460,8 +460,6 @@ The two reports are kept in [`docs/research/`](docs/research/):
 - [`docs/research/claims-index.md`](docs/research/claims-index.md) lists every passage of the
   two reports that carries a citation, with its citation number and the URL of the cited
   source. It is a list to choose the claims of Step 8 from, and it verifies nothing.
-- [`docs/research/ai-source-check.md`](docs/research/ai-source-check.md) is an automated check of
-  those citations, made by AI agents. It does not count as Step 8, which is the author's own work.
 
 The [README of that folder](docs/research/README.md) says how the reports were generated and
 records the research questions. The reports are AI-generated material whose citations are not
@@ -682,9 +680,6 @@ written with the coding agent Claude Code:
   are not part of the dataset and they must not be copied into `casos.csv`.
 - **Claims index.** `docs/research/claims-index.md` was extracted from the two research
   reports with a script. It lists the cited passages and verifies none of them.
-- **Automated source check.** AI agents opened the sources of all 118 citations of the two reports
-  and wrote a verdict for each one in `docs/research/ai-source-check.md`. It does not replace the
-  author's verification in Step 8, and its verdicts must not be copied there.
 
 Produced by a language model by design, as the assignment requires:
 
@@ -750,7 +745,7 @@ in Spanish for that reason. The design of the package is explained in
 | Live run on realistic AI-written prompts, whose raw logs are not in the repository (not a result of the project) | [`docs/evidence/realistic-live-run.md`](docs/evidence/realistic-live-run.md) |
 | Answers and judge grades of the smoke run | [`examples/demo/`](examples/demo/) |
 | Test report and quality gates | [`docs/evidence/test-report.md`](docs/evidence/test-report.md), [`docs/evidence/quality-gates.md`](docs/evidence/quality-gates.md) |
-| Deep research reports of Step 7, the index of their cited passages and the automated check of their citations | [`docs/research/`](docs/research/) |
+| Deep research reports of Step 7 and the index of their cited passages | [`docs/research/`](docs/research/) |
 | Where each requirement of the assignment is met, and its status | [`docs/rubric-traceability.md`](docs/rubric-traceability.md) |
 | Quality gates on every push | [CI workflow](https://github.com/obezeq/rumor-to-fact/actions/workflows/ci.yml) |
 

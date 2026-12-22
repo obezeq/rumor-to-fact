@@ -5,7 +5,9 @@ It follows the OpenRouter API reference (``POST /chat/completions``): the answer
 arrive either as an HTTP error status or as an ``error`` object inside a 200 response.
 """
 
+import json
 import random
+import re
 import time
 from collections.abc import Callable
 from typing import Any
@@ -23,6 +25,9 @@ MAX_RETRY_AFTER_SECONDS = 60.0
 _REQUEST_TIMEOUT_STATUS = 408
 _RATE_LIMIT_STATUS = 429
 _MAX_DETAIL_LENGTH = 300
+
+# Half of a surrogate pair, such as an emoji cut in two: JSON can carry it, UTF-8 cannot.
+_LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 class _RetryableError(Exception):
@@ -186,11 +191,16 @@ def _payload(request: ChatRequest) -> dict[str, Any]:
 
 
 def _json_object(response: httpx.Response) -> dict[str, Any] | None:
+    """Return the body if it is a JSON object, with every text safe to write as UTF-8."""
     try:
         body = response.json()
     except ValueError:
         return None
-    return body if isinstance(body, dict) else None
+    if not isinstance(body, dict):
+        return None
+    text = json.dumps(body, ensure_ascii=False)
+    cleaned: dict[str, Any] = json.loads(_LONE_SURROGATE.sub("\N{REPLACEMENT CHARACTER}", text))
+    return cleaned
 
 
 def _reported_error(body: dict[str, Any] | None) -> tuple[int | None, str] | None:

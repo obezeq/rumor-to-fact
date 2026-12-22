@@ -218,6 +218,18 @@ def test_a_null_content_is_returned_as_an_empty_text(
     assert client.complete(REQUEST).text == ""
 
 
+def test_half_of_an_emoji_becomes_the_replacement_character(
+    client: OpenRouterClient, route: respx.Route
+) -> None:
+    half = chr(0xD83D)
+    route.mock(return_value=httpx.Response(200, content=json.dumps(completion(f"Bien {half}. 😀"))))
+
+    result = client.complete(REQUEST)
+
+    assert result.text == "Bien \N{REPLACEMENT CHARACTER}. 😀"
+    assert half not in json.dumps(result.raw, ensure_ascii=False)
+
+
 def test_missing_bookkeeping_falls_back_to_neutral_values(
     client: OpenRouterClient, route: respx.Route
 ) -> None:

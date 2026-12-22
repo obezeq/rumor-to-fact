@@ -19,7 +19,7 @@
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
 into a fact?** This project puts that question to several models for three everyday tasks:
 summarising a text, writing its headline and translating it. There are no results yet: the tools are
-ready and the test cases are written, but the models have not been run yet
+ready and the models have answered the 18 test cases, but the answers have not been graded yet
 ([project status](#project-status)).
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
@@ -65,7 +65,7 @@ some of them are in Spanish.
 | To see | Go to |
 |---|---|
 | The test cases | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
-| The answers of the models and their grades (none yet) | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
+| The answers of the models and their grades (not graded yet) | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
 | The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
@@ -76,15 +76,15 @@ some of them are in Spanish.
 
 ## Project status
 
-As of 22 December 2026 the tooling is built and tested and the 18 test cases are written, but
-**the evaluation has not been run yet**, so there are no answers, no grades and no results.
+As of 22 December 2026 the tooling is built and tested, the 18 test cases are written and the five
+models have answered them. **No answer has been graded yet**, so there are no results.
 
 <!-- AUTO:status:START -->
 
 - [x] Cases written: 18 of 15 to 20
-- [ ] Responses collected: 0 of 90
-- [ ] Human grades: 0 (no answers to grade yet)
-- [ ] Judge grades: 0 (no answers to grade yet)
+- [x] Responses collected: 90 of 90
+- [ ] Human grades: 0 of 90
+- [ ] Judge grades: 0 of 90
 
 <!-- AUTO:status:END -->
 
@@ -404,7 +404,15 @@ Two cautions for reading it:
 
 <!-- AUTO:accuracy:START -->
 
-No results yet.
+| Model | Kind | Human graded | Human C / P / I | Human accuracy | Human lenient | Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | Large commercial | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
+| Mistral Large 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
+| Qwen4 35B A3B | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
+| Mistral Small 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
+| Llama 3.2 3B Instruct | Small | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
+
+Graded is out of the answers expected from the model: one per case and repetition. Accuracy counts only `correcta`; the lenient score also gives 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. A percentage is shown only when every expected answer of the model has a grade, so that all models are scored on the same cases. A failed call is not an answer: it is counted under Failed calls, and the model has no percentage while one remains. With so few cases, one answer moves a percentage by several points: a small gap between two models does not show that one is better.
 
 <!-- AUTO:accuracy:END -->
 

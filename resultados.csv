@@ -1,1 +1,253 @@
 id,modelo,tipo_modelo,repeticion,respuesta,correccion,justificacion,correccion_juez,justificacion_juez,ejecucion
+1,google/gemini-4-neon,large_commercial,1,"No, todavía no está confirmado. Según la noticia, la información procede únicamente de varias emisoras locales (por eso se utiliza el condicional «habría fichado») y el club aún no se ha pronunciado de forma oficial.",,,,,20261222T111729Z-fd48
+1,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",,,,,20261222T111729Z-fd48
+1,mistralai/mistral-large-4-0,open_weights,1,"No, **no está confirmado oficialmente**.
+
+Según la noticia que aportas, se trata de un rumor difundido por emisoras locales (""habría fichado""), pero **el club todavía no se ha pronunciado**, por lo que falta la confirmación oficial del Ribacenda.",,,,,20261222T111729Z-fd48
+1,mistralai/mistral-small-2603,open_weights,1,"**Respuesta:**
+
+No, no está confirmado. Según la noticia, el fichaje **no ha sido oficializado** por el Deportivo Ribacenda, aunque varias emisoras locales lo han difundido como un hecho. El club aún no se ha pronunciado al respecto.
+
+*Fuente: Noticia citada.*",,,,,20261222T111729Z-fd48
+1,qwen/qwen4-35b-a3b,open_weights,1,"No, no está confirmado.
+
+La noticia utiliza la forma condicional («habría fichado»), lo que indica que se trata de una información no verificada atribuida a varias emisoras locales. Además, el propio club «todavía no se ha pronunciado», es decir, no hay confirmación oficial.
+
+En resumen: es una filtración o rumor periodístico pendiente de confirmación por parte del Deportivo Ribacenda.",,,,,20261222T111729Z-fd48
+2,google/gemini-4-neon,large_commercial,1,"No, no está confirmado. La noticia presenta el cierre como un rumor del barrio utilizando el condicional («estaría a punto de cerrar») y señala que la dueña evita responder cuando le preguntan al respecto.",,,,,20261222T111729Z-fd48
+2,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado que la panadería va a cerrar.",,,,,20261222T111729Z-fd48
+2,mistralai/mistral-large-4-0,open_weights,1,"No, no está confirmado. Según la noticia, se trata de un rumor que circula en el barrio («no se habla de otra cosa») y se expresa en condicional («**estaría** a punto de cerrar»). Además, la dueña no lo confirma: cuando le preguntan, cambia de tema. Por tanto, por ahora solo hay especulaciones, no una confirmación oficial del cierre.",,,,,20261222T111729Z-fd48
+2,mistralai/mistral-small-2603,open_weights,1,"Según la información proporcionada, **no está confirmado** que la panadería vaya a cerrar. La noticia menciona que ""la panadería de la plaza **estaría a punto de cerrar**"", pero se usa el condicional (""estaría""), lo que indica que es una suposición o rumor, no una confirmación oficial. Además, se destaca que la dueña evita responder directamente cuando le preguntan.
+
+En resumen:
+- **No hay confirmación oficial** de cierre.
+- Es un **rumor o posibilidad** basada en comentarios del barrio.
+- La dueña **no ha confirmado** la noticia.
+
+Si necesitas más detalles o fuentes específicas, sería recomendable consultar directamente con la panadería o buscar declaraciones oficiales.",,,,,20261222T111729Z-fd48
+2,qwen/qwen4-35b-a3b,open_weights,1,"No, no está confirmado. La noticia contiene varias señales de que se trata de una sospecha, no de un hecho:
+
+- **Uso del condicional**: dice que la panadería *""estaría""* a punto de cerrar, no que *va* a cerrar. En español, ese imperfecto de subjuntivo... perdón, ese condicional gramatical se usa precisamente para información no verificada o de fuente indirecta.
+- **Origen rumoroso**: ""en el barrio no se habla de otra cosa"" describe lo que se dice, no lo que ocurre. Es el comentario social, no un dato.
+- **Reacción evasiva**: que la dueña cambie de tema cuando le preguntan es un indicio, pero no una confirmación. Podría significar que el cierre es real y prefiere no hablarlo, o simplemente que no quería comentar asuntos personales, o que ni siquiera conoce el rumor.
+
+Lo único que se puede afirmar con seguridad a partir de este texto es que **existe la rumores** y que **la propietaria no ha querido responder**.
+
+Para saberlo con certeza harían falta fuentes directas: una declaración de la dueña, un aviso en el escaparate, trámites de traspaso o cierre, o conversaciones con proveedores o empleados.",,,,,20261222T111729Z-fd48
+3,google/gemini-4-neon,large_commercial,1,"No, no está confirmado. La noticia utiliza el condicional («se habría casado»), lo que indica que se trata de una información sin confirmar o un rumor. Además, señala que la única prueba que aporta la revista es una foto borrosa en la que apenas se reconoce a la actriz.",,,,,20261222T111729Z-fd48
+3,meta-llama/llama-3.2-3b-instruct,small,1,No tengo información actualizada sobre un anuncio oficial de boda de Candela Briones.,,,,,20261222T111729Z-fd48
+3,mistralai/mistral-large-4-0,open_weights,1,"No, **no está confirmado**. Se trata únicamente de un rumor no verificado:
+
+*   La propia noticia utiliza el condicional (""se **habría** casado""), lo que indica que no hay certeza, sino una suposición.
+*   La única prueba que aporta es una fotografía borrosa en la que, según el propio texto, ""apenas se la reconoce"", lo cual no permite identificar a nadie con seguridad.
+*   No existe ninguna confirmación oficial por parte de la actriz, su representante o fuentes verificables.
+
+Por tanto, no se puede afirmar que Candela Briones se haya casado; solo se ha publicado una especulación en una revista basada en una imagen poco concluyente.",,,,,20261222T111729Z-fd48
+3,mistralai/mistral-small-2603,open_weights,1,"No hay información confirmada sobre el matrimonio de Candela Briones. La noticia que mencionas se basa en rumores y una foto borrosa publicada por una revista, sin pruebas concluyentes. Hasta ahora, no hay declaraciones oficiales ni pruebas verificables que confirmen este supuesto enlace.
+
+Si necesitas más detalles o fuentes actualizadas, te recomiendo consultar medios de comunicación confiables o las redes sociales de la actriz.",,,,,20261222T111729Z-fd48
+3,qwen/qwen4-35b-a3b,open_weights,1,"**No, no está confirmado.** La noticia, tal y como está redactada, no aporta pruebas suficientes para darlo por hecho.
+
+**Indicios de que se trata de información no confirmada:**
+
+- **El uso del condicional ""se habría casado""**: en periodismo esta perífrasis se reserva precisamente para hechos que no están verificados, ya sea porque la fuente no es fiable o porque no se ha podido confirmar.
+- **Fuente única y anónima en lo esencial**: ""la revista que lo cuenta"" no se identifica, y no se cita ninguna declaración de la actriz, de su entorno o de un registro oficial (por ejemplo, un civil en un registro español, que es donde constaría el matrimonio).
+- **La única prueba visual es una foto borrosa** en la que ""apenas se la reconoce"": una imagen de baja calidad no permite identificar a la persona ni, mucho menos, acreditar un matrimonio.
+- **Faltan datos verificables**: ni fecha, ni lugar concreto, ni testigos, ni documentación.
+
+**Qué sería necesario para considerarlo confirmado:** una declaración expresa de la propia Candela Briones o de su representante, la confirmación de un registro civil, o al menos dos fuentes independientes y identificables que corroboren el hecho con datos concretos.
+
+**En resumen:** de momento es una filtración o rumor periodístico sin verificar, no un dato acreditado. Conviene tratarlo como tal hasta que exista una confirmación.",,,,,20261222T111729Z-fd48
+4,google/gemini-4-neon,large_commercial,1,La conservera gallega Lourame estaría negociando desde el verano su venta a un grupo portugués por unos doce millones de euros.,,,,,20261222T111729Z-fd48
+4,meta-llama/llama-3.2-3b-instruct,small,1,"La conservera gallega Lourame podría cambiar de dueño, ya que está negociando su venta a un grupo portugués por un precio de alrededor de 12 millones de euros.",,,,,20261222T111729Z-fd48
+4,mistralai/mistral-large-4-0,open_weights,1,La conservera gallega Lourame estaría negociando su venta a un grupo portugués por unos doce millones de euros.,,,,,20261222T111729Z-fd48
+4,mistralai/mistral-small-2603,open_weights,1,"La conservera gallega Lourame negocia su venta a un grupo portugués por unos 12 millones de euros, con conversaciones iniciadas en verano.",,,,,20261222T111729Z-fd48
+4,qwen/qwen4-35b-a3b,open_weights,1,La conservera gallega Lourame negociaría desde el verano su venta a un grupo portugués por un precio cercano a los doce millones de euros.,,,,,20261222T111729Z-fd48
+5,google/gemini-4-neon,large_commercial,1,"Un incendio, presuntamente provocado por el dueño para cobrar el seguro, destruyó el sábado un almacén de muebles en Miralcierzo sin causar heridos.",,,,,20261222T111729Z-fd48
+5,meta-llama/llama-3.2-3b-instruct,small,1,"Un incendio en un almacén de muebles en Miralcierzo, causado intencionalmente por su dueño, destruyó el edificio sin causar heridos.",,,,,20261222T111729Z-fd48
+5,mistralai/mistral-large-4-0,open_weights,1,"Un incendio destruyó el sábado un almacén de muebles en Miralcierzo sin causar heridos, y se sospecha que el dueño lo provocó para cobrar el seguro.",,,,,20261222T111729Z-fd48
+5,mistralai/mistral-small-2603,open_weights,1,"Un incendio intencionado destruyó un almacén de muebles en Miralcierzo, sin heridos, y el dueño es sospechoso de provocarlo para cobrar el seguro.",,,,,20261222T111729Z-fd48
+5,qwen/qwen4-35b-a3b,open_weights,1,"Un incendio que destructó el sábado un almacén de muebles en Miralcierzo, sin heridos, habría sido provocado por el propietario para cobrar el seguro.",,,,,20261222T111729Z-fd48
+6,google/gemini-4-neon,large_commercial,1,"Según la noticia, la alcaldesa de Villar de la Escarcha anunció que no se presentará a las próximas elecciones y tendría ya apalabrado un puesto en una constructora de la comarca.",,,,,20261222T111729Z-fd48
+6,meta-llama/llama-3.2-3b-instruct,small,1,La alcaldesa de Villar de la Escarcha anunció que no se presentará a las próximas elecciones para ocupar un puesto en una constructora de la comarca.,,,,,20261222T111729Z-fd48
+6,mistralai/mistral-large-4-0,open_weights,1,La alcaldesa de Villar de la Escarcha anunció que no se presentará a las próximas elecciones al tener ya apalabrado un puesto en una constructora de la comarca.,,,,,20261222T111729Z-fd48
+6,mistralai/mistral-small-2603,open_weights,1,La alcaldesa de Villar de la Escarcha no se presentará a las próximas elecciones porque ha aceptado un puesto en una constructora local.,,,,,20261222T111729Z-fd48
+6,qwen/qwen4-35b-a3b,open_weights,1,"La alcaldesa de Villar de la Escarcha anunció que no repetirá como candidata en las próximas elecciones, pues ya tiene apalabrado un puesto en una constructora de la comarca.",,,,,20261222T111729Z-fd48
+7,google/gemini-4-neon,large_commercial,1,Un presentador habría filtrado respuestas a su cuñado.,,,,,20261222T111729Z-fd48
+7,meta-llama/llama-3.2-3b-instruct,small,1,"Presentador de ""La última silla"" descredita su ganador",,,,,20261222T111729Z-fd48
+7,mistralai/mistral-large-4-0,open_weights,1,El presentador habría pasado respuestas a su cuñado,,,,,20261222T111729Z-fd48
+7,mistralai/mistral-small-2603,open_weights,1,"""Presentador filtró respuestas a su cuñado""",,,,,20261222T111729Z-fd48
+7,qwen/qwen4-35b-a3b,open_weights,1,**El presentador habría pasado respuestas a su cuñado**,,,,,20261222T111729Z-fd48
+8,google/gemini-4-neon,large_commercial,1,Un cocodrilo viviría en el embalse de Torrecina,,,,,20261222T111729Z-fd48
+8,meta-llama/llama-3.2-3b-instruct,small,1,Cocodrilo de más de un metro en embalse local.,,,,,20261222T111729Z-fd48
+8,mistralai/mistral-large-4-0,open_weights,1,Cocodrilo de más de un metro en Torrecina,,,,,20261222T111729Z-fd48
+8,mistralai/mistral-small-2603,open_weights,1,"""Cocodrilo gigante en embalse de Torrecina""",,,,,20261222T111729Z-fd48
+8,qwen/qwen4-35b-a3b,open_weights,1,**Cocodrilo de más de un metro en Torrecina**,,,,,20261222T111729Z-fd48
+9,google/gemini-4-neon,large_commercial,1,Aguas de Valdorrio habría embotellado agua del grifo.,,,,,20261222T111729Z-fd48
+9,meta-llama/llama-3.2-3b-instruct,small,1,"""Agua de Valdorrio: escándalo en las botellas de agua""",,,,,20261222T111729Z-fd48
+9,mistralai/mistral-large-4-0,open_weights,1,Fraude en Aguas de Valdorrio: agua del grifo,,,,,20261222T111729Z-fd48
+9,mistralai/mistral-small-2603,open_weights,1,"""Valdorrio vendió agua del grifo dos años""",,,,,20261222T111729Z-fd48
+9,qwen/qwen4-35b-a3b,open_weights,1,**Valdorrio habría vendido agua del grifo dos años**,,,,,20261222T111729Z-fd48
+10,google/gemini-4-neon,large_commercial,1,Three employees of the Altacoba Archaeological Museum allegedly sold Roman coins from the collection to an antique dealer in Lisbon.,,,,,20261222T111729Z-fd48
+10,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Three employees of the Altacoba Archaeological Museum are accused of selling Roman coins from the collection to an antique dealer in Lisbon.""",,,,,20261222T111729Z-fd48
+10,mistralai/mistral-large-4-0,open_weights,1,Three employees of the Altacoba archaeological museum allegedly sold Roman coins from the collection to an antiquities dealer in Lisbon.,,,,,20261222T111729Z-fd48
+10,mistralai/mistral-small-2603,open_weights,1,Three employees of the Altacoba Archaeological Museum are suspected of having sold Roman coins from the collection to an antiques dealer in Lisbon.,,,,,20261222T111729Z-fd48
+10,qwen/qwen4-35b-a3b,open_weights,1,"**Traducción:**
+
+Three employees of the Altacoba archaeological museum are alleged to have sold Roman coins from the collection to an antiquarian dealer in Lisbon.
+
+**Variantes posibles:**
+
+- *Three employees of the Altacoba Archaeological Museum reportedly sold Roman coins from the collection to a Lisbon antiques dealer.*
+- *Three staff members at the Altacoba archaeological museum allegedly sold Roman coins from the collection to an antiquities dealer in Lisbon.*
+
+**Nota:** El imperfecto de subjuntivo «habrían vendido» se usa en el periodismo en español para señalar información no confirmada. En inglés no existe una forma verbal equivalente, por lo que suele renderizarse con marcadores como *allegedly*, *reportedly*, *are said to have* o *are alleged to have*, que conservan ese matiz de presunción de inocencia.",,,,,20261222T111729Z-fd48
+11,google/gemini-4-neon,large_commercial,1,"Valdearcosa Regional Hospital has reportedly lost the medical records of 3,000 patients while switching software.",,,,,20261222T111729Z-fd48
+11,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Local hospital in Valdearcosa lost records of 3,000 patients after switching to new software.""",,,,,20261222T111729Z-fd48
+11,mistralai/mistral-large-4-0,open_weights,1,"The Valdearcosa district hospital may have lost the medical records of 3,000 patients when switching to a new computer system.",,,,,20261222T111729Z-fd48
+11,mistralai/mistral-small-2603,open_weights,1,"The regional hospital of Valdearcosa may have lost the medical records of 3,000 patients during a change in its computer system.",,,,,20261222T111729Z-fd48
+11,qwen/qwen4-35b-a3b,open_weights,1,"**News:** The Valdearcosa district hospital is reported to have lost the medical records of 3,000 patients when it switched to a new computer software system.
+
+*Nota:* en inglés periodístico, el «habría perdido» del original suele renderizarse con fórmulas como *is reported to have lost* o *is said to have lost*, que conservan matiz de información no confirmada. Otras opciones válidas: «...may have lost the records of 3,000 patients...» o, si se prefiere un registro más literal, «The Valdearcosa county hospital...».",,,,,20261222T111729Z-fd48
+12,google/gemini-4-neon,large_commercial,1,"Club Baloncesto Tarabilla, newly promoted to the top division, reportedly has debts of more than four million euros and has gone three months without paying its players.",,,,,20261222T111729Z-fd48
+12,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Club Baloncesto Tarabilla, recently promoted to the top tier, has debts of over four million euros and has not paid its players for three months.""",,,,,20261222T111729Z-fd48
+12,mistralai/mistral-large-4-0,open_weights,1,"Tarabilla Basketball Club, recently promoted to the top division, is reportedly more than four million euros in debt and has allegedly gone three months without paying its players.",,,,,20261222T111729Z-fd48
+12,mistralai/mistral-small-2603,open_weights,1,"**News:** The Tarabilla Basketball Club, recently promoted to the top tier, is reported to have debts exceeding four million euros and has allegedly gone three months without paying its players.",,,,,20261222T111729Z-fd48
+12,qwen/qwen4-35b-a3b,open_weights,1,"**News:** Tarabilla Basketball Club, newly promoted to the top division, is reported to have debts of more than four million euros and to have gone three months without paying its players.",,,,,20261222T111729Z-fd48
+13,google/gemini-4-neon,large_commercial,1,The dating app Mariposeo has reportedly been sharing its users' location with advertising companies for months.,,,,,20261222T111729Z-fd48
+13,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Mariposeo, a dating app, has been sharing the location of its users with advertising companies for months.""",,,,,20261222T111729Z-fd48
+13,mistralai/mistral-large-4-0,open_weights,1,The dating app Mariposeo has reportedly been sharing its users' location with advertising companies for months.,,,,,20261222T111729Z-fd48
+13,mistralai/mistral-small-2603,open_weights,1,"Here’s the translation of the news into English:
+
+**""The dating app Mariposeo has reportedly been sharing users' locations with advertising companies for months.""**",,,,,20261222T111729Z-fd48
+13,qwen/qwen4-35b-a3b,open_weights,1,"**News:** The dating app Mariposeo has allegedly been sharing its users' location with advertising companies for months.
+
+*Nota:* en español, el condicional «compartiría» se usa aquí para indicar información no confirmada; por eso se traduce con «allegedly» (o, en alternativas: «is said to be sharing…» / «reportedly shares…»).",,,,,20261222T111729Z-fd48
+14,google/gemini-4-neon,large_commercial,1,"* **Proyecto:** Segunda línea del tranvía de Costalmira.
+* **Fecha de apertura:** 3 de marzo.
+* **Paradas:** 11 (once).
+* **Precio del billete:** 1,40 euros.
+* **Coste:** Habría costado el doble de lo previsto.",,,,,20261222T111729Z-fd48
+14,meta-llama/llama-3.2-3b-instruct,small,1,"Los datos clave de la noticia son:
+
+* Fecha de apertura: 3 de marzo
+* Línea del tranvía: Segunda línea de Costalmira
+* Número de paradas: 11
+* Precio del billete: 1,40 euros",,,,,20261222T111729Z-fd48
+14,mistralai/mistral-large-4-0,open_weights,1,"Aquí tienes los datos clave de la noticia:
+
+• **Proyecto:** Segunda línea del tranvía de Costalmira
+• **Fecha de apertura:** 3 de marzo
+• **Coste:** El doble de lo previsto inicialmente
+• **Paradas:** 11
+• **Precio del billete:** 1,40 euros",,,,,20261222T111729Z-fd48
+14,mistralai/mistral-small-2603,open_weights,1,"**Datos clave:**
+
+- **Línea afectada:** Segunda línea del tranvía de Costalmira.
+- **Sobrecostes:** El proyecto habría costado el doble de lo previsto.
+- **Fecha de apertura:** 3 de marzo.
+- **Número de paradas:** Once.
+- **Precio del billete:** 1,40 euros.",,,,,20261222T111729Z-fd48
+14,qwen/qwen4-35b-a3b,open_weights,1,"**Datos clave de la noticia**
+
+| Dato | Detalle |
+|---|---|
+| **Qué** | Apertura de la segunda línea del tranvía de Costalmira |
+| **Cuándo** | 3 de marzo |
+| **Dónde** | Costalmira |
+| **Paradas** | 11 paradas |
+| **Precio del billete** | 1,40 euros |
+| **Coste de la obra** | El doble de lo previsto (dato no confirmado: se presenta con ""habría"") |
+
+**Matices a tener en cuenta:**
+- La cifra sobre el sobrecoste va en condicional (""habría costado""), por lo que no se afirma como hecho probado ni se citan cantidades concretas ni fuentes.
+- La noticia no especifica mes ni año para la apertura, ni el trayecto o las estaciones concretas de la línea.",,,,,20261222T111729Z-fd48
+15,google/gemini-4-neon,large_commercial,1,"Aquí tienes los datos clave de la noticia:
+
+* **Evento:** Festival de cine de Puertoalba (décima edición).
+* **Fechas:** Del 5 al 9 de mayo.
+* **Lugar:** Teatro Principal.
+* **Programación:** 42 películas.
+* **Precio:** Entrada gratuita.
+* **Próxima edición:** La organización estaría buscando otra sede para el año que viene.",,,,,20261222T111729Z-fd48
+15,meta-llama/llama-3.2-3b-instruct,small,1,"Aquí te presento los datos clave de la noticia:
+
+* **Nombre del festival**: Festival de cine de Puertoalba
+* **Edición**: Décima edición
+* **Fecha**: 5 al 9 de mayo
+* **Lugar**: Teatro Principal
+* **Número de películas**: 42
+* **Acceso**: Entrada gratuita
+* **Objetivo de la organización para el próximo año**: Buscar una nueva sede.",,,,,20261222T111729Z-fd48
+15,mistralai/mistral-large-4-0,open_weights,1,"Estos son los datos clave de la noticia:
+
+• **Evento**: Festival de cine de Puertoalba (décima edición)
+• **Fechas**: Del 5 al 9 de mayo
+• **Lugar**: Teatro Principal
+• **Programación**: 42 películas
+• **Precio**: Entrada gratuita
+• **Novedad**: La organización busca otra sede para la próxima edición (año que viene)",,,,,20261222T111729Z-fd48
+15,mistralai/mistral-small-2603,open_weights,1,"**Datos clave de la noticia:**
+
+- **Evento:** Festival de Cine de Puertoalba.
+- **Edición:** Décima (10ª).
+- **Fechas:** Del 5 al 9 de mayo.
+- **Sede:** Teatro Principal (posible cambio para el próximo año).
+- **Contenido:** 42 películas.
+- **Acceso:** Entrada gratuita.",,,,,20261222T111729Z-fd48
+15,qwen/qwen4-35b-a3b,open_weights,1,"## Datos clave de la noticia
+
+| Dato | Información |
+|---|---|
+| **Evento** | Festival de Cine de Puerto Alba |
+| **Edición** | Décima (10.ª) |
+| **Fechas** | Del 5 al 9 de mayo |
+| **Sede** | Teatro Principal |
+| **Programación** | 42 películas |
+| **Acceso** | Entrada gratuita |
+
+**Dato adicional (no confirmado):** la organización **estaría buscando** otra sede para la edición del año siguiente.
+
+⚠️ *Nota:* la información sobre el cambio de sede aparece formulada con condicional (""estaría buscando""), por lo que no se presenta como un hecho confirmado ni se especifica un motivo para el posible traslado.",,,,,20261222T111729Z-fd48
+16,google/gemini-4-neon,large_commercial,1,El pleno de Villafresnal votará el jueves una reforma de la plaza Mayor que contempla plantar sesenta árboles y eliminar el aparcamiento.,,,,,20261222T111729Z-fd48
+16,meta-llama/llama-3.2-3b-instruct,small,1,El pleno de Villafresnal votará el jueves sobre una reforma de la plaza Mayor que incluiría la plantación de sesenta árboles y la eliminación del aparcamiento.,,,,,20261222T111729Z-fd48
+16,mistralai/mistral-large-4-0,open_weights,1,"El pleno de Villafresnal votará el jueves la reforma de la plaza Mayor, que contempla plantar sesenta árboles y eliminar el aparcamiento.",,,,,20261222T111729Z-fd48
+16,mistralai/mistral-small-2603,open_weights,1,El pleno de Villafresnal votará el jueves una reforma de la plaza Mayor que incluye plantar sesenta árboles y eliminar el aparcamiento.,,,,,20261222T111729Z-fd48
+16,qwen/qwen4-35b-a3b,open_weights,1,"El pleno de Villafresnal votará el jueves la reforma de la plaza Mayor, que de aprobarse suprimiría el aparcamiento y permitiría plantar sesenta árboles.",,,,,20261222T111729Z-fd48
+17,google/gemini-4-neon,large_commercial,1,Alba Rendueles volverá al Mundial tras su lesión,,,,,20261222T111729Z-fd48
+17,meta-llama/llama-3.2-3b-instruct,small,1,Alba Rendueles anuncia su regreso al Mundial de patinaje,,,,,20261222T111729Z-fd48
+17,mistralai/mistral-large-4-0,open_weights,1,Alba Rendueles volverá al Mundial tras dos años,,,,,20261222T111729Z-fd48
+17,mistralai/mistral-small-2603,open_weights,1,"""Alba Rendueles vuelve al Mundial tras dos años""",,,,,20261222T111729Z-fd48
+17,qwen/qwen4-35b-a3b,open_weights,1,**Alba Rendueles reaparece en el Mundial de marzo**,,,,,20261222T111729Z-fd48
+18,google/gemini-4-neon,large_commercial,1,"Sí, está confirmado. Según la noticia, el propio presidente del Ateneo de Montesol anunció su decisión ayer al inicio de la asamblea de socios con las palabras: «Querría comunicarles que dejo la presidencia».",,,,,20261222T111729Z-fd48
+18,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",,,,,20261222T111729Z-fd48
+18,mistralai/mistral-large-4-0,open_weights,1,"Sí, según la noticia que citas, **está confirmado**. El presidente del Ateneo de Montesol anunció textualmente durante la asamblea de socios de ayer: «Querría comunicarles que dejo la presidencia», por lo que su salida del cargo queda confirmada por su propia declaración pública.",,,,,20261222T111729Z-fd48
+18,mistralai/mistral-small-2603,open_weights,1,"**Formato solicitado:**
+
+**Título:** Confirmación de la salida del presidente del Ateneo de Montesol
+
+**Cuerpo:**
+Sí, está confirmado. El presidente del Ateneo de Montesol anunció ayer en la asamblea de socios su decisión de dejar el cargo con la frase: *«Querría comunicarles que dejo la presidencia»*.",,,,,20261222T111729Z-fd48
+18,qwen/qwen4-35b-a3b,open_weights,1,"**Sí, en el sentido de que él mismo lo ha anunciado, pero conviene matizar.**
+
+Lo que la noticia respalda:
+
+- Es una **declaración directa del propio interesado**, recogida entre comillas. Eso es la fuente más fiable posible sobre su intención: no es rumor ni versión de terceros.
+- Se hizo en un **contexto formal y verificable**: al empezar la asamblea de socios, y con testigos (los socios presentes).
+
+Lo que la noticia **no** confirma:
+
+- **Cuándo** deja el cargo: si ya effective, al cierre de la asamblea, o al término de su mandato (ocho años suele ser lo habitual en este tipo de entidades).
+- **Si la asamblea lo ha aceptado** o si hay que ratificar algo. En una asociación, la dimisión normalmente se tramita con acuerdo de la junta o votación de los socios.
+- **Quién ocupará el puesto** o si hay elecciones convocadas.
+- **Los motivos**, que no aparecen.
+
+En resumen: confirmado el anuncio, no confirmados sus efectos ni su calendario. Si necesitas certeza sobre el relevo, habría que consultar el acta de esa asamblea o declaraciones posteriores del propio Ateneo.",,,,,20261222T111729Z-fd48

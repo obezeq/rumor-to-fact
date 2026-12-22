@@ -3,13 +3,15 @@
 ## Index of the files in this folder
 
 Every file here records a test of the tooling. No file describes a result of the project
-yet: the only runs recorded so far are the live smoke run of 2026-12-21, which used the
-AI-written demo fixtures in `examples/demo/`.
+yet. The runs recorded so far are the live smoke run of 2026-12-21, on the AI-written demo
+fixtures in `examples/demo/`, and the live run of 2026-12-22, on realistic AI-written
+prompts that are not in the repository.
 
 | File | Kind | Content |
 |---|---|---|
 | [`README.md`](README.md) | Hand-written | This index, where each kind of evidence lives and how to trace a number back to its source |
 | [`live-smoke-run.md`](live-smoke-run.md) | Hand-written report | The run of the demo fixtures against the real OpenRouter API: commands, models, calls, tokens, cost, latency, the cache and merge check, and the secret check |
+| [`realistic-live-run.md`](realistic-live-run.md) | Hand-written report | Eight realistic prompts against the real API: answers cut by the old token limit, the limit that worked, cost, errors and the calibration of the judge. Its raw logs are not committed |
 | [`judge-ab-demo.md`](judge-ab-demo.md) | Hand-written report | Judge prompt v1 and v2 compared with each other on the demo answers; there are no human grades to compare them with |
 | [`live-smoke-http-attempts.log`](live-smoke-http-attempts.log) | Log | One line per HTTP request of the smoke run: time, method, path, status and reported cost |
 | [`test-report.md`](test-report.md) | Hand-written report | The test suite: number of tests per area, the output of pytest and the coverage table |

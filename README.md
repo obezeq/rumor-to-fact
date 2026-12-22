@@ -18,7 +18,8 @@
 
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
 into a fact?** This project puts that question to several models for three everyday tasks:
-summarising a text, writing its headline and translating it.
+summarising a text, writing its headline and translating it. There are no results yet: the tools are
+ready, but the test cases are still to be written ([project status](#project-status)).
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
 conditional is saying "we have been told this, but it is not confirmed". English needs an extra
@@ -49,8 +50,10 @@ flowchart LR
 ```
 
 The models are called through [OpenRouter](https://openrouter.ai/), a service that gives access
-to many models with one key. Every answer is graded twice to find out how far an AI judge agrees
-with a person.
+to many models with one key. The [five models](#step-3-models-and-parameters) are of different
+kinds: large commercial, open weights and small. Every answer is graded as correct, partially
+correct or incorrect, once by a person and once by the judge, to find out how far an AI judge
+agrees with a person.
 
 ## Where to look
 
@@ -60,12 +63,13 @@ some of them are in Spanish.
 
 | To see | Go to |
 |---|---|
-| The test cases | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
-| The answers of the models and their grades | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
+| The test cases (none yet) | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
+| The answers of the models and their grades (none yet) | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
 | The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
-| The research reports and the check of their sources | [`docs/research/`](docs/research/) and [Step 8](#step-8-source-verification) |
+| The research reports | [`docs/research/`](docs/research/), explained in [Step 7](#step-7-deep-research) |
+| The author's check of their sources (not done yet) | [Step 8](#step-8-source-verification) |
 | Where each point of the rubric is met | [Rubric map](docs/rubric-traceability.md) |
 | How to try it, also without an API key | [Quick start](#quick-start) |
 
@@ -77,9 +81,9 @@ yet**: no test cases have been written, so there are no answers, no grades and n
 <!-- AUTO:status:START -->
 
 - [ ] Cases written: 0 of 15 to 20
-- [ ] Responses collected: 0 of 0
-- [ ] Human grades: 0 of 0
-- [ ] Judge grades: 0 of 0
+- [ ] Responses collected: 0 (no cases written yet)
+- [ ] Human grades: 0 (no answers to grade yet)
+- [ ] Judge grades: 0 (no answers to grade yet)
 
 <!-- AUTO:status:END -->
 
@@ -289,9 +293,9 @@ demo fixtures through the real API: every model id and every parameter was accep
 model was served under the id requested ([live smoke run](docs/evidence/live-smoke-run.md)). That
 run used toy cases, so it says nothing about the phenomenon.
 
-On 2026-12-22 a second live run used eight realistic prompts written by an AI agent. It showed that
-the old limit of 700 tokens cut answers and led to the current one
-([live run on realistic prompts](docs/evidence/realistic-live-run.md)). Its prompts are not in the
+On 2026-12-22 a second live run used eight realistic prompts written by an AI agent, about the same
+phenomenon as the project. It showed that the old limit of 700 tokens cut answers and led to the
+current one ([live run on realistic prompts](docs/evidence/realistic-live-run.md)). Its prompts are not in the
 repository, and it is not a result of the project either.
 
 </details>
@@ -456,10 +460,12 @@ The two reports are kept in [`docs/research/`](docs/research/):
 - [`docs/research/claims-index.md`](docs/research/claims-index.md) lists every passage of the
   two reports that carries a citation, with its citation number and the URL of the cited
   source. It is a list to choose the claims of Step 8 from, and it verifies nothing.
+- [`docs/research/ai-source-check.md`](docs/research/ai-source-check.md) is an automated check of
+  those citations, made by AI agents. It does not count as Step 8, which is the author's own work.
 
 The [README of that folder](docs/research/README.md) says how the reports were generated and
-records the research questions. The reports are AI-generated material whose citations are
-unverified until Step 8 is done; they are not conclusions of this project.
+records the research questions. The reports are AI-generated material whose citations are not
+verified by the author until Step 8 is done; they are not conclusions of this project.
 
 > [!IMPORTANT]
 > **To be written by the author.**
@@ -651,8 +657,8 @@ written with the coding agent Claude Code:
 
 - **Tooling.** `evaluar.py`, the `rumor_to_fact` package, the tests and the CI workflow.
 - **This document.** All the text of this README outside the "To be written by the author"
-  boxes, not only its layout and the formatting of its tables. That includes the one-line
-  description of the phenomenon in the introduction.
+  boxes, not only its layout and the formatting of its tables. That includes the explanation of
+  the phenomenon at the start, its example and the "Why it matters" section.
 - **Prompts that shape the experiment.** The Spanish system prompt sent to every evaluated
   model (`config/prompts/system.txt`) and the two versions of the grading instructions of
   the judge (`config/prompts/judge_v1.md`, `config/prompts/judge_v2.md`).
@@ -669,8 +675,16 @@ written with the coding agent Claude Code:
   the author's key to test the tooling, and wrote the reports of that run in
   `docs/evidence/`. The answers and judge grades it produced are in `examples/demo/`; no
   answer in them was graded by a person.
+- **Live run on realistic prompts.** An AI agent also wrote 8 test cases about the reportative
+  conditional, with expected answers and criteria, and 24 answers with the grade each one should
+  get. The cases went to the evaluated models and the answers to the judge, with the author's key,
+  only to test the setup ([report](docs/evidence/realistic-live-run.md)). They are not in the repository, they
+  are not part of the dataset and they must not be copied into `casos.csv`.
 - **Claims index.** `docs/research/claims-index.md` was extracted from the two research
   reports with a script. It lists the cited passages and verifies none of them.
+- **Automated source check.** AI agents opened the sources of all 118 citations of the two reports
+  and wrote a verdict for each one in `docs/research/ai-source-check.md`. It does not replace the
+  author's verification in Step 8, and its verdicts must not be copied there.
 
 Produced by a language model by design, as the assignment requires:
 
@@ -733,9 +747,10 @@ in Spanish for that reason. The design of the package is explained in
 | Evidence summaries derived from the runs by `uv run rtf evidence`, one page per run | [`docs/evidence/runs.md`](docs/evidence/runs.md) |
 | Live smoke run of the tooling on the demo fixtures (not a result of the project) | [`docs/evidence/live-smoke-run.md`](docs/evidence/live-smoke-run.md) |
 | The two judge prompts compared with each other on the demo answers (not a result of the project) | [`docs/evidence/judge-ab-demo.md`](docs/evidence/judge-ab-demo.md) |
+| Live run on realistic AI-written prompts, whose raw logs are not in the repository (not a result of the project) | [`docs/evidence/realistic-live-run.md`](docs/evidence/realistic-live-run.md) |
 | Answers and judge grades of the smoke run | [`examples/demo/`](examples/demo/) |
 | Test report and quality gates | [`docs/evidence/test-report.md`](docs/evidence/test-report.md), [`docs/evidence/quality-gates.md`](docs/evidence/quality-gates.md) |
-| Deep research reports of Step 7 and the index of their cited passages | [`docs/research/`](docs/research/) |
+| Deep research reports of Step 7, the index of their cited passages and the automated check of their citations | [`docs/research/`](docs/research/) |
 | Where each requirement of the assignment is met, and its status | [`docs/rubric-traceability.md`](docs/rubric-traceability.md) |
 | Quality gates on every push | [CI workflow](https://github.com/obezeq/rumor-to-fact/actions/workflows/ci.yml) |
 

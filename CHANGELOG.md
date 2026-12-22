@@ -57,6 +57,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `docs/research/ai-source-check.md`. It is not the Step 8 verification.
 - The report of a live run on realistic AI-written prompts, in
   `docs/evidence/realistic-live-run.md`. It is not a result of the project.
+- The AI tools disclosure names the AI-written cases of that run and the automated source check.
 
 ### Changed
 
@@ -75,8 +76,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Accuracy percentages appear only for models with an answer and a grade for every case and
   repetition, and the table counts the graded answers out of the expected ones; the status
   counts only rows of the current cases and config.
+- The progress checklist says that there are no cases or no answers yet instead of "0 of 0".
 - `max_tokens` is 4000 for every evaluated model (it was 700) and 1000 for the judge (it was
-  500), because hidden reasoning emptied 7 of 40 answers in the live run on realistic prompts.
+  500), because hidden reasoning cut 7 of 40 answers in the live run on realistic prompts.
 - The CI actions are pinned to releases that run on Node 24.
 - Saves to `resultados.csv` are locked, and credentials are redacted in one module before a
   response is stored anywhere.

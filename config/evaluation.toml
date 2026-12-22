@@ -7,7 +7,9 @@
 #   - the same system prompt and the same parameters for every model (they are shared
 #     below on purpose: there is no per-model override).
 #
-# `id` is the OpenRouter model id (https://openrouter.ai/models).
+# `id` is the OpenRouter model id (https://openrouter.ai/models). A new model also needs its
+# `supported_parameters` in tests/fixtures/openrouter_supported_parameters.json, copied from
+# https://openrouter.ai/api/v1/models; without them a test fails and names the model.
 #
 # `kind` follows one rule, by size and by whether the weights are published:
 #   - large_commercial: the weights are not published;
@@ -27,16 +29,25 @@ system_prompt_file = "config/prompts/system.txt"
 # every parameter of the request, so a model that cannot honour one fails with an
 # explicit error instead of ignoring it.
 #
-# reasoning_effort is not set: each model reasons with its own default, and hidden
-# reasoning tokens count against max_tokens. An answer cut at the limit is recorded as
-# "[ERROR: truncated at max_tokens]", never as an answer. To send one reasoning setting
-# to every model, add for example  reasoning_effort = "low"  (none, minimal, low, medium
-# or high). Llama 3.2 3B does not list `reasoning` in the catalogue, so with
-# require_parameters = true it would then fail: set require_parameters = false, or
-# replace that model, if you set a reasoning effort.
+# max_tokens is a ceiling, and hidden reasoning tokens count against it. It is 4000 for
+# every model because 700 was too low: on eight realistic prompts the two models that
+# reason the most lost 7 of 16 answers to it, and with 4000 they lost none, the longest
+# taking 1829 tokens (2026-12-22, docs/evidence/realistic-live-run.md). An answer cut at the
+# limit is recorded as "[ERROR: truncated at max_tokens]", never as an answer. If that
+# happens, raise this value for every model instead of repeating the same request.
+#
+# reasoning_effort is not set, so each model runs with its own default. In the OpenRouter
+# catalogue of 2026-12-22, Gemini 4 Neon always reasons (medium effort), Mistral Large 4
+# and Qwen4 35B reason by default (high), Mistral Small 4 does not reason by default, and
+# Llama 3.2 3B has no reasoning. A difference between two models can therefore come from
+# reasoning as well as from size. To send one setting to every model, add
+# reasoning_effort = "high": it is the only level that all four models with reasoning list,
+# and another level may be mapped to a different one or refused. Llama 3.2 3B refuses any
+# level while require_parameters = true (HTTP 404 in the same live run): set
+# require_parameters = false, or replace that model, if you set a reasoning effort.
 [params]
 temperature = 0.0
-max_tokens = 700
+max_tokens = 4000
 seed = 7
 repetitions = 1
 require_parameters = true
@@ -83,9 +94,10 @@ region = "USA"
 # The judge comes from a vendor with no evaluated model, so it never grades its own
 # family. The OpenRouter catalogue does not list `temperature` among the parameters this
 # model supports, so the value below is requested and may not be applied by the provider
-# (judge requests are sent without require_parameters for that reason).
+# (judge requests are sent without require_parameters for that reason). Its longest reply in
+# the live run of 2026-12-22 took 394 tokens; the limit leaves room for longer criteria.
 [judge]
 model = "anthropic/claude-sonnet-5.5"
 prompt_version = "v2"
 temperature = 0.0
-max_tokens = 500
+max_tokens = 1000

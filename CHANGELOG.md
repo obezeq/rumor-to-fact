@@ -53,11 +53,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A CI workflow that pins its actions by commit, enforces a coverage floor of 95 % on the
   tests and fails when the generated README blocks do not match the data.
 - Test isolation: no test can read the real `.env` or open a socket.
-- An automated check of every citation of the two research reports, made by an AI agent, in
-  `docs/research/ai-source-check.md`. It is not the Step 8 verification.
 - The report of a live run on realistic AI-written prompts, in
   `docs/evidence/realistic-live-run.md`. It is not a result of the project.
-- The AI tools disclosure names the AI-written cases of that run and the automated source check.
+- The AI tools disclosure names the AI-written cases of that run.
 
 ### Changed
 

@@ -33,9 +33,9 @@ tooling; they meet no requirement of the assignment.
 | 3b | Justification of the role of the linguist | Justifies, with examples from the own evaluation, why designing cases and criteria needs linguistic knowledge | README Step 2, the last line of its author box (justification with examples from the own cases and criteria) | Author pending |
 | 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | `evaluar.py`, `config/evaluation.toml`, `resultados.csv`, README Step 3 and Step 4 | Author pending (run, blind grading, judge and agreement: Tooling ready; run and judge checked in the live smoke run) |
 | 3c | Analysis of the results | Accuracy per model, the most interesting failures explained, patterns, assessment of the judge, comparison with the leaderboards | README Step 5 | Author pending (accuracy table: Tooling ready) |
-| 3e | Collaboration strategies | Sources of the collaboration report verified; the three strategies analysed critically with primary sources; a reasoned assessment that includes the opposing arguments | README Step 8 (report A) and Step 9 | Author pending |
+| 3e | Collaboration strategies | Sources of the collaboration report verified; the three strategies analysed critically with primary sources; a reasoned assessment that includes the opposing arguments | README Step 8 (report A) and Step 9 | Author pending (sources of report A checked; Step 9 not written) |
 | 3e | Reflection on collaboration | Relates to the own experience what each profile contributes and why they need to collaborate | README Part 3, "What each profile contributes and why they need to collaborate" | Author pending |
-| 3f | Verification of the report | At least eight cited claims of the training report verified, with a summary of correct, inexact and non-existent citations | README Step 8, the verification table and the summary table of report B | Author pending |
+| 3f | Verification of the report | At least eight cited claims of the training report verified, with a summary of correct, inexact and non-existent citations | README Step 8, the verification table and the summary table of report B | Done |
 | 3f | Contrast with real sources | The report contrasted with at least five real job offers and two real study plans; the training and skills described | README Step 10: the two tables, the comparison box and "Training and skills of a researcher in natural language processing" | Author pending |
 
 ## Requirements of the assignment
@@ -52,7 +52,7 @@ tooling; they meet no requirement of the assignment.
 
 | # | Requirement | Where | Status |
 |---|---|---|---|
-| 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Author pending (the document names the reportative conditional; to be confirmed by the author as their own choice) |
+| 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Author pending (the reportative conditional, suggested by the assistant and chosen by the author; the description and the reasons are not written) |
 | 1.2 | Explain why it was chosen and what is expected to happen | README Step 1 | Author pending |
 | 2.1 | Between 15 and 20 test cases in `casos.csv` | `casos.csv`; checked by `rtf validate` | Author pending (the file holds only the header row) |
 | 2.2 | Columns `id`, `entrada`, `respuesta_esperada`, `criterio`, `fenomeno`, the last one identical in every row | `casos.csv` header; `storage/cases.py` rejects any other header | Tooling ready |
@@ -85,10 +85,10 @@ tooling; they meet no requirement of the assignment.
 | 7.2 | A deep research report on the training and skills of a researcher in natural language processing | `docs/research/report-b-training.md` | Author pending (an AI-generated report is in the repository; the author confirms it or replaces it with the output of the tool of their choice) |
 | 7.3 | The link to each conversation or report | `docs/research/README.md`, README Step 7 | Tooling ready (the report files are linked; the agent run that produced them has no shareable conversation link) |
 | 7.4 | Which tool was used and why | README Step 7 | Author pending |
-| 8.1 | At least eight cited claims chosen from each report | README Step 8 | Author pending (`docs/research/claims-index.md` lists the cited passages to choose from) |
-| 8.2 | Every source opened and checked: does it exist, does it support the claim | README Step 8 | Author pending |
-| 8.3 | The verification documented in a table with the five columns of the assignment | README Step 8 | Author pending (two empty tables with the required columns: Tooling ready) |
-| 8.4 | A summary of how many citations were correct, inexact or non-existent | README Step 8 | Author pending |
+| 8.1 | At least eight cited claims chosen from each report | README Step 8 | Done (eight per report) |
+| 8.2 | Every source opened and checked: does it exist, does it support the claim | README Step 8 | Done |
+| 8.3 | The verification documented in a table with the five columns of the assignment | README Step 8 | Done |
+| 8.4 | A summary of how many citations were correct, inexact or non-existent | README Step 8 | Done (13 correct, 3 inexact, 0 non-existent) |
 | 9.1 | ALIA analysed with the four questions and primary sources, including the two model cards against the press coverage | README Step 9 | Author pending |
 | 9.2 | Latxa analysed with the four questions and primary sources | README Step 9 | Author pending |
 | 9.3 | #Somos600M analysed with the four questions and primary sources | README Step 9 | Author pending |

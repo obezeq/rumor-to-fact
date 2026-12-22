@@ -69,7 +69,7 @@ some of them are in Spanish.
 | The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
 | The research reports | [`docs/research/`](docs/research/), explained in [Step 7](#step-7-deep-research) |
-| The author's check of their sources (not done yet) | [Step 8](#step-8-source-verification) |
+| The author's check of their sources | [Step 8](#step-8-source-verification) |
 | Where each point of the rubric is met | [Rubric map](docs/rubric-traceability.md) |
 | How to try it, also without an API key | [Quick start](#quick-start) |
 
@@ -459,11 +459,11 @@ The two reports are kept in [`docs/research/`](docs/research/):
   [`docs/research/report-b-training.md`](docs/research/report-b-training.md)
 - [`docs/research/claims-index.md`](docs/research/claims-index.md) lists every passage of the
   two reports that carries a citation, with its citation number and the URL of the cited
-  source. It is a list to choose the claims of Step 8 from, and it verifies nothing.
+  source. The claims checked in Step 8 were chosen from it.
 
 The [README of that folder](docs/research/README.md) says how the reports were generated and
-records the research questions. The reports are AI-generated material whose citations are not
-verified by the author until Step 8 is done; they are not conclusions of this project.
+records the research questions. The reports are AI-generated material, not conclusions of this
+project. Only the 16 citations listed in Step 8 have been checked by the author.
 
 > [!IMPORTANT]
 > **To be written by the author.**
@@ -472,55 +472,47 @@ verified by the author until Step 8 is done; they are not conclusions of this pr
 ### Step 8: Source verification
 
 The assignment asks to choose at least eight claims with a citation from each report, to open
-every source, and to check whether it exists and whether it supports the claim.
+every source, and to check whether it exists and whether it supports the claim. A citation counts as
+correct when the source supports the claim and as inexact when it supports only part of it.
+Over the 16 citations checked, 13 are correct, 3 are inexact and none is non-existent.
 
 #### Report A: collaboration projects between linguists and computer scientists
 
 | Claim | Cited source | Exists? (Yes/No) | Says what the report claims? (Yes/Partly/No) | Comment |
 |---|---|---|---|---|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| The ACL was founded in 1962 under another name and took its current one in 1968 [1] | [ACL, What is CL](https://www.aclweb.org/portal/what-is-cl) | Yes | Yes | Both dates and the old name match. |
+| Universal Dependencies has over 600 contributors, over 200 treebanks and over 150 languages; release 2.19 is dated 15 November 2026 [4] | [Universal Dependencies](https://universaldependencies.org/) | Yes | Yes | Figures, release number and date match. They will change with later releases. |
+| The PERTE "Nueva economía de la lengua" was approved on 1 March 2022 with 1,100 million euros, more than 330 million of them for AI [18] | [Plan de Recuperación](https://planderecuperacion.gob.es/como-acceder-a-los-fondos/pertes/perte-nueva-economia-de-la-lengua) | Yes | Yes | Matches as the announced budget. The same page gives a lower figure for the money transferred so far. |
+| ILENIA coordinates four centres: BSC-CNS, CENID, HiTZ and the University of Santiago de Compostela [21] | [ILENIA](https://proyectoilenia.es/) | Yes | Yes | The four centres and their projects match. The page says the project is coordinated between the centres. |
+| Both institutes of NÓS "have recruited volunteers" for a perception study of synthesised Galician speech [25] | [Proxecto Nós](https://nos.gal/en/proxecto-nos) | Yes | Partly | The page is a call: the institutes are looking for volunteers. It does not say that anyone was recruited. |
+| Latxa has 7 to 70 billion parameters and continues the pre-training of Llama 2 on 4.3 million documents and 4.2 billion tokens [26] | [Latxa paper](https://arxiv.org/abs/2403.20266) | Yes | Yes | All the figures are in the abstract. |
+| A ministry note carries in its title a grant of 5 million euros to the RAE for LEIA [30] | [Ministry press note](https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2022/07/subvencion-rae) | Yes | Yes | The title and the text of the note give the figure. |
+| IberBench has 101 datasets, 22 task categories and 23 models of 100 million to 14 billion parameters [35] | [IberBench paper](https://arxiv.org/abs/2504.16921) | Yes | Yes | All the figures are in the abstract. |
 
 Summary of report A:
 
 | Correct | Inexact | Non-existent | Total |
 |---|---|---|---|
-|  |  |  |  |
-
-> [!IMPORTANT]
-> **To be written by the author.**
-> Fill the first table with at least eight claims from report A, after opening each cited source, and the summary table with the final count.
-> The assignment asks to "summarise how many citations were correct, how many were inexact and how many did not exist".
+| 7 | 1 | 0 | 8 |
 
 #### Report B: training and skills of a researcher in natural language processing
 
 | Claim | Cited source | Exists? (Yes/No) | Says what the report claims? (Yes/Partly/No) | Comment |
 |---|---|---|---|---|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| The new study plan of the EHU master's is pending approval, with 90 ECTS, 1.5 years and 25 places [5] | [EHU, new study plan](https://www.ehu.eus/en/web/master/master-language-analysis-processing-new-study-plan) | Yes | Yes | All the figures match. The page still showed the plan as pending approval. |
+| The Saarland master's has 120 ECTS and asks for 6 to 18 credits in computer science or cognitive psychology [10] | [Saarland University](https://www.uni-saarland.de/en/study/programmes/master/lst.html) | Yes | Yes | The credits and the two fields match. |
+| Some programmes admit both profiles and teach each group what it lacks [7] | [EHU, current master](https://www.ehu.eus/en/web/master/master-language-analysis-processing) | Yes | Partly | The page says that people from both fields are needed. It does not say that each group is taught what it lacks. |
+| ELLIS expects students to publish "in top-tier venues" [14] | [ELLIS admission guidelines](https://ellis.eu/research/phd-postdoc/guidelines-phd-admission-process) | Yes | Yes | Literal quotation, cut before "in machine learning-driven fields". |
+| The Hugging Face LLM course requires "a good knowledge of Python" [17] | [Hugging Face LLM course](https://huggingface.co/learn/llm-course/chapter1/1) | Yes | Yes | Literal quotation. |
+| A researcher must report the computing used, "which presupposes experience with training on GPUs" [19] | [ARR checklist](https://aclrollingreview.org/responsibleNLPresearch/) | Yes | Partly | The first half is a literal quotation. The second half is a deduction of the report: the page does not ask for that experience. |
+| Only 63 of 180 experimental long papers of ACL 2017 included a significance test, and 21 of those did not name it [20] | [Dror et al., 2018](https://aclanthology.org/P18-1128.pdf) | Yes | Yes | The figures are in the text of the PDF. |
+| Bender and Friedman define a data statement and list the parts of its schema [21] | [Bender and Friedman, 2018](https://aclanthology.org/Q18-1041.pdf) | Yes | Yes | The definition and the listed parts match. The schema also has a provenance appendix that the report leaves out. |
 
 Summary of report B:
 
 | Correct | Inexact | Non-existent | Total |
 |---|---|---|---|
-|  |  |  |  |
-
-> [!IMPORTANT]
-> **To be written by the author.**
-> Fill the first table with at least eight claims from report B, after opening each cited source, and the summary table with the final count.
-> The assignment asks to "summarise how many citations were correct, how many were inexact and how many did not exist".
+| 6 | 2 | 0 | 8 |
 
 ### Step 9: Three strategies: ALIA, Latxa, #Somos600M
 
@@ -663,6 +655,8 @@ written with the coding agent Claude Code:
 - **Experimental setup.** The choice of the five evaluated models, of the judge model and of
   the sampling parameters in `config/evaluation.toml`, and the rule that assigns each model
   its kind.
+- **Review by the author.** The author reviewed and approved the list of models, the judge, the
+  parameters and the approach of the two prompts, without rewriting them.
 - **Dataset card template.** The structure of `ficha-dataset.md` and its Hugging Face
   metadata. Its four required sections are empty boxes for the author.
 - **Supporting documents.** The documents under `docs/`, the banner, `CHANGELOG.md`,
@@ -678,6 +672,11 @@ written with the coding agent Claude Code:
   get. The cases went to the evaluated models and the answers to the judge, with the author's key,
   only to test the setup ([report](docs/evidence/realistic-live-run.md)). They are not in the repository, they
   are not part of the dataset and they must not be copied into `casos.csv`.
+- **Choice of the phenomenon.** The phenomenon was suggested by the assistant in a brainstorming
+  session and chosen by the author.
+- **Source verification.** The assistant made a first check of the sources, picked the 16 citations
+  of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
+  confirmed the verdicts.
 - **Claims index.** `docs/research/claims-index.md` was extracted from the two research
   reports with a script. It lists the cited passages and verifies none of them.
 
@@ -693,7 +692,7 @@ Produced by a language model by design, as the assignment requires:
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Complete the disclosure. State whether you reviewed and adopted the system prompt, the judge prompts, the model list and the parameters listed above, or rewrite them; state any other use of AI tools in this project; and confirm which parts are your own work.
+> Complete the disclosure. State any other use of AI tools in this project and confirm which parts are your own work.
 
 ## Reproducibility
 

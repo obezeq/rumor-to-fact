@@ -4,18 +4,19 @@ It reads the cases, sends them to the models, merges the answers into the result
 and writes the evidence of the run: the raw log and the manifest.
 """
 
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from rumor_to_fact.domain import ResultRow, is_placeholder_answer
+from rumor_to_fact.domain import Case, ResultRow, is_placeholder_answer
 from rumor_to_fact.evaluation.manifest import write_manifest
 from rumor_to_fact.evaluation.merging import MergeOutcome, backup_results, merge_run
 from rumor_to_fact.evaluation.paths import RunPaths
 from rumor_to_fact.evaluation.runner import new_run_id, run_evaluation
 from rumor_to_fact.llm.base import ChatClient
 from rumor_to_fact.settings import EvaluationConfig
-from rumor_to_fact.storage.cases import read_cases
+from rumor_to_fact.storage.cases import CasesFileError, read_cases
 from rumor_to_fact.storage.raw_log import RawLog
 from rumor_to_fact.storage.results import locked, read_results, write_results
 
@@ -75,13 +76,15 @@ def execute_run(
 
     Raises:
         DryRunRefusedError: If a dry run targets a results file with real answers.
-        TableFileError: If the cases file or the results file cannot be read.
+        TableFileError: If the cases file or the results file cannot be read, or if two
+            cases share an id.
         LLMError: If the chat client cannot be built.
         OSError: If a file of the run cannot be read or written.
     """
     cases = read_cases(cases_file)
     if not cases:
         return None
+    _check_ids_are_unique(cases, cases_file)
     system_prompt = config.system_prompt_file.read_text(encoding="utf-8").strip()
     _check_target(paths.results, dry_run=dry_run)
     client = make_client()
@@ -155,6 +158,15 @@ class _Saver:
             write_results(results, merged.rows)
         self.outcome = self.outcome.then(merged)
         self._pending = []
+
+
+def _check_ids_are_unique(cases: list[Case], cases_file: Path) -> None:
+    """Refuse repeated case ids: rows are stored by id, so one case would hide the other."""
+    repeated = [str(id_) for id_, count in Counter(case.id for case in cases).items() if count > 1]
+    if repeated:
+        raise CasesFileError(
+            f"{cases_file} uses these case ids more than once: {', '.join(repeated)}"
+        )
 
 
 def _check_target(results: Path, *, dry_run: bool) -> None:

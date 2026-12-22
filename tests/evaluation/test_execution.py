@@ -23,6 +23,7 @@ from rumor_to_fact.evaluation.paths import RunPaths
 from rumor_to_fact.llm.base import ChatClient, ChatRequest
 from rumor_to_fact.llm.fake import FakeChatClient
 from rumor_to_fact.settings import EvaluationConfig, JudgeConfig
+from rumor_to_fact.storage.cases import CasesFileError
 from rumor_to_fact.storage.results import read_results, write_results
 
 MODEL = ModelSpec(
@@ -109,6 +110,21 @@ def test_without_cases_nothing_is_built_or_written(tmp_path: Path) -> None:
     assert report is None
     assert not workspace.paths.results.exists()
     assert not workspace.paths.data_dir.exists()
+
+
+def test_a_repeated_case_id_stops_the_run_before_any_call(workspace: Workspace) -> None:
+    with workspace.cases_file.open("a", encoding="utf-8") as handle:
+        handle.write("2,otra entrada,esperada,criterio,prueba\n")
+
+    def no_client() -> ChatClient:
+        raise AssertionError("no client is needed when the cases are refused")
+
+    with pytest.raises(CasesFileError, match="more than once: 2"):
+        execute_run(
+            workspace.cases_file, workspace.paths, workspace.config, no_client, dry_run=False
+        )
+
+    assert not workspace.paths.results.exists()
 
 
 def test_the_results_are_saved_while_the_run_is_in_progress(workspace: Workspace) -> None:

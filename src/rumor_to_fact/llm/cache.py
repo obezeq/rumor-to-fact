@@ -60,10 +60,11 @@ class CachedChatClient:
     def complete(self, request: ChatRequest) -> ChatResult:
         """Return the stored result marked ``cached=True``, or ask the wrapped client.
 
-        Only answers with text that the ``accept`` check lets through are stored: a failure
-        raises before anything is written and an empty answer is usually transient, so
-        both are asked again next time. An entry that cannot be written is skipped: the
-        cache is a convenience and must never cost an answer that was already obtained.
+        Only complete answers with text that the ``accept`` check lets through are stored:
+        a failure raises before anything is written, and an empty answer or one cut at the
+        token limit is no answer, so they are all asked again next time. An entry that
+        cannot be written is skipped: the cache is a convenience and must never cost an
+        answer that was already obtained.
 
         Raises:
             LLMError: If the wrapped client fails on a request that is not cached.
@@ -73,10 +74,15 @@ class CachedChatClient:
         if stored is not None:
             return stored.model_copy(update={"cached": True})
         result = self._inner.complete(request)
-        if result.text.strip() and (self._accept is None or self._accept(result)):
+        if self._is_worth_storing(result):
             with contextlib.suppress(OSError):
                 _write_entry(entry, request, result)
         return result
+
+    def _is_worth_storing(self, result: ChatResult) -> bool:
+        if result.truncated or not result.text.strip():
+            return False
+        return self._accept is None or self._accept(result)
 
 
 def _read_entry(entry: Path) -> ChatResult | None:

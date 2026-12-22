@@ -249,6 +249,20 @@ def test_a_truncated_answer_is_an_error_row_not_an_answer(tmp_path: Path) -> Non
     assert record["finish_reason"] == "length"
 
 
+def test_an_answer_that_spent_the_whole_limit_on_reasoning_is_reported_as_truncated() -> None:
+    class ReasoningOnlyClient:
+        """Returns no text because hidden reasoning used up the token limit."""
+
+        def complete(self, request: ChatRequest) -> ChatResult:
+            return ChatResult(text="", model=request.model, finish_reason="length")
+
+    rows = run_evaluation(
+        CASES[:1], make_config(), ReasoningOnlyClient(), system_prompt="", run_id="run-1"
+    )
+
+    assert {row.respuesta for row in rows} == {"[ERROR: truncated at max_tokens]"}
+
+
 def test_each_finished_row_is_handed_over_at_once() -> None:
     seen: list[ResultRow] = []
 

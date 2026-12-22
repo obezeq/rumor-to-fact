@@ -123,6 +123,25 @@ def test_an_empty_answer_is_not_cached(tmp_path: Path, text: str) -> None:
     assert cache_files(tmp_path) == []
 
 
+def test_an_answer_cut_at_the_token_limit_is_not_cached(tmp_path: Path) -> None:
+    class CuttingClient:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def complete(self, request: ChatRequest) -> ChatResult:
+            self.calls += 1
+            return ChatResult(text="Una respuesta cort", model="m", finish_reason="length")
+
+    inner = CuttingClient()
+    client = CachedChatClient(inner, tmp_path)
+
+    client.complete(make_request())
+    client.complete(make_request())
+
+    assert inner.calls == 2
+    assert cache_files(tmp_path) == []
+
+
 @pytest.mark.parametrize("content", ["not json", "[]", '{"result": {"text": 3}}'])
 def test_a_damaged_entry_counts_as_a_miss_and_is_rewritten(tmp_path: Path, content: str) -> None:
     entry = tmp_path / f"{cache_key(make_request())}.json"

@@ -17,8 +17,6 @@ MAX_WORKERS = 4
 EMPTY_RESPONSE = "empty response"
 TRUNCATED = "truncated at max_tokens"
 
-_CUT_AT_THE_LIMIT = "length"
-
 
 @dataclass(frozen=True)
 class _Call:
@@ -172,6 +170,9 @@ def _execute(call: _Call, client: ChatClient, recorder: _Recorder, run_id: str) 
 def _ask(client: ChatClient, request: ChatRequest) -> tuple[ChatResult | None, str | None]:
     """Return the result and, when the call did not give a complete answer, the reason.
 
+    The token limit is checked before the text: hidden reasoning can use up the whole
+    limit, and that answer is empty because it was cut.
+
     Any exception is a failed call, not only ``LLMError``: one broken call must not cost
     the answers already obtained. An unexpected exception is reported by its type alone,
     because its message may hold local paths.
@@ -182,10 +183,10 @@ def _ask(client: ChatClient, request: ChatRequest) -> tuple[ChatResult | None, s
         return None, str(failure)
     except Exception as failure:
         return None, f"unexpected {type(failure).__name__}"
+    if result.truncated:
+        return result, TRUNCATED
     if not result.text.strip():
         return result, EMPTY_RESPONSE
-    if result.finish_reason == _CUT_AT_THE_LIMIT:
-        return result, TRUNCATED
     return result, None
 
 

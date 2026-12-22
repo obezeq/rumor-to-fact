@@ -1,17 +1,20 @@
 # Live run on realistic prompts
 
 > [!IMPORTANT]
-> The prompts, the labelled answers and the labels behind every number on this page were
-> **made by an AI agent** to test the tooling. They are not in the repository, they are not
-> part of the dataset and **nothing on this page is a result of the project**. The run
-> answers one question: does the setup work on prompts of a realistic length? The root
-> `casos.csv` and `resultados.csv` were not read or written.
+> The prompts, their expected answers and criteria, the labelled answers and the labels behind
+> the numbers on this page were **made by an AI agent** to test the tooling. The prompts are
+> about the same phenomenon as the project, the reportative conditional. They are not in the
+> repository, they are not part of the dataset and they must not be copied into `casos.csv`.
+> **Nothing on this page is a result of the project.** The run answers one question: does the
+> setup work on prompts of a realistic length? The root `casos.csv`
+> and `resultados.csv` were not read or written.
 
 - Date: 2026-12-22, from 08:14 to 08:24 UTC.
 - Commit: `63b4a0f` on `main`, with `config/evaluation.toml` as it was then: `max_tokens` 700
   for the evaluated models and 500 for the judge.
 - Prompts: 8 invented texts to summarise, turn into a headline, translate or answer a
-  question about; two of them are controls. The
+  question about, written as test cases on the reportative conditional; two of them are
+  controls with another use of the conditional. The
   [smoke run of 2026-12-21](live-smoke-run.md) had used one-word toy tasks.
 - Human grades: none.
 
@@ -42,7 +45,8 @@ Of the 122 answered requests, 66 went to the evaluated models and 56 to the judg
 ## Evaluated models, 700 tokens
 
 8 calls per model, same system prompt and parameters for all: temperature 0.0, seed 7,
-`require_parameters = true`, no reasoning setting. Latency counts successful attempts only.
+`require_parameters = true`, no reasoning setting. Latency is the mean of the 8 calls,
+cut answers included.
 
 | Model | Answered | Cut at the limit | Output tokens | Of which reasoning | Longest call (tokens) | Cost (USD) | Mean latency | Providers |
 |---|---|---|---|---|---|---|---|---|

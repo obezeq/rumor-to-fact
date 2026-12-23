@@ -26,6 +26,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Project document: `README.md` with the sections of the assignment, the generated blocks
   and the placeholders for the parts reserved for the author.
 - Animated banner in light and dark variants.
+- The grading decisions at the end of each criterion in `casos.csv`, fixed before any grade.
 - The first run of the five models on the 18 cases: 90 answers, not graded yet.
 - The 18 test cases of the author in `casos.csv`, with the original notes in `docs/cases/casos.md`.
 - Step 8: 16 citations of the two research reports verified, with the summary of the verdicts.

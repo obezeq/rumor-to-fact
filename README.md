@@ -207,7 +207,8 @@ The 18 cases are organised by task. The difficulty is the one the author expects
 | 16 to 18 | Summary, headline and question | Control: hypothesis, future in the past and politeness, with no rumour | Control |
 
 Each criterion in `casos.csv` joins the rule of the case with the general rules that apply to its
-task. [`docs/cases/casos.md`](docs/cases/casos.md) has the author's original notes in Spanish, with
+task, and ends with the decisions taken after the models had answered and before any answer was
+graded (for example, that the length of a headline does not change its grade). [`docs/cases/casos.md`](docs/cases/casos.md) has the author's original notes in Spanish, with
 the topic of each case and the reason for its difficulty.
 
 > [!IMPORTANT]
@@ -719,7 +720,8 @@ written with the coding agent Claude Code:
   brief written by the assistant, which set the tasks, how many cases of each, the verb forms, the
   kinds of control and how a criterion should be structured. The assistant joined the columns into
   the format of `casos.csv` without changing the author's text, and AI agents reviewed the cases to
-  point out ambiguities and gaps.
+  point out ambiguities and gaps. After that review the assistant proposed five grading decisions; the
+  author's grading sheet accepts four, changes the one on invented sources and adds one on priority.
 - **Source verification.** The assistant made a first check of the sources, picked the 16 citations
   of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
   confirmed the verdicts.

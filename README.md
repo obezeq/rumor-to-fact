@@ -83,8 +83,8 @@ models have answered them. **No answer has been graded yet**, so there are no re
 
 - [x] Cases written: 18 of 15 to 20
 - [x] Responses collected: 90 of 90
-- [ ] Human grades: 0 of 90
-- [ ] Judge grades: 0 of 90
+- [x] Human grades: 90 of 90
+- [x] Judge grades: 90 of 90
 
 <!-- AUTO:status:END -->
 
@@ -380,7 +380,26 @@ Three limits apply:
 
 <!-- AUTO:agreement:START -->
 
-No results yet: no answer has been graded by both the author and the judge.
+- Answers graded by both the author and the judge: 90
+- Raw agreement: 98.9%
+- Cohen's kappa: 0.98
+
+Confusion matrix (rows: human grade, columns: judge grade):
+
+| Human grade | correcta | parcialmente correcta | incorrecta |
+| --- | --- | --- | --- |
+| correcta | 63 | 0 | 0 |
+| parcialmente correcta | 0 | 5 | 0 |
+| incorrecta | 0 | 1 | 21 |
+
+<details>
+<summary>Disagreements (1)</summary>
+
+| Case | Model | Human | Judge |
+| --- | --- | --- | --- |
+| 5 | Mistral Small 4 | incorrecta | parcialmente correcta |
+
+</details>
 
 <!-- AUTO:agreement:END -->
 
@@ -407,11 +426,11 @@ Two cautions for reading it:
 
 | Model | Kind | Human graded | Human C / P / I | Human accuracy | Human lenient | Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | Large commercial | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
-| Mistral Large 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
-| Qwen4 35B A3B | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
-| Mistral Small 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
-| Llama 3.2 3B Instruct | Small | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 0 |
+| Gemini 4 Neon | Large commercial | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 0 |
+| Mistral Large 4 | Open weights | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 0 |
+| Qwen4 35B A3B | Open weights | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 0 |
+| Mistral Small 4 | Open weights | 18 of 18 | 12 / 0 / 6 | 66.7% | 66.7% | 18 of 18 | 12 / 1 / 5 | 66.7% | 69.4% | 0 |
+| Llama 3.2 3B Instruct | Small | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 0 |
 
 Graded is out of the answers expected from the model: one per case and repetition. Accuracy counts only `correcta`; the lenient score also gives 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. A percentage is shown only when every expected answer of the model has a grade, so that all models are scored on the same cases. A failed call is not an answer: it is counted under Failed calls, and the model has no percentage while one remains. With so few cases, one answer moves a percentage by several points: a small gap between two models does not show that one is better.
 

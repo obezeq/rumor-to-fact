@@ -495,6 +495,9 @@ The table below counts, for each model and each group of cases, the answers that
 
 #### Comparison with IberBench and the Artificial Analysis Spanish index
 
+The figures that both leaderboards and the vendors of the models publish, with their sources, are in
+[`docs/research/leaderboards.md`](docs/research/leaderboards.md).
+
 > [!IMPORTANT]
 > **To be written by the author.**
 > The assignment asks for a comparison with two leaderboards that evaluate models in Spanish, IberBench and the Spanish index of Artificial Analysis: "Does what you observed match the position of those models in the leaderboards? What does each leaderboard measure and what does your evaluation measure? Why can a model rank very high on a leaderboard and fail with your phenomenon?"
@@ -772,6 +775,9 @@ written with the coding agent Claude Code:
 - **Source verification.** The assistant made a first check of the sources, picked the 16 citations
   of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
   confirmed the verdicts.
+- **Leaderboard and training data figures.** AI agents collected the published figures in
+  `docs/research/leaderboards.md`, chose the related models it lists and checked the figures against
+  their sources. The page compares nothing with the results of this project.
 - **Claims index.** `docs/research/claims-index.md` was extracted from the two research
   reports with a script. It lists the cited passages and verifies none of them.
 

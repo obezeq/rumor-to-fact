@@ -18,9 +18,9 @@
 
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
 into a fact?** This project puts that question to several models for three everyday tasks:
-summarising a text, writing its headline and translating it. There are no results yet: the tools are
-ready and the models have answered the 18 test cases, but the answers have not been graded yet
-([project status](#project-status)).
+summarising a text, writing its headline and translating it. Five models have
+answered 18 test cases and every answer has been graded twice; the [results table](#step-5-analysis) is in
+Step 5.
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
 conditional is saying "we have been told this, but it is not confirmed". English needs an extra
@@ -65,7 +65,7 @@ some of them are in Spanish.
 | To see | Go to |
 |---|---|
 | The test cases | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
-| The answers of the models and their grades (not graded yet) | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
+| The answers of the models and their grades | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
 | The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
@@ -76,8 +76,9 @@ some of them are in Spanish.
 
 ## Project status
 
-As of 22 December 2026 the tooling is built and tested, the 18 test cases are written and the five
-models have answered them. **No answer has been graded yet**, so there are no results.
+As of 24 December 2026 the five models have answered the 18 test cases and all the answers have a
+human grade and a judge grade. **The analysis of the results is still to be written**, and the
+dataset is not published yet.
 
 <!-- AUTO:status:START -->
 
@@ -325,7 +326,7 @@ repository, and it is not a result of the project either.
 
 ### Step 4: Grading: human and LLM judge
 
-Every answer in `resultados.csv` is to be graded twice with the same three labels, which stay
+Every answer in `resultados.csv` is graded twice with the same three labels, which stay
 in Spanish because the assignment defines them: `correcta`, `parcialmente correcta` and
 `incorrecta`.
 
@@ -343,6 +344,12 @@ shows which model wrote the answer, it never shows the grade of the judge, and i
 the answers in shuffled order. Failed calls are not offered: there is no answer to grade.
 Progress is saved, so a session can be interrupted and resumed. The grades can also be typed
 straight into the CSV file.
+
+For this run the grades were entered in a Markdown sheet instead, with the five answers to each
+case in shuffled order and without the names of the models. Later, 25 of the 90 answers were graded
+a second time in another sheet, without the first grades: 24 match and one changed from `incorrecta`
+to `parcialmente correcta` (case 5, Mistral Small 4). The results use the first grades. Both
+grades of those 25 answers are in [`data/grading/second-pass.csv`](data/grading/second-pass.csv).
 
 **LLM judge.** An LLM judge is a language model that grades the answers of other models.
 `uv run rtf judge` sends it each answer with the case and its criterion, and it must reply with
@@ -367,7 +374,10 @@ from a vendor with no evaluated model, so it never grades its own family.
 **Agreement.** `uv run rtf report` compares the two gradings over the answers that have both
 grades: the number of answers compared, the raw agreement, Cohen's kappa (agreement corrected
 for chance), the 3 x 3 confusion matrix and the list of answers where the two graders differ.
-`uv run rtf ab-judge` repeats the comparison for each version of the judge prompt.
+`uv run rtf ab-judge` repeats the comparison for each version of the judge prompt. Against the first
+human grades, prompt v1 agrees on 90 of 90 answers and prompt v2, the one set in the config before
+the run, on 89 of 90. One answer is too small a gap to prefer either. The grades of each version are in
+[`data/judge/`](data/judge/).
 
 Three limits apply:
 
@@ -741,6 +751,8 @@ written with the coding agent Claude Code:
   the format of `casos.csv` without changing the author's text, and AI agents reviewed the cases to
   point out ambiguities and gaps. After that review the assistant proposed five grading decisions; the
   author's grading sheet accepts four, changes the one on invented sources and adds one on priority.
+- **Grading sheets.** The assistant made the two sheets in which the human grades were entered and
+  copied the grades into `resultados.csv` with a script.
 - **Source verification.** The assistant made a first check of the sources, picked the 16 citations
   of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
   confirmed the verdicts.
@@ -759,7 +771,7 @@ Produced by a language model by design, as the assignment requires:
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Complete the disclosure. State any other use of AI tools in this project and confirm which parts are your own work.
+> Complete the disclosure. State how the human grades were made, state any other use of AI tools in this project, and confirm which parts are your own work.
 
 ## Reproducibility
 

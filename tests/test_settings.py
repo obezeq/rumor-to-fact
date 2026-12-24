@@ -4,7 +4,7 @@ import pytest
 
 from rumor_to_fact import settings as settings_module
 from rumor_to_fact.domain import ModelKind, RunParams
-from rumor_to_fact.settings import ConfigError, load_config, load_settings, repo_root
+from rumor_to_fact.settings import CaseGroup, ConfigError, load_config, load_settings, repo_root
 
 VALID_CONFIG = """
 system_prompt_file = "config/prompts/system.txt"
@@ -187,3 +187,47 @@ def test_a_relative_config_path_is_read_from_the_current_directory(
 
     assert repo_config.is_file()
     assert load_config(Path("mine.toml")).params.temperature == 0.5
+
+
+CASE_GROUPS = """
+[[case_groups]]
+name = "First"
+cases = [1, 2]
+
+[[case_groups]]
+name = "Last"
+cases = [3]
+control = true
+"""
+
+
+def test_load_config_reads_the_case_groups_in_order(fake_root: Path) -> None:
+    config = load_config(write_config(fake_root, VALID_CONFIG + CASE_GROUPS))
+
+    assert config.case_groups == [
+        CaseGroup(name="First", cases=[1, 2]),
+        CaseGroup(name="Last", cases=[3], control=True),
+    ]
+
+
+def test_the_case_groups_are_optional(fake_root: Path) -> None:
+    assert load_config(write_config(fake_root)).case_groups == []
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "message"),
+    [
+        pytest.param("cases = [3]", "cases = [2]", "case 2 is listed more than once", id="two"),
+        pytest.param("cases = [3]", "cases = [3, 3]", "case 3 is listed more than once", id="one"),
+        pytest.param('"Last"', '"First"', "case group 'First' is declared more than", id="name"),
+        pytest.param("cases = [3]", "cases = []", "case_groups.1.cases", id="no cases"),
+        pytest.param('"Last"', '""', "case_groups.1.name", id="no name"),
+    ],
+)
+def test_load_config_rejects_malformed_case_groups(
+    fake_root: Path, old: str, new: str, message: str
+) -> None:
+    text = VALID_CONFIG + CASE_GROUPS.replace(old, new)
+
+    with pytest.raises(ConfigError, match=message):
+        load_config(write_config(fake_root, text))

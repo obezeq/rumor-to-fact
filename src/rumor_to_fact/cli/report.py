@@ -15,6 +15,7 @@ from rumor_to_fact.cli._project import (
 )
 from rumor_to_fact.reporting.evidence import EvidenceError, write_evidence
 from rumor_to_fact.reporting.readme import (
+    CaseGroupError,
     MarkerError,
     build_readme_blocks,
     has_markers,
@@ -46,7 +47,7 @@ def report(
     results: ResultsOption = None,
     config: ConfigOption = None,
 ) -> None:
-    """Rewrite the generated README blocks (status, models, accuracy, agreement) in place."""
+    """Rewrite the generated README blocks (the text between AUTO markers) in place."""
     project = load_project(cases, results, config)
     path = readme or at_root(README_FILE)
     try:
@@ -56,9 +57,11 @@ def report(
     if not has_markers(document):
         typer.echo(f"{path} has no AUTO markers yet: nothing to update.")
         return
-    blocks = build_readme_blocks(project.cases, project.rows, project.config)
     try:
+        blocks = build_readme_blocks(project.cases, project.rows, project.config)
         updated = render_blocks(blocks, document)
+    except CaseGroupError as error:
+        fail(str(error))
     except MarkerError as error:
         fail(f"{path}: {error}")
     if updated == document:

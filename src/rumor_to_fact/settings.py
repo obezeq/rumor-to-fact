@@ -48,13 +48,31 @@ class JudgeConfig(BaseModel):
     max_tokens: int = Field(default=500, gt=0)
 
 
+class CaseGroup(BaseModel, frozen=True):
+    """Cases of ``casos.csv`` that set the same task, counted together in the report.
+
+    Attributes:
+        name: The heading of the group in the report.
+        cases: The ids of its cases.
+        control: Whether its cases are controls, which hold no rumour.
+    """
+
+    name: str = Field(min_length=1)
+    cases: list[int] = Field(min_length=1)
+    control: bool = False
+
+
 class EvaluationConfig(BaseModel):
-    """Everything that defines an evaluation run: prompt, shared parameters, models, judge."""
+    """What defines an evaluation: prompt, shared parameters, models, judge, case groups.
+
+    The case groups only shape the report: no request and no manifest carries them.
+    """
 
     system_prompt_file: Path
     params: RunParams
     models: list[ModelSpec] = Field(min_length=1)
     judge: JudgeConfig
+    case_groups: list[CaseGroup] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _model_ids_are_unique(self) -> Self:
@@ -63,6 +81,20 @@ class EvaluationConfig(BaseModel):
             if model.id in seen:
                 raise ValueError(f"model {model.id!r} is listed more than once")
             seen.add(model.id)
+        return self
+
+    @model_validator(mode="after")
+    def _case_groups_do_not_overlap(self) -> Self:
+        names: set[str] = set()
+        cases: set[int] = set()
+        for group in self.case_groups:
+            if group.name in names:
+                raise ValueError(f"case group {group.name!r} is declared more than once")
+            names.add(group.name)
+            for case_id in group.cases:
+                if case_id in cases:
+                    raise ValueError(f"case {case_id} is listed more than once in case_groups")
+                cases.add(case_id)
         return self
 
 

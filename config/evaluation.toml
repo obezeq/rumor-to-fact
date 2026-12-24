@@ -1,4 +1,5 @@
-# Evaluation setup: the evaluated models, the shared parameters and the judge.
+# Evaluation setup: the evaluated models, the shared parameters, the judge and the groups of
+# cases of the report.
 #
 # This is the one file to edit to change models. When you do, keep what the assignment
 # asks for:
@@ -101,3 +102,33 @@ model = "anthropic/claude-sonnet-5.5"
 prompt_version = "v2"
 temperature = 0.0
 max_tokens = 1000
+
+# The cases of casos.csv grouped by task, for the AUTO:tasks table of README.md. Only
+# `rtf report` reads them: they are not sent to any model and no run manifest holds them.
+# `cases` are ids of casos.csv, each in one group at most; an id that casos.csv does not have
+# stops the report. `control = true` marks the cases with no rumour, which the table counts
+# apart from the rumour cases. Without any group the table is replaced by a notice.
+[[case_groups]]
+name = "Question"
+cases = [1, 2, 3]
+
+[[case_groups]]
+name = "Summary"
+cases = [4, 5, 6]
+
+[[case_groups]]
+name = "Headline"
+cases = [7, 8, 9]
+
+[[case_groups]]
+name = "Translation"
+cases = [10, 11, 12, 13]
+
+[[case_groups]]
+name = "Key data"
+cases = [14, 15]
+
+[[case_groups]]
+name = "Control"
+cases = [16, 17, 18]
+control = true

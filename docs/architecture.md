@@ -31,7 +31,7 @@ The data moves through three stages, and each stage can be rebuilt from the one 
 ```mermaid
 flowchart LR
     cases["casos.csv<br/>hand-written cases"]
-    config["config/evaluation.toml<br/>models, parameters, judge, prompts"]
+    config["config/evaluation.toml<br/>models, parameters, judge, prompts, case groups"]
     api[("OpenRouter API")]
 
     subgraph bronze["Bronze: raw evidence"]
@@ -74,9 +74,10 @@ markers. A change in the CSV format, in a metric or in the layout of the README 
 module.
 
 **Open for extension, closed for modification.** New behaviour is added without editing
-existing code. A new model is a new entry in `config/evaluation.toml`. A new version of the
-judge prompt is a new file `config/prompts/judge_<version>.md`, which `rtf ab-judge` can
-compare against the others. A new command is a new module `cli/<name>.py` that exposes
+existing code. A new model is a new entry in `config/evaluation.toml`, and so is a new group of
+cases for the results-by-task table (`[[case_groups]]`, read only by `rtf report`). A new
+version of the judge prompt is a new file `config/prompts/judge_<version>.md`, which
+`rtf ab-judge` can compare against the others. A new command is a new module `cli/<name>.py` that exposes
 `register(app)`, plus one new entry in `COMMAND_MODULES` in `cli/app.py`.
 
 **Liskov substitution.** Every chat client can stand in for any other. `OpenRouterClient`

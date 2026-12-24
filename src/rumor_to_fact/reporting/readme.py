@@ -6,10 +6,16 @@ from rumor_to_fact.analysis.accuracy import PARTIAL_CREDIT, ModelAccuracy, accur
 from rumor_to_fact.analysis.agreement import GRADE_ORDER, AgreementReport, agreement
 from rumor_to_fact.domain import Case, ResultRow
 from rumor_to_fact.reporting.progress import progress, render_checklist
-from rumor_to_fact.reporting.tables import decimal, markdown_table, percent
-from rumor_to_fact.settings import EvaluationConfig
+from rumor_to_fact.reporting.tables import (
+    NOT_AVAILABLE,
+    decimal,
+    escape_cell,
+    markdown_table,
+    percent,
+)
+from rumor_to_fact.settings import CaseGroup, EvaluationConfig
 
-BLOCK_NAMES = ("status", "models", "accuracy", "agreement")
+BLOCK_NAMES = ("status", "models", "accuracy", "tasks", "agreement")
 NO_RESULTS = "No results yet"
 
 _ANY_MARKER = re.compile(r"<!-- AUTO:[\w-]+:(START|END) -->")
@@ -17,6 +23,10 @@ _ANY_MARKER = re.compile(r"<!-- AUTO:[\w-]+:(START|END) -->")
 
 class MarkerError(ValueError):
     """A block's markers are missing, repeated or in the wrong order."""
+
+
+class CaseGroupError(ValueError):
+    """A case group of the config names a case that the cases file does not have."""
 
 
 def render_block(name: str, markdown: str, document: str) -> str:
@@ -60,15 +70,19 @@ def has_markers(document: str) -> bool:
 def build_readme_blocks(
     cases: list[Case], rows: list[ResultRow], config: EvaluationConfig
 ) -> dict[str, str]:
-    """Build the four generated README blocks from the data, by block name.
+    """Build the generated README blocks from the data, by block name.
 
     The blocks hold counts, tables and the definitions of the metrics only: the reading
     of the results is the author's and is never generated.
+
+    Raises:
+        CaseGroupError: If a case group names a case that is not in ``cases``.
     """
     return {
         "status": render_checklist(progress(cases, rows, config)),
         "models": _models_block(config),
         "accuracy": _accuracy_block(cases, rows, config),
+        "tasks": _tasks_block(cases, rows, config),
         "agreement": _agreement_block(agreement(rows), _display_names(config)),
     }
 
@@ -99,14 +113,10 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     if not rows:
         return f"{NO_RESULTS}."
     names = _display_names(config)
-    order = {name: position for position, name in enumerate(names)}
     repetitions = config.params.repetitions
     by_judge = accuracy_by_model(rows, cases, repetitions=repetitions, source="judge")
     judge_scores = {score.model: score for score in by_judge}
-    human_scores = sorted(
-        accuracy_by_model(rows, cases, repetitions=repetitions, source="human"),
-        key=lambda score: order.get(score.model, len(order)),
-    )
+    human_scores = _human_scores(cases, rows, config)
     headers = ["Model", "Kind"]
     for grader in ("Human", "Judge"):
         headers += [
@@ -139,6 +149,17 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     )
 
 
+def _human_scores(
+    cases: list[Case], rows: list[ResultRow], config: EvaluationConfig
+) -> list[ModelAccuracy]:
+    """Score every model on the human grades, in config order; unknown models go last."""
+    order = {name: position for position, name in enumerate(_display_names(config))}
+    return sorted(
+        accuracy_by_model(rows, cases, repetitions=config.params.repetitions, source="human"),
+        key=lambda score: order.get(score.model, len(order)),
+    )
+
+
 def _score_cells(score: ModelAccuracy) -> list[str]:
     """Return the cells of one grader; the percentages only once the grading is complete."""
     return [
@@ -147,6 +168,83 @@ def _score_cells(score: ModelAccuracy) -> list[str]:
         percent(score.strict_accuracy if score.complete else None),
         percent(score.lenient_score if score.complete else None),
     ]
+
+
+def _tasks_block(cases: list[Case], rows: list[ResultRow], config: EvaluationConfig) -> str:
+    groups = config.case_groups
+    if not groups:
+        return "No case groups are declared in the evaluation config."
+    if cases:
+        _check_case_groups(groups, cases)
+    if not rows:
+        return f"{NO_RESULTS}."
+    rumour = [group for group in groups if not group.control]
+    rumour_ids = [case_id for group in rumour for case_id in group.cases]
+    columns = [
+        *((_group_heading(group), group.cases) for group in rumour),
+        (f"All {len(rumour_ids)} rumour cases", rumour_ids),
+        *((_group_heading(group), group.cases) for group in groups if group.control),
+    ]
+    # One list of scores per column, each with the models in the same order.
+    scores = [
+        _human_scores([case for case in cases if case.id in ids], rows, config)
+        for _, ids in columns
+    ]
+    names = _display_names(config)
+    body = [
+        [names.get(by_group[0].model, by_group[0].model), *(_count([score]) for score in by_group)]
+        for by_group in zip(*scores, strict=True)
+    ]
+    body.append(["All models", *(_count(column) for column in scores)])
+    parts = [markdown_table(["Model", *(heading for heading, _ in columns)], body)]
+    if any(NOT_AVAILABLE in line[1:] for line in body):
+        parts.append(
+            f"{NOT_AVAILABLE}: at least one expected answer is missing, is a failed call or has "
+            "no human grade."
+        )
+    grouped = {case_id for group in groups for case_id in group.cases}
+    if ungrouped := [case.id for case in cases if case.id not in grouped]:
+        parts.append(f"Cases in no group, not counted here: {_id_ranges(ungrouped)}.")
+    return "\n\n".join(parts)
+
+
+def _check_case_groups(groups: list[CaseGroup], cases: list[Case]) -> None:
+    known = {case.id for case in cases}
+    unknown = [
+        f"{case_id} ({group.name})"
+        for group in groups
+        for case_id in group.cases
+        if case_id not in known
+    ]
+    if unknown:
+        raise CaseGroupError(
+            f"case_groups in the evaluation config names cases that are not in the cases file: "
+            f"{', '.join(unknown)}"
+        )
+
+
+def _count(scores: list[ModelAccuracy]) -> str:
+    """Return the correct answers out of the expected ones, only once all of them are graded."""
+    if not all(score.complete for score in scores):
+        return NOT_AVAILABLE
+    return f"{sum(score.correct for score in scores)} of {sum(score.expected for score in scores)}"
+
+
+def _group_heading(group: CaseGroup) -> str:
+    return f"{escape_cell(group.name)} ({_id_ranges(group.cases)})"
+
+
+def _id_ranges(ids: list[int]) -> str:
+    """Write case ids in order, with consecutive ones as a range: ``1, 3-5``."""
+    ranges: list[list[int]] = []
+    for case_id in sorted(ids):
+        if ranges and case_id == ranges[-1][-1] + 1:
+            ranges[-1].append(case_id)
+        else:
+            ranges.append([case_id])
+    return ", ".join(
+        str(group[0]) if len(group) == 1 else f"{group[0]}-{group[-1]}" for group in ranges
+    )
 
 
 def _agreement_block(report: AgreementReport, names: dict[str, str]) -> str:

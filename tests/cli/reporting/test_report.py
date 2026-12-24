@@ -29,6 +29,9 @@ stale
 <!-- AUTO:accuracy:START -->
 <!-- AUTO:accuracy:END -->
 
+<!-- AUTO:tasks:START -->
+<!-- AUTO:tasks:END -->
+
 <!-- AUTO:agreement:START -->
 <!-- AUTO:agreement:END -->
 
@@ -182,6 +185,22 @@ def test_a_broken_cases_file_is_an_error(readme: Path, project: Path) -> None:
 
     assert result.exit_code == 1
     assert "error:" in result.output
+    assert readme.read_text(encoding="utf-8") == README
+
+
+def test_a_case_group_with_an_unknown_case_is_an_error(
+    readme: Path, project: Path, write_cases: Callable[..., None]
+) -> None:
+    write_cases(project / "casos.csv", 2)
+    config = project / "config" / "evaluation.toml"
+    group = '\n[[case_groups]]\nname = "Group"\ncases = [2, 3]\n'
+    config.write_text(config.read_text(encoding="utf-8") + group, encoding="utf-8")
+
+    result = runner.invoke(app, ["report"])
+
+    assert result.exit_code == 1
+    assert "error:" in result.output
+    assert "3 (Group)" in result.output
     assert readme.read_text(encoding="utf-8") == README
 
 

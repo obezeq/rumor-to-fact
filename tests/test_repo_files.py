@@ -49,6 +49,14 @@ def test_the_shipped_config_points_at_a_system_prompt() -> None:
     assert config.system_prompt_file.read_text(encoding="utf-8").strip()
 
 
+def test_the_shipped_case_groups_hold_every_case_once() -> None:
+    groups = load_config().case_groups
+    ids = [case.id for case in read_cases(ROOT / "casos.csv")]
+
+    assert sorted(number for group in groups for number in group.cases) == sorted(ids)
+    assert [group.cases for group in groups if group.control] == [[16, 17, 18]]
+
+
 def test_the_demo_fixtures_are_readable_cases() -> None:
     cases = read_cases(ROOT / "examples" / "demo" / "casos_demo.csv")
 

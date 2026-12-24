@@ -5,13 +5,14 @@ import pytest
 from rumor_to_fact.domain import Case, Grade, ModelKind, ModelSpec, ResultRow, RunParams
 from rumor_to_fact.reporting.readme import (
     BLOCK_NAMES,
+    CaseGroupError,
     MarkerError,
     build_readme_blocks,
     has_markers,
     render_block,
     render_blocks,
 )
-from rumor_to_fact.settings import EvaluationConfig, JudgeConfig
+from rumor_to_fact.settings import CaseGroup, EvaluationConfig, JudgeConfig
 
 C, P, I = Grade.CORRECT, Grade.PARTIAL, Grade.INCORRECT  # noqa: E741
 
@@ -148,10 +149,11 @@ def test_has_markers_detects_any_auto_marker() -> None:
 # --- build_readme_blocks ----------------------------------------------------------------
 
 
-def test_the_four_blocks_are_built() -> None:
+def test_every_block_is_built() -> None:
     blocks = build_readme_blocks([], [], config())
 
-    assert tuple(blocks) == BLOCK_NAMES == ("status", "models", "accuracy", "agreement")
+    assert tuple(blocks) == BLOCK_NAMES
+    assert BLOCK_NAMES == ("status", "models", "accuracy", "tasks", "agreement")
 
 
 def test_empty_data_gives_a_pending_checklist_and_no_results_yet() -> None:
@@ -291,6 +293,101 @@ def test_results_without_grades_show_not_available_instead_of_dividing_by_zero()
 
     assert "| 0 of 1 | 0 / 0 / 0 | n/a | n/a |" in blocks["accuracy"]
     assert blocks["agreement"].startswith("No results yet")
+
+
+GROUPS = (
+    CaseGroup(name="First", cases=[1, 2]),
+    CaseGroup(name="Second", cases=[3]),
+    CaseGroup(name="Check", cases=[4], control=True),
+)
+
+
+def tasks_block(
+    rows: list[ResultRow], *, count: int = 4, groups: tuple[CaseGroup, ...] = GROUPS
+) -> str:
+    configured = config().model_copy(update={"case_groups": list(groups)})
+    return build_readme_blocks(cases(count), rows, configured)["tasks"]
+
+
+def graded(spec: ModelSpec, *grades: Grade | None) -> list[ResultRow]:
+    """One row per case, from case 1, with the opposite judge grade so a mix-up shows."""
+    return [
+        row(number, spec, grade, I if grade is C else C) for number, grade in enumerate(grades, 1)
+    ]
+
+
+def test_the_tasks_block_counts_the_human_correct_answers_per_group() -> None:
+    rows = [*graded(SMALL, P, I, C, I), *graded(LARGE, C, C, C, C)]
+
+    assert tasks_block(rows) == (
+        "| Model | First (1-2) | Second (3) | All 3 rumour cases | Check (4) |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| Large | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |\n"
+        "| Small | 0 of 2 | 1 of 1 | 1 of 3 | 0 of 1 |\n"
+        "| All models | 2 of 4 | 2 of 2 | 4 of 6 | 1 of 2 |"
+    )
+
+
+def test_the_tasks_block_puts_the_controls_last_and_names_separate_ids() -> None:
+    groups = (
+        CaseGroup(name="Check", cases=[2], control=True),
+        CaseGroup(name="Mixed", cases=[4, 1, 3]),
+    )
+
+    header = tasks_block(graded(SMALL, C, C, C, C), groups=groups).splitlines()[0]
+
+    assert header == "| Model | Mixed (1, 3-4) | All 3 rumour cases | Check (2) |"
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [[], [row(2, SMALL)], [row(2, SMALL, C, C, respuesta="[ERROR: HTTP 500]")]],
+    ids=["never sent", "not graded", "failed call"],
+)
+def test_a_group_without_every_grade_shows_no_count(missing: list[ResultRow]) -> None:
+    rows = [row(1, SMALL, C), *missing, row(3, SMALL, C), row(4, SMALL, C)]
+
+    lines = tasks_block([*rows, *graded(LARGE, C, C, C, C)]).splitlines()
+
+    assert lines[3] == "| Small | n/a | 1 of 1 | n/a | 1 of 1 |"
+    assert lines[4] == "| All models | n/a | 2 of 2 | n/a | 2 of 2 |"
+    assert lines[6] == (
+        "n/a: at least one expected answer is missing, is a failed call or has no human grade."
+    )
+
+
+def test_the_tasks_block_expects_every_repetition() -> None:
+    configured = config().model_copy(
+        update={"case_groups": list(GROUPS[1:2]), "params": RunParams(repetitions=2)}
+    )
+    rows = [row(3, SMALL, C), row(3, SMALL, I, repeticion=2)]
+
+    lines = build_readme_blocks(cases(3), rows, configured)["tasks"].splitlines()
+
+    assert lines[2] == "| Small | 1 of 2 | 1 of 2 |"
+
+
+def test_the_tasks_block_names_the_cases_that_are_in_no_group() -> None:
+    block = tasks_block(graded(SMALL, C, C, C, C, C, C), count=6)
+
+    assert block.endswith("\n\nCases in no group, not counted here: 5-6.")
+
+
+def test_the_tasks_block_says_when_there_are_no_groups_or_no_results() -> None:
+    no_groups = "No case groups are declared in the evaluation config."
+
+    assert tasks_block(graded(SMALL, C), groups=()) == no_groups
+    assert tasks_block([]) == "No results yet."
+
+
+@pytest.mark.parametrize("rows", [[], graded(SMALL, C, C)], ids=["no results", "results"])
+def test_a_group_with_an_unknown_case_is_an_error(rows: list[ResultRow]) -> None:
+    with pytest.raises(CaseGroupError, match=r"not in the cases file: 3 \(Second\), 4 \(Check\)"):
+        tasks_block(rows, count=2)
+
+
+def test_the_case_groups_are_not_checked_before_any_case_is_written() -> None:
+    assert tasks_block([], count=0) == "No results yet."
 
 
 def test_the_agreement_block_reports_the_statistics_and_the_matrix() -> None:

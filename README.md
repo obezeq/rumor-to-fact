@@ -446,6 +446,22 @@ Graded is out of the answers expected from the model: one per case and repetitio
 
 <!-- AUTO:accuracy:END -->
 
+The table below counts, for each model and each group of cases, the answers that the human graded
+`correcta` out of the answers expected, with the rumour cases and the controls in separate columns.
+
+<!-- AUTO:tasks:START -->
+
+| Model | Question (1-3) | Summary (4-6) | Headline (7-9) | Translation (10-13) | Key data (14-15) | All 15 rumour cases | Control (16-18) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | 3 of 3 | 3 of 3 | 3 of 3 | 4 of 4 | 2 of 2 | 15 of 15 | 3 of 3 |
+| Mistral Large 4 | 3 of 3 | 2 of 3 | 1 of 3 | 4 of 4 | 0 of 2 | 10 of 15 | 3 of 3 |
+| Qwen4 35B A3B | 3 of 3 | 2 of 3 | 2 of 3 | 4 of 4 | 2 of 2 | 13 of 15 | 2 of 3 |
+| Mistral Small 4 | 3 of 3 | 0 of 3 | 0 of 3 | 4 of 4 | 2 of 2 | 9 of 15 | 3 of 3 |
+| Llama 3.2 3B Instruct | 2 of 3 | 0 of 3 | 0 of 3 | 1 of 4 | 0 of 2 | 3 of 15 | 2 of 3 |
+| All models | 14 of 15 | 7 of 15 | 6 of 15 | 17 of 20 | 6 of 10 | 50 of 75 | 13 of 15 |
+
+<!-- AUTO:tasks:END -->
+
 #### The three most interesting failures
 
 > [!IMPORTANT]
@@ -795,7 +811,7 @@ rumor-to-fact/
 ├── resultados.csv       the model answers with the human and the judge grades
 ├── ficha-dataset.md     the dataset card published on Hugging Face
 ├── evaluar.py           the script that sends the cases to the models
-├── config/              evaluation.toml (models, shared parameters, judge) and the prompts
+├── config/              evaluation.toml (models, parameters, judge, case groups) and the prompts
 ├── src/rumor_to_fact/   the package behind evaluar.py and the rtf command
 ├── tests/               the test suite, which never touches the network
 ├── examples/demo/       AI-written demo fixtures and their smoke-run output, not the dataset

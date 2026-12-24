@@ -1,8 +1,8 @@
 # Deep research reports
 
 Step 7 of the assignment asks to research two questions with a deep research tool and to keep
-the link to each conversation or report. This folder holds the two reports and an index of
-their cited claims.
+the link to each conversation or report. This folder holds the two reports, an index of
+their cited claims and, apart from them, a page of [figures for Step 5](#figures-for-step-5).
 
 | Report | Question | File | Tool | Link to the conversation |
 |---|---|---|---|---|
@@ -39,6 +39,13 @@ tool itself, which lists the pages it could not open and the figures it read onl
   used is for the author to state in Step 7 of the README.
 - **Link.** A run of this kind has no shareable conversation link. The report file in this
   folder is the complete output, and the table above links to it.
+
+## Figures for Step 5
+
+[`leaderboards.md`](leaderboards.md) is not part of the deep research reports. It gathers what
+IberBench, the Spanish index of Artificial Analysis and the vendors of the evaluated models publish,
+with a link per row. An AI agent collected the figures on 24 December 2026 and a second one checked
+them. It holds data only: the comparison is the author's work in Step 5 of the README.
 
 ## The prompts
 

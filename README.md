@@ -835,8 +835,8 @@ in Spanish for that reason. The design of the package is explained in
 
 | What | Where |
 |---|---|
-| Raw API responses, one JSON line per call | [`data/raw/`](data/raw/) (so far only the smoke run on the demo fixtures) |
-| Run manifests, one JSON file per run | [`data/runs/`](data/runs/) (so far only the smoke run on the demo fixtures) |
+| Raw API responses, one JSON line per call | [`data/raw/`](data/raw/) (the run of 22 December, the judge runs of 23 December and the smoke run of 21 December on the demo fixtures) |
+| Run manifests, one JSON file per run | [`data/runs/`](data/runs/) (the run of 22 December, the judge runs of 23 December and the smoke run of 21 December on the demo fixtures) |
 | Answers and both gradings | [`resultados.csv`](resultados.csv) |
 | Index of every evidence file | [`docs/evidence/README.md`](docs/evidence/README.md) |
 | Evidence summaries derived from the runs by `uv run rtf evidence`, one page per run | [`docs/evidence/runs.md`](docs/evidence/runs.md) |

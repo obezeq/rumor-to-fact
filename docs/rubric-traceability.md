@@ -71,7 +71,7 @@ tooling; they meet no requirement of the assignment.
 | 5.3 | What the failed cases have in common | README Step 5 | Author pending |
 | 5.4 | Differences between large, open and small models | README Step 5 | Author pending |
 | 5.5 | Assessment of the judge model: could it replace a person? | README Step 5 | Author pending |
-| 5.6 | Comparison with IberBench and with the Spanish index of Artificial Analysis | README Step 5 | Author pending |
+| 5.6 | Comparison with IberBench and with the Spanish index of Artificial Analysis | README Step 5, `docs/research/leaderboards.md` | Author pending (figures collected; the comparison is missing) |
 | 6.1 | A public dataset in the author's Hugging Face account with `casos.csv` | Hugging Face | Author pending |
 | 6.2 | CC BY 4.0 licence | `LICENSE-DATA`, metadata of `ficha-dataset.md` | Tooling ready (applies once the dataset is published) |
 | 6.3 | A dataset card that explains the phenomenon and its difficulty, the design and grading of the cases, the results of the models, and the limitations | `ficha-dataset.md` | Author pending (template with valid metadata: Tooling ready) |

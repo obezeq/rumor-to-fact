@@ -28,9 +28,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Animated banner in light and dark variants.
 - `docs/research/leaderboards.md`: published figures of IberBench, of the Spanish index of Artificial
   Analysis and of the training data of the evaluated models, collected and checked by AI agents.
-- The `AUTO:tasks` block of the README: answers graded `correcta` by the human per model and group
+- The `AUTO:tasks` block of the README: answers graded `correcta` by each grader per model and group
   of cases. The groups are declared in `config/evaluation.toml`.
-- The human grades, the judge grades with both prompts and a second human pass over 25 answers.
+- The judge grades with both prompts, and a first grading made by Claude, kept apart in
+  `data/grading/` because it is not human.
 - The grading decisions at the end of each criterion in `casos.csv`, fixed before any grade.
 - The first run of the five models on the 18 cases: 90 answers, not graded yet.
 - The 18 test cases of the author in `casos.csv`, with the original notes in `docs/cases/casos.md`.

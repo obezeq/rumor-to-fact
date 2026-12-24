@@ -2,7 +2,12 @@
 
 import re
 
-from rumor_to_fact.analysis.accuracy import PARTIAL_CREDIT, ModelAccuracy, accuracy_by_model
+from rumor_to_fact.analysis.accuracy import (
+    PARTIAL_CREDIT,
+    GradeSource,
+    ModelAccuracy,
+    accuracy_by_model,
+)
 from rumor_to_fact.analysis.agreement import GRADE_ORDER, AgreementReport, agreement
 from rumor_to_fact.domain import Case, ResultRow
 from rumor_to_fact.reporting.progress import progress, render_checklist
@@ -116,7 +121,7 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     repetitions = config.params.repetitions
     by_judge = accuracy_by_model(rows, cases, repetitions=repetitions, source="judge")
     judge_scores = {score.model: score for score in by_judge}
-    human_scores = _human_scores(cases, rows, config)
+    human_scores = _model_scores(cases, rows, config, source="human")
     headers = ["Model", "Kind"]
     for grader in ("Human", "Judge"):
         headers += [
@@ -149,13 +154,13 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     )
 
 
-def _human_scores(
-    cases: list[Case], rows: list[ResultRow], config: EvaluationConfig
+def _model_scores(
+    cases: list[Case], rows: list[ResultRow], config: EvaluationConfig, *, source: GradeSource
 ) -> list[ModelAccuracy]:
-    """Score every model on the human grades, in config order; unknown models go last."""
+    """Score every model on one grader's grades, in config order; unknown models go last."""
     order = {name: position for position, name in enumerate(_display_names(config))}
     return sorted(
-        accuracy_by_model(rows, cases, repetitions=config.params.repetitions, source="human"),
+        accuracy_by_model(rows, cases, repetitions=config.params.repetitions, source=source),
         key=lambda score: order.get(score.model, len(order)),
     )
 
@@ -185,27 +190,46 @@ def _tasks_block(cases: list[Case], rows: list[ResultRow], config: EvaluationCon
         (f"All {len(rumour_ids)} rumour cases", rumour_ids),
         *((_group_heading(group), group.cases) for group in groups if group.control),
     ]
+    parts = [
+        _tasks_table("Human grades", columns, cases, rows, config, source="human"),
+        _tasks_table("Judge grades", columns, cases, rows, config, source="judge"),
+    ]
+    if any(NOT_AVAILABLE in part for part in parts):
+        parts.append(
+            f"{NOT_AVAILABLE}: at least one expected answer is missing, is a failed call or has "
+            "no grade from that grader."
+        )
+    grouped = {case_id for group in groups for case_id in group.cases}
+    if ungrouped := [case.id for case in cases if case.id not in grouped]:
+        parts.append(f"Cases in no group, not counted here: {_id_ranges(ungrouped)}.")
+    return "\n\n".join(parts)
+
+
+def _tasks_table(
+    title: str,
+    columns: list[tuple[str, list[int]]],
+    cases: list[Case],
+    rows: list[ResultRow],
+    config: EvaluationConfig,
+    *,
+    source: GradeSource,
+) -> str:
+    """Render the answers graded correct by one grader, per model and group of cases."""
     # One list of scores per column, each with the models in the same order.
     scores = [
-        _human_scores([case for case in cases if case.id in ids], rows, config)
+        _model_scores([case for case in cases if case.id in ids], rows, config, source=source)
         for _, ids in columns
     ]
+    if not any(score.graded for column in scores for score in column):
+        return f"{title}: none yet."
     names = _display_names(config)
     body = [
         [names.get(by_group[0].model, by_group[0].model), *(_count([score]) for score in by_group)]
         for by_group in zip(*scores, strict=True)
     ]
     body.append(["All models", *(_count(column) for column in scores)])
-    parts = [markdown_table(["Model", *(heading for heading, _ in columns)], body)]
-    if any(NOT_AVAILABLE in line[1:] for line in body):
-        parts.append(
-            f"{NOT_AVAILABLE}: at least one expected answer is missing, is a failed call or has "
-            "no human grade."
-        )
-    grouped = {case_id for group in groups for case_id in group.cases}
-    if ungrouped := [case.id for case in cases if case.id not in grouped]:
-        parts.append(f"Cases in no group, not counted here: {_id_ranges(ungrouped)}.")
-    return "\n\n".join(parts)
+    table = markdown_table(["Model", *(heading for heading, _ in columns)], body)
+    return f"{title}:\n\n{table}"
 
 
 def _check_case_groups(groups: list[CaseGroup], cases: list[Case]) -> None:

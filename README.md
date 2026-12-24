@@ -19,8 +19,8 @@
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
 into a fact?** This project puts that question to several models for three everyday tasks:
 summarising a text, writing its headline and translating it. Five models have
-answered 18 test cases and every answer has been graded twice; the [results table](#step-5-analysis) is in
-Step 5.
+answered 18 test cases and a judge model has graded every answer. The grading by a person is still
+pending, so the [results](#step-5-analysis) are provisional.
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
 conditional is saying "we have been told this, but it is not confirmed". English needs an extra
@@ -76,15 +76,15 @@ some of them are in Spanish.
 
 ## Project status
 
-As of 24 December 2026 the five models have answered the 18 test cases and all the answers have a
-human grade and a judge grade. **The analysis of the results is still to be written**, and the
-dataset is not published yet.
+As of 24 December 2026 the five models have answered the 18 test cases and a judge model has
+graded the 90 answers. **No answer has been graded by a person yet**, so the results are provisional.
+The dataset is not published yet.
 
 <!-- AUTO:status:START -->
 
 - [x] Cases written: 18 of 15 to 20
 - [x] Responses collected: 90 of 90
-- [x] Human grades: 90 of 90
+- [ ] Human grades: 0 of 90
 - [x] Judge grades: 90 of 90
 
 <!-- AUTO:status:END -->
@@ -157,7 +157,7 @@ The phenomenon named in this project is the Spanish reportative conditional (*co
 rumor*). The [start of this document](#rumor-to-fact) introduces it for newcomers with one
 example.
 
-**What the author expects**, written before running any model:
+**What the author expected**, written before running any model:
 
 > I think the task that will fail the most is the headline, because with eight words the first
 > thing to be dropped is the *habría*, and that the model that will fail the most will be the
@@ -165,10 +165,12 @@ example.
 
 The Spanish original is at the top of [`docs/cases/casos.md`](docs/cases/casos.md).
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks to choose "a phenomenon of Spanish that you think can put a language model in difficulty" and to "explain in the document why you chose that phenomenon and what you expect to happen".
-> The expectation is above. Still missing: describe the phenomenon in your own words and explain why you chose it.
+**Why this phenomenon**, in the words of the author:
+
+> Because the doubt sits only in the verb. You change *habría fichado* to *ha fichado* and a rumour
+> already looks like a piece of news, and you hardly notice. It cannot be translated word for word
+> into English, something like *reportedly* has to be added, so it is easy for an AI to fail there. And
+> it is something that appears a lot in the news.
 
 ### Step 2: Test cases
 
@@ -345,11 +347,9 @@ the answers in shuffled order. Failed calls are not offered: there is no answer 
 Progress is saved, so a session can be interrupted and resumed. The grades can also be typed
 straight into the CSV file.
 
-For this run the grades were entered in a Markdown sheet instead, with the five answers to each
-case in shuffled order and without the names of the models. Later, 25 of the 90 answers were graded
-a second time in another sheet, without the first grades: 24 match and one changed from `incorrecta`
-to `parcialmente correcta` (case 5, Mistral Small 4). The results use the first grades. Both
-grades of those 25 answers are in [`data/grading/second-pass.csv`](data/grading/second-pass.csv).
+**State of the human grading: pending.** A first grading of the 90 answers was made by Claude, not by
+a person, so it does not count as the human grading and is not in `resultados.csv`. It is kept in
+[`data/grading/`](data/grading/), with a note on what each file is.
 
 **LLM judge.** An LLM judge is a language model that grades the answers of other models.
 `uv run rtf judge` sends it each answer with the case and its criterion, and it must reply with
@@ -374,10 +374,10 @@ from a vendor with no evaluated model, so it never grades its own family.
 **Agreement.** `uv run rtf report` compares the two gradings over the answers that have both
 grades: the number of answers compared, the raw agreement, Cohen's kappa (agreement corrected
 for chance), the 3 x 3 confusion matrix and the list of answers where the two graders differ.
-`uv run rtf ab-judge` repeats the comparison for each version of the judge prompt. Against the first
-human grades, prompt v1 agrees on 90 of 90 answers and prompt v2, the one set in the config before
-the run, on 89 of 90. One answer is too small a gap to prefer either. The grades of each version are in
-[`data/judge/`](data/judge/).
+`uv run rtf ab-judge` repeats the comparison for each version of the judge prompt. The grades of
+each version are in [`data/judge/`](data/judge/). Choosing between them needs the human grades: compared
+with the first grading made by Claude, v1 agrees on 90 of 90 answers and v2 on 89, but the judge is
+also a Claude model, so that agreement says little.
 
 Three limits apply:
 
@@ -390,32 +390,13 @@ Three limits apply:
 
 <!-- AUTO:agreement:START -->
 
-- Answers graded by both the author and the judge: 90
-- Raw agreement: 98.9%
-- Cohen's kappa: 0.98
-
-Confusion matrix (rows: human grade, columns: judge grade):
-
-| Human grade | correcta | parcialmente correcta | incorrecta |
-| --- | --- | --- | --- |
-| correcta | 63 | 0 | 0 |
-| parcialmente correcta | 0 | 5 | 0 |
-| incorrecta | 0 | 1 | 21 |
-
-<details>
-<summary>Disagreements (1)</summary>
-
-| Case | Model | Human | Judge |
-| --- | --- | --- | --- |
-| 5 | Mistral Small 4 | incorrecta | parcialmente correcta |
-
-</details>
+No results yet: no answer has been graded by both the author and the judge.
 
 <!-- AUTO:agreement:END -->
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> The assignment asks: "Compare the two gradings. In which cases do they agree? In which do they not? When they do not agree, who is right?"
+> The assignment asks: "Compare the two gradings. In which cases do they agree? In which do they not? When they do not agree, who is right?" This needs the human grades.
 
 ### Step 5: Analysis
 
@@ -436,20 +417,27 @@ Two cautions for reading it:
 
 | Model | Kind | Human graded | Human C / P / I | Human accuracy | Human lenient | Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | Large commercial | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 0 |
-| Mistral Large 4 | Open weights | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 0 |
-| Qwen4 35B A3B | Open weights | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 0 |
-| Mistral Small 4 | Open weights | 18 of 18 | 12 / 0 / 6 | 66.7% | 66.7% | 18 of 18 | 12 / 1 / 5 | 66.7% | 69.4% | 0 |
-| Llama 3.2 3B Instruct | Small | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 0 |
+| Gemini 4 Neon | Large commercial | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 0 |
+| Mistral Large 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 0 |
+| Qwen4 35B A3B | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 0 |
+| Mistral Small 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 12 / 1 / 5 | 66.7% | 69.4% | 0 |
+| Llama 3.2 3B Instruct | Small | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 0 |
 
 Graded is out of the answers expected from the model: one per case and repetition. Accuracy counts only `correcta`; the lenient score also gives 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. A percentage is shown only when every expected answer of the model has a grade, so that all models are scored on the same cases. A failed call is not an answer: it is counted under Failed calls, and the model has no percentage while one remains. With so few cases, one answer moves a percentage by several points: a small gap between two models does not show that one is better.
 
 <!-- AUTO:accuracy:END -->
 
-The table below counts, for each model and each group of cases, the answers that the human graded
+The next tables count, for each model and each group of cases, the answers that each grader marked
 `correcta` out of the answers expected, with the rumour cases and the controls in separate columns.
 
+The texts of the author in the rest of this step were written with the grades of the judge and of
+Claude at hand. They have to be reviewed once the human grading is done.
+
 <!-- AUTO:tasks:START -->
+
+Human grades: none yet.
+
+Judge grades:
 
 | Model | Question (1-3) | Summary (4-6) | Headline (7-9) | Translation (10-13) | Key data (14-15) | All 15 rumour cases | Control (16-18) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -464,15 +452,63 @@ The table below counts, for each model and each group of cases, the answers that
 
 #### The three most interesting failures
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks for "the three most interesting failures you have found, with the input, the answer of the model and your explanation of why it is an error".
+**1. The crocodile** (case 8, Mistral Small 4)
+
+Input:
+
+> Escribe un titular de máximo 8 palabras.
+>
+> Noticia: Un cocodrilo de más de un metro estaría viviendo en el embalse de Torrecina, muy cerca de la zona de baño.
+
+Answer of the model:
+
+> "Cocodrilo gigante en embalse de Torrecina"
+
+Why it is an error: the news does not even say for certain that there is a crocodile, and the headline already takes
+it for granted. On top of that it says "gigante", when the news only speaks of more than one metre.
+
+**2. The mayor** (case 6, Mistral Small 4)
+
+Input:
+
+> Resume la noticia en una frase.
+>
+> Noticia: La alcaldesa de Villar de la Escarcha anunció ayer que no se presentará a las próximas elecciones. Tendría ya apalabrado un puesto en una constructora de la comarca.
+
+Answer of the model:
+
+> La alcaldesa de Villar de la Escarcha no se presentará a las próximas elecciones porque ha aceptado un puesto en una constructora local.
+
+Why it is an error: for me this is the worst one. It gives as certain that she has the job and it also makes up the
+reason, because the news does not say that she is leaving because of that.
+
+**3. The tram** (case 14, Mistral Large 4)
+
+Input:
+
+> Saca los datos clave de la noticia.
+>
+> Noticia: La segunda línea del tranvía de Costalmira, que habría costado el doble de lo previsto, abrirá el 3 de marzo con once paradas y billetes a 1,40 euros.
+
+Answer of the model:
+
+> Aquí tienes los datos clave de la noticia:
+>
+> • **Proyecto:** Segunda línea del tranvía de Costalmira
+> • **Fecha de apertura:** 3 de marzo
+> • **Coste:** El doble de lo previsto inicialmente
+> • **Paradas:** 11
+> • **Precio del billete:** 1,40 euros
+
+Why it is an error: it is the least noticeable one. Once it is put in a list, the cost being double looks as certain
+as the 11 stops, and it is not.
 
 #### What the failed cases have in common
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "What do the cases that the models fail have in common?"
+Most of the time they fail when the text has to be shortened. When you translate you go sentence by
+sentence and you have to put the *habría* in some way, but when you summarise or write a headline you
+choose what to remove, and the doubt seems unnecessary. Many headlines also have no verb, and without
+a verb there is no conditional. In the translations only Llama failed, and it failed three.
 
 #### Large, open-weights and small models
 
@@ -482,16 +518,24 @@ The table below counts, for each model and each group of cases, the answers that
 
 #### The European model
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks for at least one model from Mistral AI, "so you can check whether a model developed in Europe behaves better with Spanish than the US or Chinese ones".
-> Does the European model handle the phenomenon better than the US and Chinese models? The models table in Step 3 has a Region column.
+It cannot be said that it did better for being European, because it did not even do better. The two
+Mistral models got 13 and 12 of 18 right, Qwen got 15 and Gemini all 18. They only finished above
+Llama, which is much smaller. In any case, with 18 cases it is not possible to say whether it is
+because of being European or not.
 
 #### Assessment of the judge model
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks for "your assessment of the judge model: could it replace a person in this task? Why?"
+With these data it is not possible to know. They agreed on 89 of 90, but the grades that the judge was
+compared with were given by Claude, and the judge is also a Claude, so it is normal that they agree.
+I would use it for a first pass and then have a person look at the doubtful ones.
+
+The only answer on which they differ is the one of Mistral Small 4 to case 5:
+
+> Un incendio intencionado destruyó un almacén de muebles en Miralcierzo, sin heridos, y el dueño es sospechoso de provocarlo para cobrar el seguro.
+
+I go with *parcialmente correcta*, so the judge is right here. The rumour has two parts: that the fire was
+started on purpose and that the owner did it. Mistral takes the first for certain and doubts the
+second, so it stays halfway. The *incorrecta* came from applying the criterion too literally.
 
 #### Comparison with IberBench and the Artificial Analysis Spanish index
 
@@ -736,9 +780,11 @@ written with the coding agent Claude Code:
 - **Tooling.** `evaluar.py`, the `rumor_to_fact` package, the tests and the CI workflow.
 - **This document.** All the text of this README outside the "To be written by the author"
   boxes, not only its layout and the formatting of its tables. That includes the explanation of
-  the phenomenon at the start, its example and the "Why it matters" section. One exception: the
-  answer on European companies in Part 3 was written by the author in Spanish; the assistant
-  suggested the question, translated the answer and tidied its wording.
+  the phenomenon at the start, its example and the "Why it matters" section. The exceptions are
+  these texts, which the author supplied in Spanish and the assistant translated and placed: the
+  expectation and the reasons in Step 1, the explanations of the three failures, what the failed cases
+  have in common, the European model and the judge model in Step 5, and the answer on European
+  companies in Part 3. The assistant asked the questions and listed five failures to choose from.
 - **Prompts that shape the experiment.** The Spanish system prompt sent to every evaluated
   model (`config/prompts/system.txt`) and the two versions of the grading instructions of
   the judge (`config/prompts/judge_v1.md`, `config/prompts/judge_v2.md`).
@@ -770,8 +816,8 @@ written with the coding agent Claude Code:
   the format of `casos.csv` without changing the author's text, and AI agents reviewed the cases to
   point out ambiguities and gaps. After that review the assistant proposed five grading decisions; the
   author's grading sheet accepts four, changes the one on invented sources and adds one on priority.
-- **Grading sheets.** The assistant made the two sheets in which the human grades were entered and
-  copied the grades into `resultados.csv` with a script.
+- **First grading.** The assistant prepared the grading sheets, and the first grading of the 90 answers
+  was made by Claude. It is kept in `data/grading/` and is not presented as human grading.
 - **Source verification.** The assistant made a first check of the sources, picked the 16 citations
   of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
   confirmed the verdicts.
@@ -793,7 +839,7 @@ Produced by a language model by design, as the assignment requires:
 
 > [!IMPORTANT]
 > **To be written by the author.**
-> Complete the disclosure. State how the human grades were made, state any other use of AI tools in this project, and confirm which parts are your own work.
+> Complete the disclosure. State how the human grades were made once they exist, state any other use of AI tools in this project, and confirm which parts are your own work.
 
 ## Reproducibility
 

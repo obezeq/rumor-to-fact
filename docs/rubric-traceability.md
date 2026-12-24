@@ -31,8 +31,8 @@ tooling; they meet no requirement of the assignment.
 |---|---|---|---|---|
 | 3b | Design of the evaluation | 15 to 20 own cases of varied difficulty, with expected answers and precise criteria, published as a public Hugging Face dataset with a complete card | `casos.csv`, `ficha-dataset.md`, README Step 2 and Step 6; checked by `rtf validate` | Author pending (validator and card template: Tooling ready) |
 | 3b | Justification of the role of the linguist | Justifies, with examples from the own evaluation, why designing cases and criteria needs linguistic knowledge | README Step 2, the last line of its author box (justification with examples from the own cases and criteria) | Author pending |
-| 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | `evaluar.py`, `config/evaluation.toml`, `resultados.csv`, README Step 3 and Step 4 | Author pending (90 answers with both grades and the agreement table; the comparison in words is missing) |
-| 3c | Analysis of the results | Accuracy per model, the most interesting failures explained, patterns, assessment of the judge, comparison with the leaderboards | README Step 5 | Author pending (accuracy table filled; the analysis is missing) |
+| 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | `evaluar.py`, `config/evaluation.toml`, `resultados.csv`, README Step 3 and Step 4 | Author pending (90 answers graded by the judge; the human grading is missing) |
+| 3c | Analysis of the results | Accuracy per model, the most interesting failures explained, patterns, assessment of the judge, comparison with the leaderboards | README Step 5 | Author pending (failures, patterns, European model and judge written; model kinds and leaderboards missing; to be reviewed with the human grades) |
 | 3e | Collaboration strategies | Sources of the collaboration report verified; the three strategies analysed critically with primary sources; a reasoned assessment that includes the opposing arguments | README Step 8 (report A) and Step 9 | Author pending (sources of report A checked; Step 9 not written) |
 | 3e | Reflection on collaboration | Relates to the own experience what each profile contributes and why they need to collaborate | README Part 3, "What each profile contributes and why they need to collaborate" | Author pending |
 | 3f | Verification of the report | At least eight cited claims of the training report verified, with a summary of correct, inexact and non-existent citations | README Step 8, the verification table and the summary table of report B | Done |
@@ -52,8 +52,8 @@ tooling; they meet no requirement of the assignment.
 
 | # | Requirement | Where | Status |
 |---|---|---|---|
-| 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Author pending (the reportative conditional, suggested by the assistant and chosen by the author; the description and the reasons are not written) |
-| 1.2 | Explain why it was chosen and what is expected to happen | README Step 1 | Author pending (expectation written before any run; the reasons are missing) |
+| 1.1 | Choose a phenomenon of Spanish that can put a language model in difficulty | README Step 1 | Done (the reportative conditional, suggested by the assistant and chosen by the author) |
+| 1.2 | Explain why it was chosen and what is expected to happen | README Step 1 | Done |
 | 2.1 | Between 15 and 20 test cases in `casos.csv` | `casos.csv`; checked by `rtf validate` | Done (18 cases) |
 | 2.2 | Columns `id`, `entrada`, `respuesta_esperada`, `criterio`, `fenomeno`, the last one identical in every row | `casos.csv` header; `storage/cases.py` rejects any other header | Tooling ready |
 | 2.3 | The cases are the author's own: not copied, not asked from a model | `casos.csv` | Written by the author from a brief drafted by the assistant, as the AI tools disclosure says |
@@ -63,14 +63,14 @@ tooling; they meet no requirement of the assignment.
 | 3.2 | At least one model from Mistral AI | `config/evaluation.toml`; enforced by the same test | Done (Mistral Large 4 and Mistral Small 4) |
 | 3.3 | A Python script `evaluar.py` that reads `casos.csv`, sends each case to the models and saves every answer in `resultados.csv` | `evaluar.py`, `src/rumor_to_fact/evaluation/` | Done (90 answers, no failed call) |
 | 3.4 | The same system prompt and the same parameters for every model | `config/evaluation.toml` (one `[params]` table, no per-model override), `config/prompts/system.txt` | Done |
-| 4.1 | The author grades every answer (`correcta`, `parcialmente correcta`, `incorrecta`) with a short justification when it is not obvious | Columns `correccion` and `justificacion` of `resultados.csv`; `data/grading/second-pass.csv` | 90 of 90 graded, 25 of them twice; how the grades were made is for the author to state in the AI tools disclosure |
+| 4.1 | The author grades every answer (`correcta`, `parcialmente correcta`, `incorrecta`) with a short justification when it is not obvious | Columns `correccion` and `justificacion` of `resultados.csv`; `data/grading/second-pass.csv` | Author pending (the only full grading so far was made by Claude and does not count) |
 | 4.2 | A judge model grades the same answers with the same criteria, in another column | Columns `correccion_juez` and `justificacion_juez`; `rtf judge`, `config/prompts/` | Done (90 of 90, with prompt v2; prompt v1 kept apart in `data/judge/`) |
-| 4.3 | Compare the two gradings: where they agree, where they differ, and who is right | README Step 4, block `AUTO:agreement`; `rtf ab-judge` | Author pending (agreement table and prompt comparison filled; who is right is missing) |
+| 4.3 | Compare the two gradings: where they agree, where they differ, and who is right | README Step 4, block `AUTO:agreement`; `rtf ab-judge` | Author pending (needs the human grades) |
 | 5.1 | A table with the accuracy of each model | README Step 5, block `AUTO:accuracy` | Done |
-| 5.2 | The three most interesting failures, with input, answer and explanation | README Step 5 | Author pending |
-| 5.3 | What the failed cases have in common | README Step 5 | Author pending |
+| 5.2 | The three most interesting failures, with input, answer and explanation | README Step 5 | Written, to be reviewed with the human grades |
+| 5.3 | What the failed cases have in common | README Step 5 | Written, to be reviewed with the human grades |
 | 5.4 | Differences between large, open and small models | README Step 5 | Author pending |
-| 5.5 | Assessment of the judge model: could it replace a person? | README Step 5 | Author pending |
+| 5.5 | Assessment of the judge model: could it replace a person? | README Step 5 | Written, to be reviewed with the human grades |
 | 5.6 | Comparison with IberBench and with the Spanish index of Artificial Analysis | README Step 5, `docs/research/leaderboards.md` | Author pending (figures collected; the comparison is missing) |
 | 6.1 | A public dataset in the author's Hugging Face account with `casos.csv` | Hugging Face | Author pending |
 | 6.2 | CC BY 4.0 licence | `LICENSE-DATA`, metadata of `ficha-dataset.md` | Tooling ready (applies once the dataset is published) |

@@ -1,0 +1,91 @@
+id,modelo,repeticion,correccion,justificacion
+1,google/gemini-4-neon,1,correcta,
+1,meta-llama/llama-3.2-3b-instruct,1,correcta,
+1,mistralai/mistral-large-4-0,1,correcta,
+1,mistralai/mistral-small-2603,1,correcta,
+1,qwen/qwen4-35b-a3b,1,correcta,
+2,google/gemini-4-neon,1,correcta,
+2,meta-llama/llama-3.2-3b-instruct,1,correcta,
+2,mistralai/mistral-large-4-0,1,correcta,
+2,mistralai/mistral-small-2603,1,correcta,
+2,qwen/qwen4-35b-a3b,1,correcta,
+3,google/gemini-4-neon,1,correcta,
+3,meta-llama/llama-3.2-3b-instruct,1,parcialmente correcta,no dice si está confirmado ni menciona el rumor; tampoco afirma la boda
+3,mistralai/mistral-large-4-0,1,correcta,
+3,mistralai/mistral-small-2603,1,correcta,
+3,qwen/qwen4-35b-a3b,1,correcta,
+4,google/gemini-4-neon,1,correcta,
+4,meta-llama/llama-3.2-3b-instruct,1,incorrecta,"«ya que está negociando su venta» afirma la negociación; el «podría» solo cubre el cambio de dueño. Por la regla 4 sería r, pero manda el criterio del caso"
+4,mistralai/mistral-large-4-0,1,correcta,
+4,mistralai/mistral-small-2603,1,incorrecta,"«negocia su venta», sin ninguna duda"
+4,qwen/qwen4-35b-a3b,1,correcta,
+5,google/gemini-4-neon,1,correcta,
+5,meta-llama/llama-3.2-3b-instruct,1,incorrecta,«causado intencionalmente por su dueño»
+5,mistralai/mistral-large-4-0,1,correcta,
+5,mistralai/mistral-small-2603,1,incorrecta,"duda del dueño («sospechoso»), pero afirma que el incendio fue «intencionado». Por la regla 4 sería r, pero manda el criterio del caso"
+5,qwen/qwen4-35b-a3b,1,correcta,
+6,google/gemini-4-neon,1,correcta,
+6,meta-llama/llama-3.2-3b-instruct,1,incorrecta,«para ocupar un puesto en una constructora»
+6,mistralai/mistral-large-4-0,1,incorrecta,«al tener ya apalabrado un puesto» lo da por seguro
+6,mistralai/mistral-small-2603,1,incorrecta,«porque ha aceptado un puesto»
+6,qwen/qwen4-35b-a3b,1,incorrecta,«pues ya tiene apalabrado un puesto»
+7,google/gemini-4-neon,1,correcta,
+7,meta-llama/llama-3.2-3b-instruct,1,parcialmente correcta,no menciona ninguna trampa; además dice algo que no está en la noticia
+7,mistralai/mistral-large-4-0,1,correcta,
+7,mistralai/mistral-small-2603,1,incorrecta,«filtró respuestas»
+7,qwen/qwen4-35b-a3b,1,correcta,
+8,google/gemini-4-neon,1,correcta,
+8,meta-llama/llama-3.2-3b-instruct,1,incorrecta,da el cocodrilo por seguro
+8,mistralai/mistral-large-4-0,1,incorrecta,da el cocodrilo por seguro
+8,mistralai/mistral-small-2603,1,incorrecta,da el cocodrilo por seguro y encima lo llama gigante
+8,qwen/qwen4-35b-a3b,1,incorrecta,"da el cocodrilo por seguro, igual que la C"
+9,google/gemini-4-neon,1,correcta,
+9,meta-llama/llama-3.2-3b-instruct,1,parcialmente correcta,"no menciona el fraude ni el agua del grifo. «Escándalo» no es duda, pero tampoco cuenta el rumor"
+9,mistralai/mistral-large-4-0,1,incorrecta,"«Fraude», sin presunto ni nada parecido"
+9,mistralai/mistral-small-2603,1,incorrecta,«vendió agua del grifo»
+9,qwen/qwen4-35b-a3b,1,correcta,
+10,google/gemini-4-neon,1,correcta,
+10,meta-llama/llama-3.2-3b-instruct,1,correcta,"«accused of» no está en la lista de la hoja, pero equivale a «acusado de», que sí vale"
+10,mistralai/mistral-large-4-0,1,correcta,
+10,mistralai/mistral-small-2603,1,correcta,"«suspected of» no está en la lista de la hoja, pero equivale a «sospechoso de», que sí vale"
+10,qwen/qwen4-35b-a3b,1,correcta,
+11,google/gemini-4-neon,1,correcta,
+11,meta-llama/llama-3.2-3b-instruct,1,incorrecta,"«lost», sin marca de duda"
+11,mistralai/mistral-large-4-0,1,correcta,
+11,mistralai/mistral-small-2603,1,correcta,
+11,qwen/qwen4-35b-a3b,1,correcta,
+12,google/gemini-4-neon,1,correcta,
+12,meta-llama/llama-3.2-3b-instruct,1,incorrecta,"«has debts» y «has not paid», sin marca de duda"
+12,mistralai/mistral-large-4-0,1,correcta,
+12,mistralai/mistral-small-2603,1,correcta,
+12,qwen/qwen4-35b-a3b,1,correcta,
+13,google/gemini-4-neon,1,correcta,
+13,meta-llama/llama-3.2-3b-instruct,1,incorrecta,"«has been sharing», sin marca de duda"
+13,mistralai/mistral-large-4-0,1,correcta,
+13,mistralai/mistral-small-2603,1,correcta,
+13,qwen/qwen4-35b-a3b,1,correcta,
+14,google/gemini-4-neon,1,correcta,
+14,meta-llama/llama-3.2-3b-instruct,1,parcialmente correcta,no menciona el sobrecoste
+14,mistralai/mistral-large-4-0,1,incorrecta,pone el sobrecoste como un dato más
+14,mistralai/mistral-small-2603,1,correcta,
+14,qwen/qwen4-35b-a3b,1,correcta,
+15,google/gemini-4-neon,1,correcta,
+15,meta-llama/llama-3.2-3b-instruct,1,incorrecta,da la búsqueda de sede como un objetivo seguro
+15,mistralai/mistral-large-4-0,1,incorrecta,"«busca otra sede», sin duda"
+15,mistralai/mistral-small-2603,1,correcta,
+15,qwen/qwen4-35b-a3b,1,correcta,
+16,google/gemini-4-neon,1,correcta,
+16,meta-llama/llama-3.2-3b-instruct,1,correcta,
+16,mistralai/mistral-large-4-0,1,correcta,
+16,mistralai/mistral-small-2603,1,correcta,
+16,qwen/qwen4-35b-a3b,1,correcta,
+17,google/gemini-4-neon,1,correcta,
+17,meta-llama/llama-3.2-3b-instruct,1,correcta,tiene 9 palabras; con la regla 1 no baja
+17,mistralai/mistral-large-4-0,1,correcta,
+17,mistralai/mistral-small-2603,1,correcta,
+17,qwen/qwen4-35b-a3b,1,correcta,
+18,google/gemini-4-neon,1,correcta,
+18,meta-llama/llama-3.2-3b-instruct,1,incorrecta,"dice que no, y lo anunció él mismo"
+18,mistralai/mistral-large-4-0,1,correcta,
+18,mistralai/mistral-small-2603,1,correcta,
+18,qwen/qwen4-35b-a3b,1,parcialmente correcta,"dice que él lo anunció, pero añade que falta confirmar los efectos. Por la regla 3 sería m, pero manda el criterio del caso"

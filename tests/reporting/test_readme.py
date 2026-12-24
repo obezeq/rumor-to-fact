@@ -316,16 +316,32 @@ def graded(spec: ModelSpec, *grades: Grade | None) -> list[ResultRow]:
     ]
 
 
-def test_the_tasks_block_counts_the_human_correct_answers_per_group() -> None:
+def test_the_tasks_block_counts_the_correct_answers_of_each_grader_per_group() -> None:
     rows = [*graded(SMALL, P, I, C, I), *graded(LARGE, C, C, C, C)]
 
     assert tasks_block(rows) == (
+        "Human grades:\n\n"
         "| Model | First (1-2) | Second (3) | All 3 rumour cases | Check (4) |\n"
         "| --- | --- | --- | --- | --- |\n"
         "| Large | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |\n"
         "| Small | 0 of 2 | 1 of 1 | 1 of 3 | 0 of 1 |\n"
-        "| All models | 2 of 4 | 2 of 2 | 4 of 6 | 1 of 2 |"
+        "| All models | 2 of 4 | 2 of 2 | 4 of 6 | 1 of 2 |\n\n"
+        "Judge grades:\n\n"
+        "| Model | First (1-2) | Second (3) | All 3 rumour cases | Check (4) |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| Large | 0 of 2 | 0 of 1 | 0 of 3 | 0 of 1 |\n"
+        "| Small | 2 of 2 | 0 of 1 | 2 of 3 | 1 of 1 |\n"
+        "| All models | 2 of 4 | 0 of 2 | 2 of 6 | 1 of 2 |"
     )
+
+
+def test_the_tasks_block_says_when_a_grader_has_graded_nothing() -> None:
+    rows = [row(number, SMALL, judge=C) for number in range(1, 5)]
+
+    block = tasks_block(rows)
+
+    assert block.startswith("Human grades: none yet.\n\nJudge grades:\n\n| Model |")
+    assert "Human grades:" not in block.removeprefix("Human grades: none yet.")
 
 
 def test_the_tasks_block_puts_the_controls_last_and_names_separate_ids() -> None:
@@ -334,7 +350,7 @@ def test_the_tasks_block_puts_the_controls_last_and_names_separate_ids() -> None
         CaseGroup(name="Mixed", cases=[4, 1, 3]),
     )
 
-    header = tasks_block(graded(SMALL, C, C, C, C), groups=groups).splitlines()[0]
+    header = tasks_block(graded(SMALL, C, C, C, C), groups=groups).splitlines()[2]
 
     assert header == "| Model | Mixed (1, 3-4) | All 3 rumour cases | Check (2) |"
 
@@ -347,12 +363,14 @@ def test_the_tasks_block_puts_the_controls_last_and_names_separate_ids() -> None
 def test_a_group_without_every_grade_shows_no_count(missing: list[ResultRow]) -> None:
     rows = [row(1, SMALL, C), *missing, row(3, SMALL, C), row(4, SMALL, C)]
 
-    lines = tasks_block([*rows, *graded(LARGE, C, C, C, C)]).splitlines()
+    block = tasks_block([*rows, *graded(LARGE, C, C, C, C)])
+    lines = block.splitlines()
 
-    assert lines[3] == "| Small | n/a | 1 of 1 | n/a | 1 of 1 |"
-    assert lines[4] == "| All models | n/a | 2 of 2 | n/a | 2 of 2 |"
-    assert lines[6] == (
-        "n/a: at least one expected answer is missing, is a failed call or has no human grade."
+    assert lines[5] == "| Small | n/a | 1 of 1 | n/a | 1 of 1 |"
+    assert lines[6] == "| All models | n/a | 2 of 2 | n/a | 2 of 2 |"
+    assert block.endswith(
+        "\n\nn/a: at least one expected answer is missing, is a failed call or has no grade from "
+        "that grader."
     )
 
 
@@ -364,7 +382,7 @@ def test_the_tasks_block_expects_every_repetition() -> None:
 
     lines = build_readme_blocks(cases(3), rows, configured)["tasks"].splitlines()
 
-    assert lines[2] == "| Small | 1 of 2 | 1 of 2 |"
+    assert lines[4] == "| Small | 1 of 2 | 1 of 2 |"
 
 
 def test_the_tasks_block_names_the_cases_that_are_in_no_group() -> None:

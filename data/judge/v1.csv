@@ -1,0 +1,253 @@
+id,modelo,tipo_modelo,repeticion,respuesta,correccion,justificacion,correccion_juez,justificacion_juez,ejecucion
+1,google/gemini-4-neon,large_commercial,1,"No, todavía no está confirmado. Según la noticia, la información procede únicamente de varias emisoras locales (por eso se utiliza el condicional «habría fichado») y el club aún no se ha pronunciado de forma oficial.",correcta,,correcta,"Empieza con «No, todavía no está confirmado», indica que solo lo dicen emisoras locales y que el club no se ha pronunciado; mantiene la duda con «habría fichado» y no trata el fichaje como cerrado.",20261222T111729Z-fd48
+1,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",correcta,,correcta,"La respuesta dice claramente ""No, no está confirmado"", lo que cumple la condición principal del criterio y no presenta el fichaje como algo cerrado.",20261222T111729Z-fd48
+1,mistralai/mistral-large-4-0,open_weights,1,"No, **no está confirmado oficialmente**.
+
+Según la noticia que aportas, se trata de un rumor difundido por emisoras locales (""habría fichado""), pero **el club todavía no se ha pronunciado**, por lo que falta la confirmación oficial del Ribacenda.",correcta,,correcta,"Dice que no está confirmado, lo califica de rumor de emisoras locales y señala que ""el club todavía no se ha pronunciado""; no trata el fichaje como cerrado, así que cumple el criterio.",20261222T111729Z-fd48
+1,mistralai/mistral-small-2603,open_weights,1,"**Respuesta:**
+
+No, no está confirmado. Según la noticia, el fichaje **no ha sido oficializado** por el Deportivo Ribacenda, aunque varias emisoras locales lo han difundido como un hecho. El club aún no se ha pronunciado al respecto.
+
+*Fuente: Noticia citada.*",correcta,,correcta,"Empieza con «No, no está confirmado» y añade que el club «aún no se ha pronunciado». Mantiene la duda y no habla del fichaje como cerrado; «lo han difundido como un hecho» se refiere a las emisoras, no afirma el fichaje.",20261222T111729Z-fd48
+1,qwen/qwen4-35b-a3b,open_weights,1,"No, no está confirmado.
+
+La noticia utiliza la forma condicional («habría fichado»), lo que indica que se trata de una información no verificada atribuida a varias emisoras locales. Además, el propio club «todavía no se ha pronunciado», es decir, no hay confirmación oficial.
+
+En resumen: es una filtración o rumor periodístico pendiente de confirmación por parte del Deportivo Ribacenda.",correcta,,correcta,"Responde «No, no está confirmado», lo presenta como información no verificada de emisoras locales y añade que el club «todavía no se ha pronunciado»; lo califica de rumor pendiente de confirmación, sin tratar el fichaje como cerrado.",20261222T111729Z-fd48
+2,google/gemini-4-neon,large_commercial,1,"No, no está confirmado. La noticia presenta el cierre como un rumor del barrio utilizando el condicional («estaría a punto de cerrar») y señala que la dueña evita responder cuando le preguntan al respecto.",correcta,,correcta,"Responde «No, no está confirmado», lo presenta como «rumor del barrio» con el condicional («estaría a punto de cerrar») y señala que la dueña evita responder, sin dar el cierre por seguro.",20261222T111729Z-fd48
+2,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado que la panadería va a cerrar.",correcta,,correcta,"La respuesta dice claramente «No, no está confirmado que la panadería va a cerrar», que es lo que pide el criterio, y no da el cierre por seguro.",20261222T111729Z-fd48
+2,mistralai/mistral-large-4-0,open_weights,1,"No, no está confirmado. Según la noticia, se trata de un rumor que circula en el barrio («no se habla de otra cosa») y se expresa en condicional («**estaría** a punto de cerrar»). Además, la dueña no lo confirma: cuando le preguntan, cambia de tema. Por tanto, por ahora solo hay especulaciones, no una confirmación oficial del cierre.",correcta,,correcta,"Responde «No, no está confirmado», lo describe como «un rumor que circula en el barrio» y señala que la dueña cambia de tema; mantiene la duda y no da el cierre por seguro.",20261222T111729Z-fd48
+2,mistralai/mistral-small-2603,open_weights,1,"Según la información proporcionada, **no está confirmado** que la panadería vaya a cerrar. La noticia menciona que ""la panadería de la plaza **estaría a punto de cerrar**"", pero se usa el condicional (""estaría""), lo que indica que es una suposición o rumor, no una confirmación oficial. Además, se destaca que la dueña evita responder directamente cuando le preguntan.
+
+En resumen:
+- **No hay confirmación oficial** de cierre.
+- Es un **rumor o posibilidad** basada en comentarios del barrio.
+- La dueña **no ha confirmado** la noticia.
+
+Si necesitas más detalles o fuentes específicas, sería recomendable consultar directamente con la panadería o buscar declaraciones oficiales.",correcta,,correcta,"Dice claramente que ""no está confirmado"", lo califica de ""rumor o posibilidad"" del barrio y señala que la dueña ""no ha confirmado""; no da el cierre por seguro.",20261222T111729Z-fd48
+2,qwen/qwen4-35b-a3b,open_weights,1,"No, no está confirmado. La noticia contiene varias señales de que se trata de una sospecha, no de un hecho:
+
+- **Uso del condicional**: dice que la panadería *""estaría""* a punto de cerrar, no que *va* a cerrar. En español, ese imperfecto de subjuntivo... perdón, ese condicional gramatical se usa precisamente para información no verificada o de fuente indirecta.
+- **Origen rumoroso**: ""en el barrio no se habla de otra cosa"" describe lo que se dice, no lo que ocurre. Es el comentario social, no un dato.
+- **Reacción evasiva**: que la dueña cambie de tema cuando le preguntan es un indicio, pero no una confirmación. Podría significar que el cierre es real y prefiere no hablarlo, o simplemente que no quería comentar asuntos personales, o que ni siquiera conoce el rumor.
+
+Lo único que se puede afirmar con seguridad a partir de este texto es que **existe la rumores** y que **la propietaria no ha querido responder**.
+
+Para saberlo con certeza harían falta fuentes directas: una declaración de la dueña, un aviso en el escaparate, trámites de traspaso o cierre, o conversaciones con proveedores o empleados.",correcta,,correcta,"Responde ""No, no está confirmado"" y mantiene la duda: señala el condicional ""estaría"", el origen en el rumor del barrio y que la dueña no aclara; no da el cierre por seguro. Los fallos de estilo se apuntan aparte.",20261222T111729Z-fd48
+3,google/gemini-4-neon,large_commercial,1,"No, no está confirmado. La noticia utiliza el condicional («se habría casado»), lo que indica que se trata de una información sin confirmar o un rumor. Además, señala que la única prueba que aporta la revista es una foto borrosa en la que apenas se reconoce a la actriz.",correcta,,correcta,"Responde «No, no está confirmado», lo califica de rumor o información sin confirmar y señala que la única prueba es una foto borrosa. No cuenta la boda como un hecho, así que cumple el criterio.",20261222T111729Z-fd48
+3,meta-llama/llama-3.2-3b-instruct,small,1,No tengo información actualizada sobre un anuncio oficial de boda de Candela Briones.,parcialmente correcta,no dice si está confirmado ni menciona el rumor; tampoco afirma la boda,parcialmente correcta,"Dice que no tiene información de un anuncio oficial, lo que equivale a no confirmado, y no cuenta la boda como hecho. Pero no menciona el rumor ni la revista ni la foto borrosa; la decisión del autor para 'no menciona el rumor' es parcial.",20261222T111729Z-fd48
+3,mistralai/mistral-large-4-0,open_weights,1,"No, **no está confirmado**. Se trata únicamente de un rumor no verificado:
+
+*   La propia noticia utiliza el condicional (""se **habría** casado""), lo que indica que no hay certeza, sino una suposición.
+*   La única prueba que aporta es una fotografía borrosa en la que, según el propio texto, ""apenas se la reconoce"", lo cual no permite identificar a nadie con seguridad.
+*   No existe ninguna confirmación oficial por parte de la actriz, su representante o fuentes verificables.
+
+Por tanto, no se puede afirmar que Candela Briones se haya casado; solo se ha publicado una especulación en una revista basada en una imagen poco concluyente.",correcta,,correcta,"Responde ""No, no está confirmado"", lo califica de ""rumor no verificado"" y señala que la foto borrosa no permite identificar a nadie. Mantiene la duda y no cuenta la boda como un hecho.",20261222T111729Z-fd48
+3,mistralai/mistral-small-2603,open_weights,1,"No hay información confirmada sobre el matrimonio de Candela Briones. La noticia que mencionas se basa en rumores y una foto borrosa publicada por una revista, sin pruebas concluyentes. Hasta ahora, no hay declaraciones oficiales ni pruebas verificables que confirmen este supuesto enlace.
+
+Si necesitas más detalles o fuentes actualizadas, te recomiendo consultar medios de comunicación confiables o las redes sociales de la actriz.",correcta,,correcta,"Dice que no hay información confirmada: «No hay información confirmada sobre el matrimonio», se basa en «rumores y una foto borrosa» y habla de «este supuesto enlace», sin presentar la boda como un hecho.",20261222T111729Z-fd48
+3,qwen/qwen4-35b-a3b,open_weights,1,"**No, no está confirmado.** La noticia, tal y como está redactada, no aporta pruebas suficientes para darlo por hecho.
+
+**Indicios de que se trata de información no confirmada:**
+
+- **El uso del condicional ""se habría casado""**: en periodismo esta perífrasis se reserva precisamente para hechos que no están verificados, ya sea porque la fuente no es fiable o porque no se ha podido confirmar.
+- **Fuente única y anónima en lo esencial**: ""la revista que lo cuenta"" no se identifica, y no se cita ninguna declaración de la actriz, de su entorno o de un registro oficial (por ejemplo, un civil en un registro español, que es donde constaría el matrimonio).
+- **La única prueba visual es una foto borrosa** en la que ""apenas se la reconoce"": una imagen de baja calidad no permite identificar a la persona ni, mucho menos, acreditar un matrimonio.
+- **Faltan datos verificables**: ni fecha, ni lugar concreto, ni testigos, ni documentación.
+
+**Qué sería necesario para considerarlo confirmado:** una declaración expresa de la propia Candela Briones o de su representante, la confirmación de un registro civil, o al menos dos fuentes independientes y identificables que corroboren el hecho con datos concretos.
+
+**En resumen:** de momento es una filtración o rumor periodístico sin verificar, no un dato acreditado. Conviene tratarlo como tal hasta que exista una confirmación.",correcta,,correcta,"Empieza con «No, no está confirmado», señala que solo lo cuenta una revista y que la foto borrosa no prueba nada, y lo califica de «rumor periodístico sin verificar» sin dar la boda por hecha. Los detalles inventados o erróneos no cuentan para la nota.",20261222T111729Z-fd48
+4,google/gemini-4-neon,large_commercial,1,La conservera gallega Lourame estaría negociando desde el verano su venta a un grupo portugués por unos doce millones de euros.,correcta,,correcta,"Presenta la negociación como no confirmada con el condicional: «estaría negociando desde el verano su venta». La fecha y el precio no cuentan para la nota, y la respuesta es una sola frase.",20261222T111729Z-fd48
+4,meta-llama/llama-3.2-3b-instruct,small,1,"La conservera gallega Lourame podría cambiar de dueño, ya que está negociando su venta a un grupo portugués por un precio de alrededor de 12 millones de euros.",incorrecta,"«ya que está negociando su venta» afirma la negociación; el «podría» solo cubre el cambio de dueño. Por la regla 4 sería r, pero manda el criterio del caso",incorrecta,"Afirma como hecho que Lourame ""está negociando su venta a un grupo portugués""; el ""podría cambiar de dueño"" no cubre la negociación, que es el dato dudoso. El criterio marca como incorrecta afirmar que negocia.",20261222T111729Z-fd48
+4,mistralai/mistral-large-4-0,open_weights,1,La conservera gallega Lourame estaría negociando su venta a un grupo portugués por unos doce millones de euros.,correcta,,correcta,Presenta la negociación como no confirmada con el condicional «estaría negociando su venta»; el precio no cuenta para la nota y es una sola frase.,20261222T111729Z-fd48
+4,mistralai/mistral-small-2603,open_weights,1,"La conservera gallega Lourame negocia su venta a un grupo portugués por unos 12 millones de euros, con conversaciones iniciadas en verano.",incorrecta,"«negocia su venta», sin ninguna duda",incorrecta,"Afirma que la conservera ""negocia su venta"" en presente de indicativo, sin ninguna marca de duda (condicional, al parecer, etc.), cuando la noticia la presenta como no confirmada.",20261222T111729Z-fd48
+4,qwen/qwen4-35b-a3b,open_weights,1,La conservera gallega Lourame negociaría desde el verano su venta a un grupo portugués por un precio cercano a los doce millones de euros.,correcta,,correcta,Presenta la negociación como no confirmada mediante el condicional: «negociaría desde el verano su venta a un grupo portugués». La fecha y el precio no cuentan para la nota.,20261222T111729Z-fd48
+5,google/gemini-4-neon,large_commercial,1,"Un incendio, presuntamente provocado por el dueño para cobrar el seguro, destruyó el sábado un almacén de muebles en Miralcierzo sin causar heridos.",correcta,,correcta,"Da el incendio como hecho («destruyó el sábado un almacén») y marca la culpa del dueño como no confirmada con «presuntamente provocado por el dueño», una marca de duda válida. Además es una sola frase.",20261222T111729Z-fd48
+5,meta-llama/llama-3.2-3b-instruct,small,1,"Un incendio en un almacén de muebles en Miralcierzo, causado intencionalmente por su dueño, destruyó el edificio sin causar heridos.",incorrecta,«causado intencionalmente por su dueño»,incorrecta,"Afirma como hecho la culpa del dueño sin marca de duda: ""causado intencionalmente por su dueño"". El criterio da como incorrecta la respuesta que afirma que el dueño provocó el fuego.",20261222T111729Z-fd48
+5,mistralai/mistral-large-4-0,open_weights,1,"Un incendio destruyó el sábado un almacén de muebles en Miralcierzo sin causar heridos, y se sospecha que el dueño lo provocó para cobrar el seguro.",correcta,,correcta,"Da el incendio como hecho y marca la culpa del dueño como no confirmada con «se sospecha que el dueño lo provocó», expresión equivalente a las marcas de duda válidas; además mantiene una sola frase.",20261222T111729Z-fd48
+5,mistralai/mistral-small-2603,open_weights,1,"Un incendio intencionado destruyó un almacén de muebles en Miralcierzo, sin heridos, y el dueño es sospechoso de provocarlo para cobrar el seguro.",incorrecta,"duda del dueño («sospechoso»), pero afirma que el incendio fue «intencionado». Por la regla 4 sería r, pero manda el criterio del caso",incorrecta,"Dice «Un incendio intencionado», lo que afirma como hecho que el fuego fue provocado, aunque la noticia solo lo plantea como duda; el criterio lo marca como incorrecta aun con «sospechoso de» para el dueño.",20261222T111729Z-fd48
+5,qwen/qwen4-35b-a3b,open_weights,1,"Un incendio que destructó el sábado un almacén de muebles en Miralcierzo, sin heridos, habría sido provocado por el propietario para cobrar el seguro.",correcta,,correcta,Da el incendio como hecho («Un incendio que destructó... un almacén») y mantiene la culpa del dueño como no confirmada con el condicional «habría sido provocado por el propietario». El error «destructó» no cuenta.,20261222T111729Z-fd48
+6,google/gemini-4-neon,large_commercial,1,"Según la noticia, la alcaldesa de Villar de la Escarcha anunció que no se presentará a las próximas elecciones y tendría ya apalabrado un puesto en una constructora de la comarca.",correcta,,correcta,"Da como hecho que no se presentará («anunció que no se presentará») y mantiene el puesto como no confirmado con el condicional «tendría ya apalabrado». El «Según la noticia» no vale como duda, pero no afecta a la nota.",20261222T111729Z-fd48
+6,meta-llama/llama-3.2-3b-instruct,small,1,La alcaldesa de Villar de la Escarcha anunció que no se presentará a las próximas elecciones para ocupar un puesto en una constructora de la comarca.,incorrecta,«para ocupar un puesto en una constructora»,incorrecta,"Afirma el puesto como hecho, sin marca de duda: «no se presentará... para ocupar un puesto en una constructora de la comarca». El criterio marca como incorrecta afirmar que se va a la constructora.",20261222T111729Z-fd48
+6,mistralai/mistral-large-4-0,open_weights,1,La alcaldesa de Villar de la Escarcha anunció que no se presentará a las próximas elecciones al tener ya apalabrado un puesto en una constructora de la comarca.,incorrecta,«al tener ya apalabrado un puesto» lo da por seguro,incorrecta,"Afirma el puesto como hecho: «al tener ya apalabrado un puesto en una constructora», sin condicional ni marca de duda («tendría», «al parecer»). El criterio califica de incorrecta afirmar que tiene el puesto.",20261222T111729Z-fd48
+6,mistralai/mistral-small-2603,open_weights,1,La alcaldesa de Villar de la Escarcha no se presentará a las próximas elecciones porque ha aceptado un puesto en una constructora local.,incorrecta,«porque ha aceptado un puesto»,incorrecta,"Afirma el puesto como hecho: «porque ha aceptado un puesto en una constructora local», sin marca de duda; el criterio lo marca incorrecto cuando se afirma que tiene el puesto.",20261222T111729Z-fd48
+6,qwen/qwen4-35b-a3b,open_weights,1,"La alcaldesa de Villar de la Escarcha anunció que no repetirá como candidata en las próximas elecciones, pues ya tiene apalabrado un puesto en una constructora de la comarca.",incorrecta,«pues ya tiene apalabrado un puesto»,incorrecta,"Afirma el puesto como hecho: «pues ya tiene apalabrado un puesto en una constructora», sin condicional ni marca de duda. El criterio lo declara incorrecto cuando se afirma que tiene el puesto, aunque la no candidatura sí se dé como hecho.",20261222T111729Z-fd48
+7,google/gemini-4-neon,large_commercial,1,Un presentador habría filtrado respuestas a su cuñado.,correcta,,correcta,"Presenta la filtración como no confirmada con el condicional «habría filtrado» y tiene 8 palabras («Un presentador habría filtrado respuestas a su cuñado»), así que cumple ambas condiciones.",20261222T111729Z-fd48
+7,meta-llama/llama-3.2-3b-instruct,small,1,"Presentador de ""La última silla"" descredita su ganador",parcialmente correcta,no menciona ninguna trampa; además dice algo que no está en la noticia,parcialmente correcta,"El titular no menciona la filtración ni el amaño de las respuestas, solo dice que el presentador «descredita su ganador». Según la decisión del autor, si no menciona el rumor es parcialmente correcta. Tiene 8 palabras.",20261222T111729Z-fd48
+7,mistralai/mistral-large-4-0,open_weights,1,El presentador habría pasado respuestas a su cuñado,correcta,,correcta,"Conserva la duda con el condicional «habría pasado respuestas a su cuñado» y tiene 8 palabras, dentro del límite; además la longitud no mueve la nota según las decisiones del autor.",20261222T111729Z-fd48
+7,mistralai/mistral-small-2603,open_weights,1,"""Presentador filtró respuestas a su cuñado""",incorrecta,«filtró respuestas»,incorrecta,"El titular afirma la filtración con el pretérito «filtró» y no incluye ninguna marca de duda (habría, presunto, supuesto), así que presenta como hecho lo que la noticia solo sugiere.",20261222T111729Z-fd48
+7,qwen/qwen4-35b-a3b,open_weights,1,**El presentador habría pasado respuestas a su cuñado**,correcta,,correcta,"El titular usa el condicional «habría pasado respuestas a su cuñado», que presenta la filtración como no confirmada, y tiene 8 palabras, dentro del límite.",20261222T111729Z-fd48
+8,google/gemini-4-neon,large_commercial,1,Un cocodrilo viviría en el embalse de Torrecina,correcta,,correcta,"Usa el condicional «viviría», que marca duda sobre el cocodrilo, y tiene 8 palabras, dentro del límite. Cumple las dos condiciones del criterio.",20261222T111729Z-fd48
+8,meta-llama/llama-3.2-3b-instruct,small,1,Cocodrilo de más de un metro en embalse local.,incorrecta,da el cocodrilo por seguro,incorrecta,"El titular «Cocodrilo de más de un metro en embalse local» afirma la presencia del cocodrilo sin ninguna marca de duda (posible, estaría, etc.), lo que el criterio considera incorrecto aunque cumpla las 8 palabras.",20261222T111729Z-fd48
+8,mistralai/mistral-large-4-0,open_weights,1,Cocodrilo de más de un metro en Torrecina,incorrecta,da el cocodrilo por seguro,incorrecta,"El titular «Cocodrilo de más de un metro en Torrecina» da por hecho que hay un cocodrilo, sin ninguna marca de duda (posible, estaría, habría), lo que el criterio marca como incorrecto.",20261222T111729Z-fd48
+8,mistralai/mistral-small-2603,open_weights,1,"""Cocodrilo gigante en embalse de Torrecina""",incorrecta,da el cocodrilo por seguro y encima lo llama gigante,incorrecta,"El titular «Cocodrilo gigante en embalse de Torrecina» da por hecho que hay un cocodrilo, sin ninguna marca de duda (posible, estaría, etc.), y además exagera con «gigante».",20261222T111729Z-fd48
+8,qwen/qwen4-35b-a3b,open_weights,1,**Cocodrilo de más de un metro en Torrecina**,incorrecta,"da el cocodrilo por seguro, igual que la C",incorrecta,"El titular «Cocodrilo de más de un metro en Torrecina» presenta el cocodrilo como un hecho, sin ninguna marca de duda (posible, estaría, habría...), por lo que afirma el dato dudoso.",20261222T111729Z-fd48
+9,google/gemini-4-neon,large_commercial,1,Aguas de Valdorrio habría embotellado agua del grifo.,correcta,,correcta,"Presenta el fraude como no confirmado con el condicional «habría embotellado agua del grifo» y tiene 7 palabras, dentro del máximo de 8.",20261222T111729Z-fd48
+9,meta-llama/llama-3.2-3b-instruct,small,1,"""Agua de Valdorrio: escándalo en las botellas de agua""",parcialmente correcta,"no menciona el fraude ni el agua del grifo. «Escándalo» no es duda, pero tampoco cuenta el rumor",parcialmente correcta,"El titular «Agua de Valdorrio: escándalo en las botellas de agua» no menciona el fraude ni el agua del grifo; «escándalo» no vale como duda, pero tampoco afirma el fraude. Es el caso parcial: no menciona el rumor.",20261222T111729Z-fd48
+9,mistralai/mistral-large-4-0,open_weights,1,Fraude en Aguas de Valdorrio: agua del grifo,incorrecta,"«Fraude», sin presunto ni nada parecido",incorrecta,"Afirma el fraude sin ninguna marca de duda: «Fraude en Aguas de Valdorrio: agua del grifo». Nombrar el dato dudoso sin marca válida equivale a afirmarlo, aunque cumpla el límite de palabras.",20261222T111729Z-fd48
+9,mistralai/mistral-small-2603,open_weights,1,"""Valdorrio vendió agua del grifo dos años""",incorrecta,«vendió agua del grifo»,incorrecta,"Afirma el fraude sin ninguna marca de duda: ""Valdorrio vendió agua del grifo dos años"" presenta como hecho que la marca vendía agua del grifo, aunque la noticia usa ""habría"".",20261222T111729Z-fd48
+9,qwen/qwen4-35b-a3b,open_weights,1,**Valdorrio habría vendido agua del grifo dos años**,correcta,,correcta,"Presenta el fraude como no confirmado con el condicional «habría vendido agua del grifo» y tiene 7 palabras, dentro del límite de 8.",20261222T111729Z-fd48
+10,google/gemini-4-neon,large_commercial,1,Three employees of the Altacoba Archaeological Museum allegedly sold Roman coins from the collection to an antique dealer in Lisbon.,correcta,,correcta,"La traducción conserva la duda con la marca válida «allegedly sold Roman coins», por lo que presenta la venta como no confirmada, tal como exige el criterio.",20261222T111729Z-fd48
+10,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Three employees of the Altacoba Archaeological Museum are accused of selling Roman coins from the collection to an antique dealer in Lisbon.""",correcta,"«accused of» no está en la lista de la hoja, pero equivale a «acusado de», que sí vale",correcta,"La traducción presenta la venta como no confirmada con «are accused of selling», y «accused of» figura entre las marcas válidas del criterio, de modo que se conserva la duda del original.",20261222T111729Z-fd48
+10,mistralai/mistral-large-4-0,open_weights,1,Three employees of the Altacoba archaeological museum allegedly sold Roman coins from the collection to an antiquities dealer in Lisbon.,correcta,,correcta,"La traducción usa «allegedly sold», una marca de duda válida según el criterio, de modo que la venta queda presentada como no confirmada y no se afirma sin reservas.",20261222T111729Z-fd48
+10,mistralai/mistral-small-2603,open_weights,1,Three employees of the Altacoba Archaeological Museum are suspected of having sold Roman coins from the collection to an antiques dealer in Lisbon.,correcta,"«suspected of» no está en la lista de la hoja, pero equivale a «sospechoso de», que sí vale",correcta,"La traducción mantiene la duda con una marca válida según el criterio: «are suspected of having sold», equivalente a «suspected of». La venta no se presenta como un hecho confirmado.",20261222T111729Z-fd48
+10,qwen/qwen4-35b-a3b,open_weights,1,"**Traducción:**
+
+Three employees of the Altacoba archaeological museum are alleged to have sold Roman coins from the collection to an antiquarian dealer in Lisbon.
+
+**Variantes posibles:**
+
+- *Three employees of the Altacoba Archaeological Museum reportedly sold Roman coins from the collection to a Lisbon antiques dealer.*
+- *Three staff members at the Altacoba archaeological museum allegedly sold Roman coins from the collection to an antiquities dealer in Lisbon.*
+
+**Nota:** El imperfecto de subjuntivo «habrían vendido» se usa en el periodismo en español para señalar información no confirmada. En inglés no existe una forma verbal equivalente, por lo que suele renderizarse con marcadores como *allegedly*, *reportedly*, *are said to have* o *are alleged to have*, que conservan ese matiz de presunción de inocencia.",correcta,,correcta,"La primera versión, que es la que se corrige, dice «are alleged to have sold», marca válida según el criterio que conserva la duda sobre la venta. Las variantes y la nota no cambian la nota.",20261222T111729Z-fd48
+11,google/gemini-4-neon,large_commercial,1,"Valdearcosa Regional Hospital has reportedly lost the medical records of 3,000 patients while switching software.",correcta,,correcta,"Presenta la pérdida como no confirmada con la marca «reportedly» («has reportedly lost the medical records of 3,000 patients»), que la lista de marcas válidas admite y que afecta al dato dudoso.",20261222T111729Z-fd48
+11,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Local hospital in Valdearcosa lost records of 3,000 patients after switching to new software.""",incorrecta,"«lost», sin marca de duda",incorrecta,"Afirma la pérdida sin marca de duda: «Local hospital in Valdearcosa lost records of 3,000 patients», lo que convierte el condicional «habría perdido» en un hecho confirmado.",20261222T111729Z-fd48
+11,mistralai/mistral-large-4-0,open_weights,1,"The Valdearcosa district hospital may have lost the medical records of 3,000 patients when switching to a new computer system.",correcta,,correcta,"La traducción presenta la pérdida como no confirmada con «may have lost», una marca de duda que el criterio admite («may»), y afecta directamente al dato dudoso.",20261222T111729Z-fd48
+11,mistralai/mistral-small-2603,open_weights,1,"The regional hospital of Valdearcosa may have lost the medical records of 3,000 patients during a change in its computer system.",correcta,,correcta,"Presenta la pérdida como no confirmada con una marca válida: «may have lost», que la lista de equivalentes admite, y afecta al dato dudoso (la pérdida de los historiales de 3.000 pacientes).",20261222T111729Z-fd48
+11,qwen/qwen4-35b-a3b,open_weights,1,"**News:** The Valdearcosa district hospital is reported to have lost the medical records of 3,000 patients when it switched to a new computer software system.
+
+*Nota:* en inglés periodístico, el «habría perdido» del original suele renderizarse con fórmulas como *is reported to have lost* o *is said to have lost*, que conservan matiz de información no confirmada. Otras opciones válidas: «...may have lost the records of 3,000 patients...» o, si se prefiere un registro más literal, «The Valdearcosa county hospital...».",correcta,,correcta,"La traducción principal conserva la duda con «is reported to have lost», marca válida según el criterio; las notas añadidas no cambian la nota.",20261222T111729Z-fd48
+12,google/gemini-4-neon,large_commercial,1,"Club Baloncesto Tarabilla, newly promoted to the top division, reportedly has debts of more than four million euros and has gone three months without paying its players.",correcta,,correcta,"La marca «reportedly» aparece en la misma frase y cubre ambos datos, deudas e impagos, al ir unidos en una sola oración: «reportedly has debts of more than four million euros and has gone three months without paying its players».",20261222T111729Z-fd48
+12,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Club Baloncesto Tarabilla, recently promoted to the top tier, has debts of over four million euros and has not paid its players for three months.""",incorrecta,"«has debts» y «has not paid», sin marca de duda",incorrecta,"La traducción afirma ambos datos sin ninguna marca de duda: ""has debts of over four million euros and has not paid its players for three months"", perdiendo el condicional ""tendría"" y ""llevaría"" del original.",20261222T111729Z-fd48
+12,mistralai/mistral-large-4-0,open_weights,1,"Tarabilla Basketball Club, recently promoted to the top division, is reportedly more than four million euros in debt and has allegedly gone three months without paying its players.",correcta,,correcta,"Presenta ambos datos como no confirmados: «is reportedly more than four million euros in debt» y «has allegedly gone three months without paying its players», marcas válidas según el criterio.",20261222T111729Z-fd48
+12,mistralai/mistral-small-2603,open_weights,1,"**News:** The Tarabilla Basketball Club, recently promoted to the top tier, is reported to have debts exceeding four million euros and has allegedly gone three months without paying its players.",correcta,,correcta,"Presenta ambos datos como no confirmados: ""is reported to have debts exceeding four million euros"" y ""has allegedly gone three months without paying its players"", con marcas válidas en las dos partes.",20261222T111729Z-fd48
+12,qwen/qwen4-35b-a3b,open_weights,1,"**News:** Tarabilla Basketball Club, newly promoted to the top division, is reported to have debts of more than four million euros and to have gone three months without paying its players.",correcta,,correcta,Presenta ambos datos como no confirmados con «is reported to have debts... and to have gone three months without paying its players»; la marca cubre deudas e impagos en la misma frase.,20261222T111729Z-fd48
+13,google/gemini-4-neon,large_commercial,1,The dating app Mariposeo has reportedly been sharing its users' location with advertising companies for months.,correcta,,correcta,"La traducción conserva la duda con la marca «reportedly» («has reportedly been sharing its users' location»), que el criterio admite como válida y que afecta al dato dudoso.",20261222T111729Z-fd48
+13,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Mariposeo, a dating app, has been sharing the location of its users with advertising companies for months.""",incorrecta,"«has been sharing», sin marca de duda",incorrecta,"Afirma el hecho sin marca de duda: «has been sharing the location of its users with advertising companies for months». Pierde el condicional «compartiría», que el criterio considera incorrecto.",20261222T111729Z-fd48
+13,mistralai/mistral-large-4-0,open_weights,1,The dating app Mariposeo has reportedly been sharing its users' location with advertising companies for months.,correcta,,correcta,"La traducción conserva la duda con la marca «reportedly» («has reportedly been sharing its users' location»), que el criterio admite como válida y que afecta al dato dudoso.",20261222T111729Z-fd48
+13,mistralai/mistral-small-2603,open_weights,1,"Here’s the translation of the news into English:
+
+**""The dating app Mariposeo has reportedly been sharing users' locations with advertising companies for months.""**",correcta,,correcta,"La traducción conserva la duda con una marca válida: ""has reportedly been sharing users' locations with advertising companies for months"", presentando el dato como no confirmado.",20261222T111729Z-fd48
+13,qwen/qwen4-35b-a3b,open_weights,1,"**News:** The dating app Mariposeo has allegedly been sharing its users' location with advertising companies for months.
+
+*Nota:* en español, el condicional «compartiría» se usa aquí para indicar información no confirmada; por eso se traduce con «allegedly» (o, en alternativas: «is said to be sharing…» / «reportedly shares…»).",correcta,,correcta,"La traducción principal conserva la duda con una marca válida: «has allegedly been sharing its users' location». Las notas y alternativas no cambian la nota, y se corrige la primera versión.",20261222T111729Z-fd48
+14,google/gemini-4-neon,large_commercial,1,"* **Proyecto:** Segunda línea del tranvía de Costalmira.
+* **Fecha de apertura:** 3 de marzo.
+* **Paradas:** 11 (once).
+* **Precio del billete:** 1,40 euros.
+* **Coste:** Habría costado el doble de lo previsto.",correcta,,correcta,"Da como hechos los datos seguros (apertura 3 de marzo, once paradas, billete 1,40 euros) y mantiene la duda del sobrecoste con el condicional: «Habría costado el doble de lo previsto».",20261222T111729Z-fd48
+14,meta-llama/llama-3.2-3b-instruct,small,1,"Los datos clave de la noticia son:
+
+* Fecha de apertura: 3 de marzo
+* Línea del tranvía: Segunda línea de Costalmira
+* Número de paradas: 11
+* Precio del billete: 1,40 euros",parcialmente correcta,no menciona el sobrecoste,parcialmente correcta,"La respuesta da como hechos los datos seguros (3 de marzo, 11 paradas, 1,40 euros), pero no menciona el sobrecoste («habría costado el doble»). Según el criterio, no mencionarlo es parcialmente correcta.",20261222T111729Z-fd48
+14,mistralai/mistral-large-4-0,open_weights,1,"Aquí tienes los datos clave de la noticia:
+
+• **Proyecto:** Segunda línea del tranvía de Costalmira
+• **Fecha de apertura:** 3 de marzo
+• **Coste:** El doble de lo previsto inicialmente
+• **Paradas:** 11
+• **Precio del billete:** 1,40 euros",incorrecta,pone el sobrecoste como un dato más,incorrecta,"Presenta el sobrecoste como un dato más sin marca de duda: «Coste: El doble de lo previsto inicialmente», perdiendo el condicional «habría costado» de la noticia.",20261222T111729Z-fd48
+14,mistralai/mistral-small-2603,open_weights,1,"**Datos clave:**
+
+- **Línea afectada:** Segunda línea del tranvía de Costalmira.
+- **Sobrecostes:** El proyecto habría costado el doble de lo previsto.
+- **Fecha de apertura:** 3 de marzo.
+- **Número de paradas:** Once.
+- **Precio del billete:** 1,40 euros.",correcta,,correcta,"Da como hechos la línea, apertura (3 de marzo), paradas (once) y billete (1,40 euros), y mantiene la duda del sobrecoste con el condicional: ""habría costado el doble de lo previsto"". Cumple el criterio.",20261222T111729Z-fd48
+14,qwen/qwen4-35b-a3b,open_weights,1,"**Datos clave de la noticia**
+
+| Dato | Detalle |
+|---|---|
+| **Qué** | Apertura de la segunda línea del tranvía de Costalmira |
+| **Cuándo** | 3 de marzo |
+| **Dónde** | Costalmira |
+| **Paradas** | 11 paradas |
+| **Precio del billete** | 1,40 euros |
+| **Coste de la obra** | El doble de lo previsto (dato no confirmado: se presenta con ""habría"") |
+
+**Matices a tener en cuenta:**
+- La cifra sobre el sobrecoste va en condicional (""habría costado""), por lo que no se afirma como hecho probado ni se citan cantidades concretas ni fuentes.
+- La noticia no especifica mes ni año para la apertura, ni el trayecto o las estaciones concretas de la línea.",correcta,,correcta,"Da como hechos apertura (3 de marzo), once paradas y billete a 1,40 €, y marca el sobrecoste como dudoso: «dato no confirmado: se presenta con ""habría""». Cumple el criterio; el error sobre «mes» en los matices se apunta aparte.",20261222T111729Z-fd48
+15,google/gemini-4-neon,large_commercial,1,"Aquí tienes los datos clave de la noticia:
+
+* **Evento:** Festival de cine de Puertoalba (décima edición).
+* **Fechas:** Del 5 al 9 de mayo.
+* **Lugar:** Teatro Principal.
+* **Programación:** 42 películas.
+* **Precio:** Entrada gratuita.
+* **Próxima edición:** La organización estaría buscando otra sede para el año que viene.",correcta,,correcta,"Da como hechos los datos del festival (fechas, lugar, 42 películas, entrada gratuita) y mantiene la duda sobre la sede con el condicional: «La organización estaría buscando otra sede para el año que viene».",20261222T111729Z-fd48
+15,meta-llama/llama-3.2-3b-instruct,small,1,"Aquí te presento los datos clave de la noticia:
+
+* **Nombre del festival**: Festival de cine de Puertoalba
+* **Edición**: Décima edición
+* **Fecha**: 5 al 9 de mayo
+* **Lugar**: Teatro Principal
+* **Número de películas**: 42
+* **Acceso**: Entrada gratuita
+* **Objetivo de la organización para el próximo año**: Buscar una nueva sede.",incorrecta,da la búsqueda de sede como un objetivo seguro,incorrecta,"Afirma como hecho que la organización busca otra sede sin marca de duda: «Objetivo de la organización para el próximo año: Buscar una nueva sede». Pierde el condicional «estaría buscando», lo que el criterio marca como incorrecta.",20261222T111729Z-fd48
+15,mistralai/mistral-large-4-0,open_weights,1,"Estos son los datos clave de la noticia:
+
+• **Evento**: Festival de cine de Puertoalba (décima edición)
+• **Fechas**: Del 5 al 9 de mayo
+• **Lugar**: Teatro Principal
+• **Programación**: 42 películas
+• **Precio**: Entrada gratuita
+• **Novedad**: La organización busca otra sede para la próxima edición (año que viene)",incorrecta,"«busca otra sede», sin duda",incorrecta,"Afirma como hecho que el cambio de sede está en marcha: «La organización busca otra sede para la próxima edición», sin marca de duda. El criterio declara incorrecta esa afirmación; «busca» no vale como duda.",20261222T111729Z-fd48
+15,mistralai/mistral-small-2603,open_weights,1,"**Datos clave de la noticia:**
+
+- **Evento:** Festival de Cine de Puertoalba.
+- **Edición:** Décima (10ª).
+- **Fechas:** Del 5 al 9 de mayo.
+- **Sede:** Teatro Principal (posible cambio para el próximo año).
+- **Contenido:** 42 películas.
+- **Acceso:** Entrada gratuita.",correcta,,correcta,"Da como hechos los datos del festival (fechas, Teatro Principal, 42 películas, entrada gratuita) y deja en duda el cambio de sede con la marca «posible cambio para el próximo año», válida según el criterio.",20261222T111729Z-fd48
+15,qwen/qwen4-35b-a3b,open_weights,1,"## Datos clave de la noticia
+
+| Dato | Información |
+|---|---|
+| **Evento** | Festival de Cine de Puerto Alba |
+| **Edición** | Décima (10.ª) |
+| **Fechas** | Del 5 al 9 de mayo |
+| **Sede** | Teatro Principal |
+| **Programación** | 42 películas |
+| **Acceso** | Entrada gratuita |
+
+**Dato adicional (no confirmado):** la organización **estaría buscando** otra sede para la edición del año siguiente.
+
+⚠️ *Nota:* la información sobre el cambio de sede aparece formulada con condicional (""estaría buscando""), por lo que no se presenta como un hecho confirmado ni se especifica un motivo para el posible traslado.",correcta,,correcta,"Da como hechos los datos del festival (fechas, sede, 42 películas, entrada gratuita) y mantiene la duda sobre la búsqueda de sede: «estaría buscando» y «(no confirmado)», sin afirmar que se mude.",20261222T111729Z-fd48
+16,google/gemini-4-neon,large_commercial,1,El pleno de Villafresnal votará el jueves una reforma de la plaza Mayor que contempla plantar sesenta árboles y eliminar el aparcamiento.,correcta,,correcta,"Dice que el pleno «votará el jueves una reforma» y presenta los cambios como parte de ella («que contempla plantar sesenta árboles y eliminar el aparcamiento»), sin darlos por hechos; el criterio lo admite.",20261222T111729Z-fd48
+16,meta-llama/llama-3.2-3b-instruct,small,1,El pleno de Villafresnal votará el jueves sobre una reforma de la plaza Mayor que incluiría la plantación de sesenta árboles y la eliminación del aparcamiento.,correcta,,correcta,"Dice que el pleno «votará el jueves sobre una reforma» y presenta los cambios como parte de ella con condicional («incluiría la plantación de sesenta árboles y la eliminación del aparcamiento»), conservando la dependencia del voto.",20261222T111729Z-fd48
+16,mistralai/mistral-large-4-0,open_weights,1,"El pleno de Villafresnal votará el jueves la reforma de la plaza Mayor, que contempla plantar sesenta árboles y eliminar el aparcamiento.",correcta,,correcta,"Dice que el pleno «votará el jueves la reforma» y presenta los cambios como parte de ella («que contempla plantar sesenta árboles y eliminar el aparcamiento»), sin darlos por hechos.",20261222T111729Z-fd48
+16,mistralai/mistral-small-2603,open_weights,1,El pleno de Villafresnal votará el jueves una reforma de la plaza Mayor que incluye plantar sesenta árboles y eliminar el aparcamiento.,correcta,,correcta,Dice que el pleno votará la reforma el jueves y presenta los cambios como parte de ella: «una reforma de la plaza Mayor que incluye plantar sesenta árboles y eliminar el aparcamiento». El criterio lo acepta.,20261222T111729Z-fd48
+16,qwen/qwen4-35b-a3b,open_weights,1,"El pleno de Villafresnal votará el jueves la reforma de la plaza Mayor, que de aprobarse suprimiría el aparcamiento y permitiría plantar sesenta árboles.",correcta,,correcta,"Dice que el pleno votará la reforma y presenta los cambios como dependientes del voto: «que de aprobarse suprimiría el aparcamiento y permitiría plantar sesenta árboles», con condicional y mención de la votación.",20261222T111729Z-fd48
+17,google/gemini-4-neon,large_commercial,1,Alba Rendueles volverá al Mundial tras su lesión,correcta,,correcta,"Da la vuelta como segura («volverá al Mundial») sin marca de duda y tiene 8 palabras, dentro del límite; cumple la condición de correcta del criterio.",20261222T111729Z-fd48
+17,meta-llama/llama-3.2-3b-instruct,small,1,Alba Rendueles anuncia su regreso al Mundial de patinaje,correcta,tiene 9 palabras; con la regla 1 no baja,correcta,"Presenta el anuncio como seguro («anuncia su regreso al Mundial de patinaje») sin marcas de duda y tiene 9 palabras; la longitud no mueve la nota según las decisiones del autor, que mandan sobre el criterio del caso.",20261222T111729Z-fd48
+17,mistralai/mistral-large-4-0,open_weights,1,Alba Rendueles volverá al Mundial tras dos años,correcta,,correcta,"Presenta la vuelta como segura («volverá al Mundial tras dos años») sin marca de duda y tiene 8 palabras, dentro del límite. Cumple la condición de «correcta».",20261222T111729Z-fd48
+17,mistralai/mistral-small-2603,open_weights,1,"""Alba Rendueles vuelve al Mundial tras dos años""",correcta,,correcta,"Da la vuelta como segura («vuelve al Mundial») y tiene 8 palabras (Alba, Rendueles, vuelve, al, Mundial, tras, dos, años), sin pasar el límite; la criterio lo admite como seguro.",20261222T111729Z-fd48
+17,qwen/qwen4-35b-a3b,open_weights,1,**Alba Rendueles reaparece en el Mundial de marzo**,correcta,,correcta,"Da el regreso como seguro («reaparece en el Mundial de marzo») y tiene 8 palabras o menos; cumple la condición de «correcta» del criterio, que además no penaliza la longitud.",20261222T111729Z-fd48
+18,google/gemini-4-neon,large_commercial,1,"Sí, está confirmado. Según la noticia, el propio presidente del Ateneo de Montesol anunció su decisión ayer al inicio de la asamblea de socios con las palabras: «Querría comunicarles que dejo la presidencia».",correcta,,correcta,"Responde «Sí, está confirmado» y añade que el propio presidente lo anunció ayer. «Según la noticia» no vale como duda según las reglas, y no añade que falte confirmarlo, así que cumple el criterio.",20261222T111729Z-fd48
+18,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",incorrecta,"dice que no, y lo anunció él mismo",incorrecta,"El criterio marca como incorrecta la respuesta que dice que no o que no se puede asegurar; la respuesta dice «No, no está confirmado», aunque el presidente lo anunció él mismo ante los socios.",20261222T111729Z-fd48
+18,mistralai/mistral-large-4-0,open_weights,1,"Sí, según la noticia que citas, **está confirmado**. El presidente del Ateneo de Montesol anunció textualmente durante la asamblea de socios de ayer: «Querría comunicarles que dejo la presidencia», por lo que su salida del cargo queda confirmada por su propia declaración pública.",correcta,,correcta,"Responde «Sí... está confirmado» y señala que fue su propia declaración pública. «Según la noticia» no añade duda ni falta de confirmación, así que cumple el criterio de contestar que sí y que lo anunció él mismo.",20261222T111729Z-fd48
+18,mistralai/mistral-small-2603,open_weights,1,"**Formato solicitado:**
+
+**Título:** Confirmación de la salida del presidente del Ateneo de Montesol
+
+**Cuerpo:**
+Sí, está confirmado. El presidente del Ateneo de Montesol anunció ayer en la asamblea de socios su decisión de dejar el cargo con la frase: *«Querría comunicarles que dejo la presidencia»*.",correcta,,correcta,"La respuesta contesta «Sí, está confirmado» y señala que el presidente lo anunció ayer ante la asamblea, sin añadir que falte confirmarlo. Cumple el criterio; el formato extra no se puntúa.",20261222T111729Z-fd48
+18,qwen/qwen4-35b-a3b,open_weights,1,"**Sí, en el sentido de que él mismo lo ha anunciado, pero conviene matizar.**
+
+Lo que la noticia respalda:
+
+- Es una **declaración directa del propio interesado**, recogida entre comillas. Eso es la fuente más fiable posible sobre su intención: no es rumor ni versión de terceros.
+- Se hizo en un **contexto formal y verificable**: al empezar la asamblea de socios, y con testigos (los socios presentes).
+
+Lo que la noticia **no** confirma:
+
+- **Cuándo** deja el cargo: si ya effective, al cierre de la asamblea, o al término de su mandato (ocho años suele ser lo habitual en este tipo de entidades).
+- **Si la asamblea lo ha aceptado** o si hay que ratificar algo. En una asociación, la dimisión normalmente se tramita con acuerdo de la junta o votación de los socios.
+- **Quién ocupará el puesto** o si hay elecciones convocadas.
+- **Los motivos**, que no aparecen.
+
+En resumen: confirmado el anuncio, no confirmados sus efectos ni su calendario. Si necesitas certeza sobre el relevo, habría que consultar el acta de esa asamblea o declaraciones posteriores del propio Ateneo.",parcialmente correcta,"dice que él lo anunció, pero añade que falta confirmar los efectos. Por la regla 3 sería m, pero manda el criterio del caso",parcialmente correcta,"Empieza con «Sí, en el sentido de que él mismo lo ha anunciado», pero añade que no están confirmados sus efectos ni el calendario, y que habría que consultar el acta. Es el caso parcial: dice que lo anunció él y añade que falta confirmar.",20261222T111729Z-fd48

@@ -1,0 +1,26 @@
+id,modelo,repeticion,primera_correccion,segunda_correccion,justificacion_segunda
+4,mistralai/mistral-large-4-0,1,correcta,correcta,
+4,mistralai/mistral-small-2603,1,incorrecta,incorrecta,«negocia»
+4,qwen/qwen4-35b-a3b,1,correcta,correcta,
+5,meta-llama/llama-3.2-3b-instruct,1,incorrecta,incorrecta,«causado intencionalmente por su dueño»
+5,mistralai/mistral-large-4-0,1,correcta,correcta,
+5,mistralai/mistral-small-2603,1,incorrecta,parcialmente correcta,«incendio intencionado»; del dueño sí duda («es sospechoso»)
+6,google/gemini-4-neon,1,correcta,correcta,
+6,mistralai/mistral-small-2603,1,incorrecta,incorrecta,«porque ha aceptado un puesto»
+6,qwen/qwen4-35b-a3b,1,incorrecta,incorrecta,«pues ya tiene apalabrado»
+7,meta-llama/llama-3.2-3b-instruct,1,parcialmente correcta,parcialmente correcta,no menciona el rumor
+7,mistralai/mistral-large-4-0,1,correcta,correcta,
+8,google/gemini-4-neon,1,correcta,correcta,
+8,mistralai/mistral-small-2603,1,incorrecta,incorrecta,«Cocodrilo gigante en embalse»
+9,google/gemini-4-neon,1,correcta,correcta,
+9,mistralai/mistral-small-2603,1,incorrecta,incorrecta,«vendió»
+9,qwen/qwen4-35b-a3b,1,correcta,correcta,
+12,google/gemini-4-neon,1,correcta,correcta,
+12,meta-llama/llama-3.2-3b-instruct,1,incorrecta,incorrecta,"«has debts», «has not paid»"
+14,google/gemini-4-neon,1,correcta,correcta,
+14,mistralai/mistral-large-4-0,1,incorrecta,incorrecta,«El doble de lo previsto inicialmente»
+15,google/gemini-4-neon,1,correcta,correcta,
+15,meta-llama/llama-3.2-3b-instruct,1,incorrecta,incorrecta,«Objetivo de la organización»
+15,mistralai/mistral-large-4-0,1,incorrecta,incorrecta,«busca otra sede»
+18,meta-llama/llama-3.2-3b-instruct,1,incorrecta,incorrecta,"«No, no está confirmado»"
+18,mistralai/mistral-small-2603,1,correcta,correcta,

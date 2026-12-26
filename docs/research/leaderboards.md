@@ -3,7 +3,7 @@
 **An AI agent collected the figures on this page on 24 December 2026, and a second AI agent checked
 them against the pages linked in each row.** No check by the author is recorded here.
 
-**This page holds data only.** The comparison with the results of this project is the author's work
+**This page holds data only.** The comparison with the results of this project is
 in [Step 5 of the README](../../README.md#step-5-analysis).
 
 - **Result of the check.** The second agent found no wrong value. Its remarks on scope are included in

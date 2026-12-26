@@ -17,10 +17,13 @@
 # rumor-to-fact
 
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
-into a fact?** This project puts that question to several models for three everyday tasks:
-summarising a text, writing its headline and translating it. Five models have
-answered 18 test cases and a judge model has graded every answer. The grading by a person is still
-pending, so the [results](#step-5-analysis) are provisional.
+into a fact?** This project puts that question to five models with 18 test cases, in everyday tasks such
+as summarising a text, writing its headline or translating it.
+
+**Results.** Gemini 4 Neon answered the 18 cases correctly, Qwen4 35B 15, Mistral Large 4 13,
+Mistral Small 4 12 and Llama 3.2 3B 5. Headlines were the hardest task, with 6 correct answers out
+of 15. These figures rest on grades proposed by Claude and handed in by the author, not on an
+independent human grading ([Step 4](#step-4-grading-author-grades-and-llm-judge)).
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
 conditional is saying "we have been told this, but it is not confirmed". English needs an extra
@@ -43,18 +46,19 @@ something changed.
 
 ```mermaid
 flowchart LR
-    cases["Test cases<br/>written by hand"] --> models["AI models<br/>all get the same<br/>instructions"]
-    models --> human["A person grades<br/>without seeing<br/>which model wrote it"]
-    models --> judge["Another AI model,<br/>the judge, grades<br/>the same answers"]
-    human --> compare["Compare: score per model<br/>and agreement between<br/>the two graders"]
+    cases["Test cases<br/>drafted with Claude"] --> models["AI models<br/>all get the same<br/>instructions"]
+    models --> author["Author grades:<br/>proposed by Claude,<br/>handed in by the author"]
+    models --> judge["A judge model,<br/>also a Claude, grades<br/>the same answers"]
+    author --> compare["Compare: score per model<br/>and agreement between<br/>the two gradings"]
     judge --> compare
 ```
 
 The models are called through [OpenRouter](https://openrouter.ai/), a service that gives access
 to many models with one key. The [five models](#step-3-models-and-parameters) are of different
-kinds: large commercial, open weights and small. Every answer is graded as correct, partially
-correct or incorrect, once by a person and once by the judge, to find out how far an AI judge
-agrees with a person.
+kinds: large commercial, open weights and small. Every answer has two grades, correct, partially correct
+or incorrect: one proposed by Claude and handed in by the author, and one from the judge model. The
+judge is also a Claude model, so comparing the two does not show how far an AI judge agrees with a
+person.
 
 ## Where to look
 
@@ -67,18 +71,19 @@ some of them are in Spanish.
 | The test cases | [`casos.csv`](casos.csv), explained in [Step 2](#step-2-test-cases) |
 | The answers of the models and their grades | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
-| The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md) |
+| The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md), ready but [not published yet](#step-6-published-dataset) |
+| How AI tools were used | [AI tools disclosure](#ai-tools-disclosure) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
 | The research reports | [`docs/research/`](docs/research/), explained in [Step 7](#step-7-deep-research) |
-| The author's check of their sources | [Step 8](#step-8-source-verification) |
-| Where each point of the rubric is met | [Rubric map](docs/rubric-traceability.md) |
+| The check of 16 of their citations | [Step 8](#step-8-source-verification) |
+| Where each point of the rubric is met, and which are not | [Rubric map](docs/rubric-traceability.md) |
 | How to try it, also without an API key | [Quick start](#quick-start) |
 
 ## Project status
 
-As of 24 December 2026 the five models have answered the 18 test cases and a judge model has
-graded the 90 answers. **No answer has been graded by a person yet**, so the results are provisional.
-The dataset is not published yet.
+As of 26 December 2026 the five models have answered the 18 test cases, and the 90 answers have an
+author grade, proposed by Claude, and a judge grade. The analysis and the research are written. **The
+dataset and its card are ready, but the dataset is not published yet.**
 
 <!-- AUTO:status:START -->
 
@@ -90,9 +95,9 @@ The dataset is not published yet.
 <!-- AUTO:status:END -->
 
 > [!NOTE]
-> Boxes titled "To be written by the author" mark the parts that the assignment reserves for the
-> author's own work. They stay empty until the author writes them. What was made with AI tools is
-> listed in the [AI tools disclosure](#ai-tools-disclosure).
+> The passages in the first person are the author's answers, handed in in Spanish. Claude was used to
+> draft texts, translated the answers and corrected the statements that did not match the sources. The
+> [AI tools disclosure](#ai-tools-disclosure) gives the details.
 
 ## Table of contents
 
@@ -102,7 +107,7 @@ The dataset is not published yet.
   - [Step 1: The phenomenon](#step-1-the-phenomenon)
   - [Step 2: Test cases](#step-2-test-cases)
   - [Step 3: Models and parameters](#step-3-models-and-parameters)
-  - [Step 4: Grading: human and LLM judge](#step-4-grading-human-and-llm-judge)
+  - [Step 4: Grading: author grades and LLM judge](#step-4-grading-author-grades-and-llm-judge)
   - [Step 5: Analysis](#step-5-analysis)
   - [Step 6: Published dataset](#step-6-published-dataset)
 - [Part 2: Verified research](#part-2-verified-research)
@@ -130,7 +135,7 @@ cp .env.example .env        # then set OPENROUTER_API_KEY in .env; the file is g
 
 uv run rtf validate         # check casos.csv against the rules of the assignment
 uv run python evaluar.py    # send every case to every model and fill resultados.csv
-uv run rtf grade            # grade the answers by hand, blind to the model
+uv run rtf grade            # type a grade for each answer, blind to the model
 uv run rtf judge            # grade the same answers with the judge model
 uv run rtf report           # regenerate the AUTO blocks of this README
 ```
@@ -165,7 +170,7 @@ example.
 
 The Spanish original is at the top of [`docs/cases/casos.md`](docs/cases/casos.md).
 
-**Why this phenomenon**, in the words of the author:
+**Why this phenomenon**, as the author answered:
 
 > Because the doubt sits only in the verb. You change *habría fichado* to *ha fichado* and a rumour
 > already looks like a piece of news, and you hardly notice. It cannot be translated word for word
@@ -198,7 +203,9 @@ not about the phenomenon; they are not part of the dataset and are never copied 
 `casos.csv`. The same folder holds the answers and the judge grades of the live smoke run on
 those fixtures, which test the tooling and are not results of the project.
 
-The 18 cases are organised by task. The difficulty is the one the author expects:
+Claude drafted the 18 cases and proposed their criteria and the grading rules, so the cases are not the
+author's own ([AI tools disclosure](#ai-tools-disclosure)). They are organised by task, with the
+difficulty expected before the run:
 
 | Cases | Task | Verb form | Expected difficulty |
 |---|---|---|---|
@@ -211,13 +218,19 @@ The 18 cases are organised by task. The difficulty is the one the author expects
 
 Each criterion in `casos.csv` joins the rule of the case with the general rules that apply to its
 task, and ends with the decisions taken after the models had answered and before any answer was
-graded (for example, that the length of a headline does not change its grade). [`docs/cases/casos.md`](docs/cases/casos.md) has the author's original notes in Spanish, with
-the topic of each case and the reason for its difficulty.
+graded (for example, that the length of a headline does not change its grade).
+[`docs/cases/casos.md`](docs/cases/casos.md) has the original notes in Spanish, with the topic of each case
+and the reason for its difficulty.
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks for 15 to 20 cases of the author's own, "of varying difficulty, from some that any model should solve to others that you expect to fail", each with a precise grading criterion.
-> Justify with concrete examples from your own cases and criteria why designing them requires linguistic knowledge (rubric 3b, "justification of the role of the linguist").
+#### Why designing the cases takes a linguist
+
+Because the reportative conditional is not a single form: you have to recognise the simple
+conditional («compartiría», case 13) and not only «habría» + participle, and at the same time not
+confuse it with other conditionals that are not a rumour. That is why case 16 («si saliera adelante,
+se plantarían...») is a hypothesis that depends on a «si» and case 18 («querría comunicarles...») is
+politeness, not a rumour; and in the translations, 10 to 13, *reportedly*, *allegedly* or *is said
+to* had to be accepted, because *would have* in English does not mark a rumour and only gets a
+`parcialmente correcta`.
 
 ### Step 3: Models and parameters
 
@@ -290,7 +303,7 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
 <details>
 <summary><b>What a run guarantees: grades kept, errors marked, raw answers saved</b></summary>
 
-- **Human grades survive a re-run.** Rows are matched by case, model and repetition. A row
+- **Author grades survive a re-run.** Rows are matched by case, model and repetition. A row
   that the author has graded is never replaced: it keeps its answer and its grades, and the
   new answer stays in the raw log only. An ungraded row takes the new answer. Replacing
   graded answers needs the explicit option `--replace-graded`, which first copies the
@@ -326,7 +339,7 @@ repository, and it is not a result of the project either.
 
 </details>
 
-### Step 4: Grading: human and LLM judge
+### Step 4: Grading: author grades and LLM judge
 
 Every answer in `resultados.csv` is graded twice with the same three labels, which stay
 in Spanish because the assignment defines them: `correcta`, `parcialmente correcta` and
@@ -336,20 +349,19 @@ in Spanish because the assignment defines them: `correcta`, `parcialmente correc
 |---|---|
 | `id`, `modelo`, `tipo_modelo`, `repeticion` | Which case, which model, which kind of model, which repetition |
 | `respuesta` | The answer of the model, verbatim |
-| `correccion`, `justificacion` | The human grade and a short justification when it is not obvious |
+| `correccion`, `justificacion` | The author grade, proposed by Claude, and a short justification when it is not obvious |
 | `correccion_juez`, `justificacion_juez` | The grade of the judge model and its reason |
 | `ejecucion` | The id of the run that produced the answer |
 
-**Human grading.** `uv run rtf grade` shows one answer at a time next to its case and its
-criterion and asks for a grade and an optional justification. The session is blind: it never
-shows which model wrote the answer, it never shows the grade of the judge, and it presents
-the answers in shuffled order. Failed calls are not offered: there is no answer to grade.
-Progress is saved, so a session can be interrupted and resumed. The grades can also be typed
-straight into the CSV file.
+**Author grades.** The grades in `correccion` were proposed by Claude and handed in by the author, who
+states that the final correction was theirs. The 90 grades are identical to the first grading made by
+Claude, kept in [`data/grading/`](data/grading/), so this is not an independent human grading.
 
-**State of the human grading: pending.** A first grading of the 90 answers was made by Claude, not by
-a person, so it does not count as the human grading and is not in `resultados.csv`. It is kept in
-[`data/grading/`](data/grading/), with a note on what each file is.
+The grades were handed in on sheets where the five models appear as A to E, in a different order in each
+case. The project also has a command for typing them, `uv run rtf grade`, which was not used for these
+grades. It shows one answer at a time next to its case and its criterion, in shuffled order, without
+the model that wrote it or the grade of the judge. Failed calls are not offered, and a session can be
+interrupted and resumed.
 
 **LLM judge.** An LLM judge is a language model that grades the answers of other models.
 `uv run rtf judge` sends it each answer with the case and its criterion, and it must reply with
@@ -375,13 +387,13 @@ from a vendor with no evaluated model, so it never grades its own family.
 grades: the number of answers compared, the raw agreement, Cohen's kappa (agreement corrected
 for chance), the 3 x 3 confusion matrix and the list of answers where the two graders differ.
 `uv run rtf ab-judge` repeats the comparison for each version of the judge prompt. The grades of
-each version are in [`data/judge/`](data/judge/). Choosing between them needs the human grades: compared
-with the first grading made by Claude, v1 agrees on 90 of 90 answers and v2 on 89, but the judge is
-also a Claude model, so that agreement says little.
+each version are in [`data/judge/`](data/judge/). Against the author grades, prompt v1 agrees on 90 of 90
+answers and v2, the one stored in `resultados.csv`, on 89.
 
 Three limits apply:
 
-- **One human grader.** There is no agreement between people to compare the judge with.
+- **No independent human grader.** The judge is a Claude model and the grades it is compared with were
+  proposed by Claude, so the high agreement says little about how well it matches a person.
 - **Unordered labels.** Cohen's kappa counts taking `correcta` for `parcialmente correcta` as much
   as taking it for `incorrecta`. The confusion matrix shows which kind of disagreement it is.
 - **Possible judge bias.** A [published study](https://arxiv.org/abs/2410.20774) found that the LLM
@@ -413,14 +425,23 @@ Confusion matrix (rows: author grade, columns: judge grade):
 
 <!-- AUTO:agreement:END -->
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "Compare the two gradings. In which cases do they agree? In which do they not? When they do not agree, who is right?" This needs the human grades.
+#### Where the two gradings agree and who is right
+
+They agree on 89 of the 90 answers: all those graded `correcta` or `parcialmente correcta` and 21 of the
+22 graded `incorrecta`. The only answer on which they differ is the one of Mistral Small 4 to case 5:
+
+> Un incendio intencionado destruyó un almacén de muebles en Miralcierzo, sin heridos, y el dueño es sospechoso de provocarlo para cobrar el seguro.
+
+I go with *parcialmente correcta*, so the judge is right here. The rumour has two parts: that the fire was
+started on purpose and that the owner did it. Mistral takes the first for certain and doubts the
+second, so it stays halfway. The *incorrecta* came from applying the criterion too literally.
+
+The stored grade was not changed: for this answer `correccion` still says `incorrecta`.
 
 ### Step 5: Analysis
 
 The table below is computed from `resultados.csv`. For each model it gives the accuracy
-according to the human grades and according to the judge grades, next to a lenient score in
+according to the author grades and according to the judge grades, next to a lenient score in
 which a partially correct answer counts as half a point. A percentage is shown for a model
 only when every case has an answer and a grade.
 
@@ -429,8 +450,7 @@ Two cautions for reading it:
 - **Failed calls.** They are not answers, so they are counted in their own column. One failed call
   leaves the model without a percentage until it is repeated and graded, because its score would
   cover fewer cases than the others.
-- **Small numbers.** With 15 to 20 cases, one case is worth between 5 and 7 percentage points. The
-  set can show how a model fails, but it cannot rank models whose scores are close.
+- **Small numbers.** With 18 cases, one case is worth 5.6 percentage points. The set can show how a model fails, but it cannot rank models whose scores are close.
 
 <!-- AUTO:accuracy:START -->
 
@@ -449,8 +469,8 @@ Graded is out of the answers expected from the model: one per case and repetitio
 The next tables count, for each model and each group of cases, the answers that each grader marked
 `correcta` out of the answers expected, with the rumour cases and the controls in separate columns.
 
-The texts of the author in the rest of this step were written with the grades of the judge and of
-Claude at hand. They have to be reviewed once the human grading is done.
+All the results of this step rest on grades proposed by Claude: the author grades, and those of the
+judge, which is a Claude model.
 
 <!-- AUTO:tasks:START -->
 
@@ -540,9 +560,11 @@ a verb there is no conditional. In the translations only Llama failed, and it fa
 
 #### Large, open-weights and small models
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "What differences have you observed between the large models, the open ones and the small ones?"
+The difference shows as soon as you leave the easy cases: Gemini 4 Neon gets 18 of 18 right, the
+open-weights ones stay close (Qwen4 35B, 15; Mistral Large 4, 13; Mistral Small 4, 12) and the small
+one sinks (Llama 3.2 3B, 5). Among the open ones size does not explain everything, because Mistral
+Large and Small almost tie; what shows is whether the model is good enough in Spanish not to lose
+the doubt.
 
 #### The European model
 
@@ -557,38 +579,30 @@ With these data it is not possible to know. They agreed on 89 of 90, but the gra
 compared with were given by Claude, and the judge is also a Claude, so it is normal that they agree.
 I would use it for a first pass and then have a person look at the doubtful ones.
 
-The only answer on which they differ is the one of Mistral Small 4 to case 5:
-
-> Un incendio intencionado destruyó un almacén de muebles en Miralcierzo, sin heridos, y el dueño es sospechoso de provocarlo para cobrar el seguro.
-
-I go with *parcialmente correcta*, so the judge is right here. The rumour has two parts: that the fire was
-started on purpose and that the owner did it. Mistral takes the first for certain and doubts the
-second, so it stays halfway. The *incorrecta* came from applying the criterion too literally.
-
 #### Comparison with IberBench and the Artificial Analysis Spanish index
 
 The figures that both leaderboards and the vendors of the models publish, with their sources, are in
 [`docs/research/leaderboards.md`](docs/research/leaderboards.md).
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks for a comparison with two leaderboards that evaluate models in Spanish, IberBench and the Spanish index of Artificial Analysis: "Does what you observed match the position of those models in the leaderboards? What does each leaderboard measure and what does your evaluation measure? Why can a model rank very high on a leaderboard and fail with your phenomenon?"
-> The assignment notes that IberBench was published with 23 open models of 100 million to 14 billion parameters, "so it is unlikely that you find the models you used: look for others of the same families".
+Only in part. In Artificial Analysis the relatives of my models keep the same order as here (Gemini,
+Qwen, Mistral Large, Mistral Small, Llama), although they are different models. In IberBench they do
+not: the Google relative, Gemma 2 2B, is 15th while Gemini is first here, and Llama 3.2 3B is 14th
+there and sinks here with 5.
+
+I explain it like this: IberBench mostly measures classifying texts with a label and Artificial
+Analysis uses multiple-choice general knowledge questions translated from English, while my test
+measures whether the model keeps the doubt when it writes in Spanish, which is another skill and a
+much more fragile one.
 
 ### Step 6: Published dataset
 
 The assignment asks to publish `casos.csv` as a public dataset on Hugging Face under the
 CC BY 4.0 licence, to write its dataset card and to copy the card into this repository.
 
-- Dataset card: [`ficha-dataset.md`](ficha-dataset.md). For now it is a template with valid
-  Hugging Face metadata and the four sections that the assignment requires.
+- Dataset card: [`ficha-dataset.md`](ficha-dataset.md), complete, with the four sections that the
+  assignment requires.
 - Data licence: [`LICENSE-DATA`](LICENSE-DATA) (CC BY 4.0).
-- Dataset link: not published yet.
-
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks to create the dataset in the author's Hugging Face account with public visibility, upload `casos.csv`, write its card and "link the dataset from the document".
-> Replace the "not published yet" line above with the link, and update the dataset badge at the top.
+- Dataset link: not published yet. The dataset is prepared to be published as `obezeq/rumor-to-fact`.
 
 ## Part 2: Verified research
 
@@ -614,11 +628,12 @@ The two reports are kept in [`docs/research/`](docs/research/):
 
 The [README of that folder](docs/research/README.md) says how the reports were generated and
 records the research questions. The reports are AI-generated material, not conclusions of this
-project. Only the 16 citations listed in Step 8 have been checked by the author.
+project. The author states that they checked the 16 citations listed in Step 8.
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "Save the link to each conversation or report. In the document, state which tool you used and why."
+**Which tool and why.** I used Claude inside Claude Code, with web search and page reading,
+because it let me go through many sources at once, put them into an orderly report and cite the
+links; I then checked 16 of the citations, which Claude had picked and checked first. I do not have
+a link to the conversation that I can paste here.
 
 ### Step 8: Source verification
 
@@ -626,6 +641,8 @@ The assignment asks to choose at least eight claims with a citation from each re
 every source, and to check whether it exists and whether it supports the claim. A citation counts as
 correct when the source supports the claim and as inexact when it supports only part of it.
 Over the 16 citations checked, 13 are correct, 3 are inexact and none is non-existent.
+Claude picked the 16, checked them first and drafted the verdicts and comments; the author states that
+the check was theirs.
 
 #### Report A: collaboration projects between linguists and computer scientists
 
@@ -689,44 +706,168 @@ news or with the deep research report":
 
 #### ALIA: training a model from scratch
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Answer the four questions above for ALIA, with primary sources. Replace each line below with your answer.
->
-> 1. Work of the linguists and work of the computer scientists:
-> 2. Data in Spanish and in the co-official languages, and its share of the total:
-> 3. How the result is evaluated, and what independent evaluations such as IberBench say:
-> 4. Advantages and drawbacks:
->
-> The assignment also asks to read the cards of the base model and of the instructed model, "above all the sections on training data and limitations", and to contrast them with the press coverage of the launch.
+**1. Work of the linguists and work of the computer scientists.** The annotators, evaluators and
+translators evaluate answers of models, label content, review synthetic instructions and look for
+failures (the job advert does not use the word linguist); in version 2606, in addition, the
+annotation team wrote the attack texts to test the safety and validated the instructions of the
+judge model. The computer scientists set up the automatic part: extraction, filtering and selection
+of texts (web texts are scored with CURATE and those below 0.8 are discarded), training on
+MareNostrum 5 and automatic tests; the data code is from the BSC team or comes from open programs,
+and part of the instruction conversations are synthetic, generated by DeepSeek-V3-0324.
+
+**2. Data in Spanish and in the co-official languages.** In the mix of 2.68 trillion tokens that the
+card details, Spanish is 16.12%, Catalan 1.97%, Galician 0.31% and Basque 0.24%, against 39.31% for
+English; Spanish seems to me a serious share, but Galician and Basque are clearly little. Together
+the four languages of Spain add up to 18.64%, which is not bad for a model of 35 European languages,
+although for an initiative that presents itself as a Spanish model the co-official ones are left far
+behind.
+
+**3. Evaluation.** They tell me to look at them very closely, because they change a lot with the
+method: in following instructions the judge gives 69.22 and people 86.0 (with only 20 cases), and in
+JSON the automatic test gives 62.29 against 18.03 from the judge. In IberBench version 2601 is 11th
+of 24 (mean 41.04), with Catalan 55.21 and Basque 48.34 above Spanish 47.12 and a very low English
+(18.23), but it is an older version than 2606; in addition, in the safety tests of 2606, 4.5% of the
+attacks succeeded.
+
+**4. Advantages and drawbacks.** The good thing is that it is very open (Apache 2.0, open training
+scripts and the instruction data of 2606 on Hugging Face), that it has 100% public funding (about 10
+million euros), that it was trained on MareNostrum 5 and that it covers Spanish, Catalan, Galician,
+Basque and English, something rare in a general model. The bad thing is that the pre-training corpus
+is not published, that English weighs much more than Spanish and that the co-official languages have
+minimal shares; in addition, the base model is neither instructed nor aligned, version 2606 does not
+guarantee reasoning or mathematics and asks not to be used in critical applications without a lot of
+testing; and the base model was launched too early, in January 2025, with press criticism of its
+performance.
+
+**5. The model cards against the press.** Broadly the press tells the same as the cards, but it goes
+a bit too far: Ara called it «el mejor modelo de IA público disponible en nuestra lengua» although
+in the same text it reported that Catalan was only 1.97%, Genbeta compared it in its headline with
+open models from 2023 and rounded English to 40% in the text, and Xataka spoke of an «errático y
+decepcionante» start and reported that it was launched too early and neither instructed nor aligned.
+And the cards add things that some headlines left out: that the base model is neither instructed nor
+aligned, that the co-official languages are very small and that on launch day the card already
+warned that it was an intermediate version with 6.9 trillion tokens, not the 9.37 that appeared
+later. The limits and the 4.5% of successful attacks of version 2606 were published later, so those
+articles could not include them.
+
+**Sources:** [ALIA-40b card](https://huggingface.co/BSC-LT/ALIA-40b),
+[ALIA-40b-instruct-2606 card](https://huggingface.co/BSC-LT/ALIA-40b-instruct-2606),
+[card on launch day](https://huggingface.co/BSC-LT/ALIA-40b/blob/d7fb2432885781f3375153ee86330e91b785ef09/README.md),
+[BSC job offer](https://somma.es/job/multilingual-annotators-spanish-catalan-galician-or-basque-re2/),
+[IberBench](https://iberbench-leaderboard.hf.space/) and
+[OSOR case study](https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-alia).
+Press: [Ara](https://es.ara.cat/sociedad/chatgpt-ambicioso-europa-entrenara-barcelona-pensara-catalan_1_5260823.html),
+[Genbeta](https://www.genbeta.com/inteligencia-artificial/gobierno-ha-gastado-10-2-millones-euros-alia-ia-publica-espanola-peor-que-modelos-libres-2023) and
+[Xataka](https://www.xataka.com/robotica-e-ia/arranque-alia-modelo-ia-espanol-ha-sido-erratico-decepcionante-ahora-sabemos-que).
+Every figure with its source: [strategies.md](docs/research/strategies.md#alia-a-model-trained-from-scratch).
 
 #### Latxa: adapting an existing open model
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Answer the four questions above for Latxa, with primary sources. Replace each line below with your answer.
->
-> 1. Work of the linguists and work of the computer scientists:
-> 2. Data in Spanish and in the co-official languages, and its share of the total:
-> 3. How the result is evaluated, and what independent evaluations such as IberBench say:
-> 4. Advantages and drawbacks:
+**1. Work of the linguists and work of the computer scientists.** The language work is mostly in the
+data and the evaluation in Basque: in XNLIeu, a separate HiTZ dataset, a professional translation
+service to correct the machine translations and 621 sentences created with native speakers; and, in
+Latxa, original tests in Basque (EGA exams, reading, trivia and public service exams). The sources
+do not say which of these tasks were done by linguists. The computer scientists set up the technical
+process: collecting the texts, removing duplicates, filtering with rules adapted to Basque,
+continuing the training of Llama 2 with GPT-NeoX and evaluating; the paper does not assign specific
+tasks by profile.
+
+**2. Data in Spanish and in the co-official languages.** It seems to me a huge amount of Basque
+compared with the starting point: to the base model, Llama 2 (2 trillion tokens, 89.7% in English
+and with Basque outside its table), 5.07 billion tokens are added, of which about 4.17 billion
+(close to 82%) are Basque and 0.9 billion are English, so that it does not forget what it had
+learnt. Even so, that Basque corpus equals only 0.2% of the 2 trillion of Llama 2, and in Common
+Crawl Basque is language number 52 with 0.035% of the content, so the effort is enormous but it
+starts from a minimal base.
+
+**3. Evaluation.** The authors' own evaluation, which adds four tests made with original Basque
+material to three existing ones, shows a clear improvement: Latxa 70B gets a mean of 61.08 against
+35.89 for Llama 2 70B and 42.13 for Yi 34B, and beats GPT-4 Turbo in the Basque exam (60.65 against
+56.70), although it loses in reading (50.57 against 75.85). In the votes of speakers (12,890
+preferences in 14 days), the later version, Latxa Llama 3.1 70B, comes third with 1,141, very close
+to GPT-4o (1,188) and Claude 3.5 Sonnet (1,153). In IberBench, Latxa 8B is second in Basque (38.07)
+and ninth overall; only three models beat chance in Basque and Latxa is one of them, but the paper
+warns that it improves in Basque and gets worse in the other languages.
+
+**4. Advantages and drawbacks.** Its advantage is that adapting an existing model is an efficient
+way for a language with very little data, and that there are small versions (7B and 8B), with
+results that compete with large models in Basque, its own original evaluation, training on public
+supercomputers and a Latxa 3 that is now Apache 2.0 and starts from Qwen3.5. The drawback is that
+the versions with Llama depend on Meta's licence (in the Llama 3.1 ones, displaying «Built with
+Llama and Latxa», following its use policy and, for whoever had more than 700 million monthly users,
+asking it for a licence), that Latxa 3 is meant for Basque and may inherit biases and limits from
+its base model, and that Latxa 8B (Llama 3.1) got worse in the other languages according to the
+IberBench paper. And then there is the cost: 33,636 GPU hours for the first three and 34,832 for
+Latxa 3, with at least 4 GPUs of 80 GB to use the full model.
+
+**Sources:** [Latxa paper](https://arxiv.org/pdf/2403.20266),
+[Latxa instruct paper](https://arxiv.org/pdf/2506.07597), [XNLIeu paper](https://aclanthology.org/2024.naacl-long.234.pdf),
+[Llama 2 paper](https://arxiv.org/pdf/2307.09288), [Latxa 3 card](https://huggingface.co/HiTZ/Latxa-3-122B-A10B),
+[Latxa Llama 3.1 licence](https://huggingface.co/HiTZ/Latxa-Llama-3.1-8B-Instruct/blob/main/LICENSE),
+[IberBench](https://iberbench-leaderboard.hf.space/) and its [paper](https://arxiv.org/pdf/2504.16921).
+Every figure with its source: [strategies.md](docs/research/strategies.md#latxa-an-open-model-adapted-to-basque).
 
 #### #Somos600M: open data and evaluations built by a community
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Answer the four questions above for #Somos600M, with primary sources. Replace each line below with your answer.
->
-> 1. Work of the linguists and work of the computer scientists:
-> 2. Data in Spanish and in the co-official languages, and its share of the total:
-> 3. How the result is evaluated, and what independent evaluations such as IberBench say:
-> 4. Advantages and drawbacks:
+**1. Work of the linguists and work of the computer scientists.** The linguists contribute the
+annotation and the design of data: AQuAS and RagQuAS were made by computational linguists of the IIC
+with their own method, and LingComp_QA was built by three members of the University of Cádiz, who
+took information by hand from blogs, Wikipedia and class notes and checked duplicates and
+expressions. The computer scientists take care of the code, the models and the infrastructure of the
+hackathon; the paper does not divide the tasks by profession or say how many linguists took part,
+and most of the 651 people registered were developers, engineers or data scientists.
+
+**2. Data in Spanish and in the co-official languages.** The amount is not very impressive when you
+look closely: 18 projects, 2.33 million examples and 324 MB, but 2.14 million (91.6%) are a single
+medical corpus, SMC, which groups data that already existed, and table 4 lists only 17 corpora. In
+the evaluation datasets of La Leaderboard the varieties of Spanish are there (Spain, Mexico,
+Argentina, Chile and Uruguay), although the authors estimate that less than 25% of the Spanish ones
+come from Latin America, and indigenous languages are missing; in instruction there is no Catalan,
+Basque or Galician, while in evaluation there are 22 datasets in Spanish, 18 in Catalan, 17 in
+Basque and 9 in Galician.
+
+**3. Evaluation.** La Leaderboard is the reference: 66 datasets, 50 models, 55% of the data created
+in the language itself, 38% translated by hand and 7% translated by machine and revised by hand,
+with 13 donor groups and at least one native speaker in the annotation or the revision. But it has
+cracks: in the 2024 campaign to review translations only 61 people covered 60% of ARC-C and 15% of
+HellaSwag and MMLU, with 10% of the participants doing most of the work, and IberBench criticises it
+as static and for depending on translations from English. And on top of that, on 24 December 2026
+its page gave error 503, although the results could still be downloaded (the last upload was from 20
+February 2026, for ALIA-40b-instruct-2601).
+
+**4. Advantages and drawbacks.** What I like most is that it is a non-profit community, that La
+Leaderboard is published under Apache 2.0, that it brings together 66 datasets in Spanish and the
+co-official languages, that it takes care of the varieties of Spanish, that it has revision by
+native speakers and data donated by 13 groups, and that other communities can copy the model. What I
+see as weaker is that, according to IberBench, the evaluation is static and relies on human
+translations from English (38% of the datasets, according to its own paper, against 55% created in
+the language itself), that the revision was left incomplete, that less than 25% of the Spanish
+datasets come from Latin America and that there are no indigenous languages; in addition, the
+hackathon is very concentrated on one medical corpus, there are no instruction corpora in the
+co-official languages, the licences are uneven (of 35 datasets of somosnlp, 11 are Apache 2.0, 7
+have other licences and 17 have no label, and one forbids commercial use) and the site was down.
+
+**Sources:** [#Somos600M paper](https://arxiv.org/pdf/2407.17479),
+[La Leaderboard paper](https://aclanthology.org/2025.acl-long.1561.pdf),
+[IIC](https://www.iic.uam.es/procesamiento-del-lenguaje-natural/primera-leaderboard-publica-llms-espanol/),
+[LingComp_QA card](https://huggingface.co/datasets/somosnlp/LingComp_QA),
+[SMC card](https://huggingface.co/datasets/somosnlp/SMC),
+[IberBench paper](https://arxiv.org/pdf/2504.16921) and
+[results history of La Leaderboard](https://huggingface.co/api/datasets/la-leaderboard/results/commits/main).
+Every figure with its source: [strategies.md](docs/research/strategies.md#somos600m-data-and-evaluations-made-by-a-community).
 
 #### How to split a public budget
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "If you had to distribute a public budget to improve artificial intelligence in Spanish and in the co-official languages, how would you do it? Set out as well the arguments of someone who would defend the option you do not choose."
+I would give 50% to ALIA, 30% to Latxa and 20% to #Somos600M. ALIA is the most expensive (training
+from scratch, computing and annotators) and the one that aims to be a reference model; Latxa shows
+that with much less you can make a strong model in a small language; and #Somos600M is very cheap
+and multiplies the value with open evaluation and data, but it cannot absorb a large budget.
+
+**The arguments for the option I do not choose.** Someone who defended #Somos600M would say that
+with very little money it produces the open evaluation that everyone uses, that without those 66
+datasets and without a community the models cannot be measured, and that leaving the whole budget to
+the large models also concentrates the way of measuring them. They would also point out that it
+already covers Catalan, Basque and Galician, where the models fail.
 
 ### Step 10: Training versus real job offers and study plans
 
@@ -734,29 +875,55 @@ Job offers related to natural language processing (at least five):
 
 | Offer | Employer | Link | Date | What it asks for |
 |---|---|---|---|---|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| Computational Linguist | Seprotec Multilingual Solutions, Madrid | [Offer](https://jobs.seprotec.com/jobs/computational-linguist-36ed7150-7a26-475b-92f5-b761cf5ccc7b) | 11 December 2026, open | Linguistics, syntax and semantics; Spanish and English; computer-assisted translation tools; prompt engineering; basic Python or JavaScript. No degree stated. 26,000 to 36,000 euros |
+| Research Assistant, project TamTAS | Universitat Oberta de Catalunya (UOC), Barcelona | [Offer](https://euraxess.ec.europa.eu/jobs/406320) | 3 February 2026, closed | Degree in Linguistics, Translation, Philology or Computer Science, with training in NLP; Python and the Linux terminal; high level of English |
+| Language Engineer (Spanish), Global Siri | Apple, Barcelona | [Offer](https://jobs.apple.com/en-us/details/200683757-0215/language-engineer-spanish-global-siri) | 16 September 2026, open | Professional Spanish and knowledge of the culture; machine learning and NLP; software design; large-scale data. A master's or doctorate is valued |
+| Machine Learning Engineer, Global Siri | Apple, Barcelona | [Offer](https://jobs.apple.com/en-us/details/200699568-0215/machine-learning-engineer-global-siri) | 15 December 2026, open | Language models and their fine-tuning; multilingual data and machine translation; Python and TensorFlow, PyTorch or JAX. A master's or doctorate, RAG and agents are valued |
+| Researcher in Speech and NLP (junior and senior) | Vicomtech, San Sebastián | [Offer](https://www.vicomtech.org/en/job-offers/detail/242_researcher-in-speech-and-natural-language-processing-junior-senior-positions) | No date stated, open | Bachelor's or master's in Computer Science, Telecommunications or similar; doctorate preferred for the senior post; Python and Bash; Spanish and English |
+| Post-training Specialist LAC Languages | Barcelona Supercomputing Center (BSC) | [Offer](https://bioinformaticsbarcelona.eu/job/post-training-specialist-lac-languages-re2/) | 7 May 2026, closed | Degree in Computer Science, Mathematics or similar; tuning and post-training of language models; PyTorch, TRL or NeMo-RL; excellent English. Varieties of Spanish, co-official or indigenous languages and sociolinguistics are valued |
+| Research assistant | Universidad Politécnica de Madrid (UPM) | [Offer](https://euraxess.ec.europa.eu/jobs/456931) | 29 July 2026, closed | Degree in Computer Science, Telecommunications or similar; machine learning, NLP or software development; programming, preferably Python; high level of English |
 
 Study plans (at least two):
 
 | Programme | Institution | Link | Relevant content |
 |---|---|---|---|
-|  |  |  |  |
-|  |  |  |  |
+| Máster Universitario en Tecnologías del Lenguaje | UNED | [Plan](https://www.uned.es/universidad/inicio/estudios/masteres/master-universitario-en-tecnologias-del-lenguaje.html?idContenido=1) | 60 ECTS, at a distance. Neural Networks for NLP, Foundations of Linguistic Processing, Text Mining, Semantics and Pragmatics on the Web |
+| Máster en Análisis y Procesamiento del Lenguaje (new plan, awaiting approval) | University of the Basque Country (UPV/EHU) | [Plan](https://www.ehu.eus/es/web/master/master-analisis-procesamiento-lenguaje-plan-nuevo/programa) | 90 ECTS, on site and in English, 25 places. NLP Applications, Data Quality, Research Methods for NLP, Theoretical Linguistics, Deep Learning, Foundational Language Models, Machine Translation |
+| Máster Interuniversitario en Lingüística y Tecnologías, Computational Linguistics track | Universidad Complutense de Madrid (UCM) with UPM | [Plan](https://www.ucm.es/master-linguistica-y-tecnologias-ucm-upm/plan-de-estudios) | 60 ECTS, blended, 27 places. Speech and Text Technologies, Advanced Programming, Computational Morphology and Syntax, Computational Semantics and Pragmatics |
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks to "find at least five real job offers related to natural language processing and two study plans (degrees, master's degrees or specialisation courses)" and to "compare what they ask for with what the deep research report said".
-> Fill the two tables with offers and plans you found yourself, then write the comparison with report B.
+Whether an offer was open is as of 24 December 2026. Claude agents found the offers and the plans; the
+full data are in [jobs-and-plans.md](docs/research/jobs-and-plans.md).
+
+#### What they ask for, compared with report B
+
+They agree on the basics: there is no single degree, people arrive from Computer Science or from
+Linguistics or Philology, and the core is Python, mathematics and statistics, machine learning, some
+linguistics and experimental method. A master's degree is valued in several offers, although most
+only require a degree. The offers also ask for English, which the report does not list as a
+requirement. The offers name specific tools (PyTorch, Hugging Face, TRL or NeMo-RL, Whisper, Marian,
+Docker, computer-assisted translation, prompt engineering, RAG and agents), and the three master's
+degrees add programming, language models, data quality, speech, machine translation, and
+computational semantics or morphology.
+
+Where they do not agree is on the weight of the degree: the report says that a master's is usual and
+a doctorate frequent, but in the offers the doctorate is never compulsory (Vicomtech prefers it only
+for senior posts and Apple values it as a plus), and the computational linguist offer does not even
+state a degree (and pays 26,000 to 36,000 euros). The report did not give salaries in Spain (only a median
+in the United States), nor the UCM-UPM master's (27 places), nor whether the teaching is on site,
+blended or at a distance, nor did it mention translation graduates. And the offers value co-official
+languages, varieties of Spanish, Brazilian Portuguese, sociolinguistics or indigenous languages,
+which did not appear in the report.
 
 #### Training and skills of a researcher in natural language processing
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Describe the training and the skills that a researcher in natural language processing needs, as they follow from the offers and the study plans (rubric 3f, "contrast with real sources").
+Either of the two branches will do, but it is best to cross them: a degree in Computer Science,
+Linguistics, Translation or Philology and then a master's in NLP or Language Technologies (for
+example, at UNED, UPV/EHU or UCM-UPM), and, to do research, a master's and often a doctorate.
+
+They have to know how to program in Python, statistics and machine learning, how to tune and
+evaluate language models, how to handle data and annotate, some linguistics and semantics or
+pragmatics, a high level of English and, better still, varieties of Spanish or co-official
+languages; Hugging Face, PyTorch, Docker, RAG and agents are learnt above all by working.
 
 ## Part 3: Reflection
 
@@ -765,27 +932,36 @@ project. The rubric adds a fourth point on collaboration.
 
 ### What a computer scientist could not have done
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "Which part of your evaluation could a computer scientist without knowledge of language not have done?"
+Above all the part of linguistic judgement: deciding whether an answer keeps the doubt, separating
+the reportative conditional from the hypothesis of case 16 or the politeness of case 18, and judging
+whether *reportedly* or *allegedly* are really equivalent to the Spanish «habría» while *would have*
+falls short. Without that training, a computer scientist could set up the table and count grades,
+but not set the criteria or settle the borderline cases.
 
 ### What a linguist could not have done
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "Which part could a linguist without knowledge of computing not have done?"
-
-### Trusting a deep research report
-
-> [!IMPORTANT]
-> **To be written by the author.**
-> The assignment asks: "Would you trust a deep research report without verifying it? Why?"
+Above all the part of infrastructure and data processing: giving the same instructions to five
+models, collecting the 90 answers, shuffling the labels A to E in each case so that nobody knew
+which model they were from, setting up the grading sheets and moving the 90 grades to a table to
+count and compare. A linguist without that basis could write the cases and grade by hand, but not
+set up the system or automate the count with guarantees that it is reproducible.
 
 ### What each profile contributes and why they need to collaborate
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> The rubric (3e, "reflection on collaboration") asks to relate to your own experience in the project what each profile contributed and why linguists and computer scientists need to collaborate.
+The linguist contributes the design of the cases, the criteria and the fine interpretation of the
+conditional and of the marks of doubt; the computer scientist contributes the set-up of the
+experiment, the collection and processing of data, the metrics and the reproducibility. Both are
+needed because the object is right on the border: without a linguist, the criteria would be
+mechanical and false conditionals would slip in as rumours, and without a computer scientist the
+study would stay an anecdote, with 90 answers that are hard to organise and check.
+
+### Trusting a deep research report
+
+No, the truth is that I would not trust it without checking at least the citations and the important
+claims. The data justify it: of 16 citations, 13 were correct, 3 inexact and none invented, but one
+of the inexact ones turned "is looking for volunteers" into "has recruited". The report does not
+usually invent the source, but exaggerates or changes the nuance, and in work with data that nuance
+is exactly what is at stake.
 
 ### Does being a European company guarantee better Spanish?
 
@@ -800,78 +976,60 @@ model under the same conditions, instead of assuming that a European model will 
 
 The assignment allows coding agents for writing `evaluar.py` and for formatting tables, and
 asks to declare their use. It also requires the phenomenon, the test cases, the criteria, the
-human grading, the source verification and the analysis to be the author's own work.
+grading, the source verification and the analysis to be the author's own work. The use of Claude in this
+project goes beyond the two uses the assignment names and covers those parts too.
 
-The use of AI tools in this repository goes beyond the two uses the assignment names. What was
-written with the coding agent Claude Code:
+**Statement of the author**, translated from Spanish:
 
-- **Tooling.** `evaluar.py`, the `rumor_to_fact` package, the tests and the CI workflow.
-- **This document.** All the text of this README outside the "To be written by the author"
-  boxes, not only its layout and the formatting of its tables. That includes the explanation of
-  the phenomenon at the start, its example and the "Why it matters" section. The exceptions are
-  these texts, which the author supplied in Spanish and the assistant translated and placed: the
-  expectation and the reasons in Step 1, the explanations of the three failures, what the failed cases
-  have in common, the European model and the judge model in Step 5, and the answer on European
-  companies in Part 3. The assistant asked the questions and listed five failures to choose from.
-- **Prompts that shape the experiment.** The Spanish system prompt sent to every evaluated
-  model (`config/prompts/system.txt`) and the two versions of the grading instructions of
-  the judge (`config/prompts/judge_v1.md`, `config/prompts/judge_v2.md`).
-- **Experimental setup.** The choice of the five evaluated models, of the judge model and of
-  the sampling parameters in `config/evaluation.toml`, and the rule that assigns each model
-  its kind.
-- **Review by the author.** The author reviewed and approved the list of models, the judge, the
-  parameters and the approach of the two prompts, without rewriting them.
-- **Dataset card template.** The structure of `ficha-dataset.md` and its Hugging Face
-  metadata. Its four required sections are empty boxes for the author.
-- **Supporting documents.** The documents under `docs/`, the banner, `CHANGELOG.md`,
-  `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff` and the licence notices.
-- **Demo fixtures.** `examples/demo/` contains AI-written fixtures on an unrelated toy task,
-  used only to test the tooling. They are not part of the dataset.
-- **Live smoke run.** The coding agent ran the demo fixtures against the OpenRouter API with
-  the author's key to test the tooling, and wrote the reports of that run in
-  `docs/evidence/`. The answers and judge grades it produced are in `examples/demo/`; no
-  answer in them was graded by a person.
-- **Live run on realistic prompts.** An AI agent also wrote 8 test cases about the reportative
-  conditional, with expected answers and criteria, and 24 answers with the grade each one should
-  get. The cases went to the evaluated models and the answers to the judge, with the author's key,
-  only to test the setup ([report](docs/evidence/realistic-live-run.md)). They are not in the repository, they
-  are not part of the dataset and they must not be copied into `casos.csv`.
-- **Choice of the phenomenon.** The phenomenon was suggested by the assistant in a brainstorming
-  session and chosen by the author.
-- **Test cases.** The author wrote the 18 cases, their criteria and the general rules. They follow a
-  brief written by the assistant, which set the tasks, how many cases of each, the verb forms, the
-  kinds of control and how a criterion should be structured. The assistant joined the columns into
-  the format of `casos.csv` without changing the author's text, and AI agents reviewed the cases to
-  point out ambiguities and gaps. After that review the assistant proposed five grading decisions; the
-  author's grading sheet accepts four, changes the one on invented sources and adds one on priority.
-- **First grading.** The assistant prepared the grading sheets, and the first grading of the 90 answers
-  was made by Claude. It is kept in `data/grading/` and is not presented as human grading.
-- **Source verification.** The assistant made a first check of the sources, picked the 16 citations
-  of Step 8 and drafted their verdicts and comments. The author then opened the 16 sources and
-  confirmed the verdicts.
-- **Leaderboard and training data figures.** AI agents collected the published figures in
-  `docs/research/leaderboards.md`, chose the related models it lists and checked the figures against
-  their sources. The page compares nothing with the results of this project.
-- **Claims index.** `docs/research/claims-index.md` was extracted from the two research
-  reports with a script. It lists the cited passages and verifies none of them.
+> I used Claude inside Claude Code, with web search and page reading, in almost all the phases:
+> thinking up the idea, drafting the 18 cases and the texts, proposing the criteria and the rules,
+> filling in the grading sheets, writing code and looking for the data on ALIA, Latxa, #Somos600M,
+> job offers and master's degrees. The final correction, the check of the 16 citations and the
+> decisions were mine; the five models that appear in the results (Gemini, Qwen, Mistral and
+> Llama) are the ones I tested, not working tools.
 
-Produced by a language model by design, as the assignment requires:
+**What the files of the project add to that statement:**
 
-- **Deep research reports.** The two reports of Step 7 are generated by an AI research tool
-  and kept in `docs/research/`, whose README names the tool. The reports now in that folder
-  were produced by Claude run as a deep-research agent, started from the Claude Code session
-  that built the tooling and not typed by the author into a chat tool. They are the object
-  of the verification in Step 8, not its result.
-- **Judge model.** The second grading in `resultados.csv` (`correccion_juez`) is produced by a
-  language model, as Step 4 requires.
+- The 90 final grades are identical to the first grading made by Claude, and they reuse its comments, six
+  of them shortened ([`data/grading/`](data/grading/)).
+- Claude picked the 16 citations of Step 8, checked them first and drafted their verdicts and comments.
+- Claude also wrote the two research reports of Step 7, and the judge model is a Claude model.
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Complete the disclosure. State how the human grades were made once they exist, state any other use of AI tools in this project, and confirm which parts are your own work.
+**What Claude did, part by part:**
+
+- **Phenomenon.** Claude suggested it in a brainstorming session and the author chose it.
+- **Test cases.** Claude drafted the 18 cases, following a brief that it had also written, and proposed
+  their criteria and the general rules. AI agents reviewed the cases for ambiguities. Claude then
+  proposed five more grading decisions; the author accepted four, changed the one on invented sources
+  and added one on priority.
+- **Experiment.** Claude wrote the system prompt (`config/prompts/system.txt`) and the two judge prompts,
+  and chose the five models, the judge, the parameters and the rule that gives each model its kind. The
+  author reviewed and approved them without rewriting them.
+- **Grading.** Claude prepared the grading sheets, proposed the 90 grades and filled the sheets in.
+- **Answers of the author in this document.** They are the prediction and the reasons in Step 1, the
+  role of the linguist in Step 2, case 5 in Step 4, the analysis in Step 5, the tool in Step 7, the
+  answers of Steps 9 and 10, and Part 3. The author handed them in in Spanish. Claude asked the
+  questions, supplied the facts, listed five failures to choose from, was used to draft texts and
+  translated the answers.
+- **Corrections to those answers.** While translating, Claude corrected the statements that did not match
+  the sources or the data. The largest change is in the comparison with the leaderboards: the original
+  answer said that the positions hardly matched, and Artificial Analysis keeps the same order.
+- **Facts.** AI agents collected and checked the data pages on [leaderboards](docs/research/leaderboards.md),
+  [strategies](docs/research/strategies.md) and [job offers and study plans](docs/research/jobs-and-plans.md).
+  `docs/research/claims-index.md` was extracted from the two reports with a script.
+- **Code and the rest of the text.** `evaluar.py`, the `rumor_to_fact` package, the tests, the CI workflow,
+  the rest of this README, the dataset card, the documents under `docs/`, the banner, the licence notices
+  and the other project files.
+- **Tests of the tooling.** The demo fixtures in `examples/demo/`, the live smoke run and the
+  [live run on realistic prompts](docs/evidence/realistic-live-run.md), whose eight cases and 24 labelled
+  answers were also written by an AI agent. None of them is part of the dataset.
+
+Two parts are produced by a language model because the assignment asks for it: the deep research reports
+of Step 7, generated by Claude run as a deep-research agent, and the judge grades in `correccion_juez`.
 
 ## Reproducibility
 
-Once the evaluation has been run, everything needed to repeat it is in the repository: the
+Everything needed to repeat the evaluation is in the repository: the
 cases, the config with the model ids and the shared parameters, the prompts, the locked
 dependencies (`uv.lock`) and the raw responses of every run. The exact commands, what the
 cache does, and how calls and cost are accounted for are in
@@ -888,8 +1046,8 @@ answered at the time of the run.
 rumor-to-fact/
 ├── README.md            the project document (this file)
 ├── casos.csv            the test cases
-├── resultados.csv       the model answers with the human and the judge grades
-├── ficha-dataset.md     the dataset card published on Hugging Face
+├── resultados.csv       the model answers with the author and the judge grades
+├── ficha-dataset.md     the dataset card for Hugging Face
 ├── evaluar.py           the script that sends the cases to the models
 ├── config/              evaluation.toml (models, parameters, judge, case groups) and the prompts
 ├── src/rumor_to_fact/   the package behind evaluar.py and the rtf command
@@ -897,6 +1055,8 @@ rumor-to-fact/
 ├── examples/demo/       AI-written demo fixtures and their smoke-run output, not the dataset
 ├── data/raw/            raw API responses of every run (JSONL)
 ├── data/runs/           one manifest per run (JSON)
+├── data/grading/        the first grading made by Claude, the origin of the author grades
+├── data/judge/          the judge grades with each version of the prompt
 ├── docs/                architecture, reproducibility, rubric traceability, evidence, research
 └── .github/             CI workflow, Dependabot, issue and pull request templates
 ```
@@ -926,8 +1086,8 @@ in Spanish for that reason. The design of the package is explained in
 ## Licence and citation
 
 - Code: [MIT](LICENSE).
-- Data (`casos.csv` and the dataset published from it, and the author's grades and
-  justifications in `resultados.csv`): [CC BY 4.0](LICENSE-DATA), as the assignment requires.
+- Data (`casos.csv` and the dataset prepared from it, and the `correccion` and
+  `justificacion` columns of `resultados.csv`): [CC BY 4.0](LICENSE-DATA), as the assignment requires.
   The same notice says what applies to the model outputs and to the research reports.
 
 To cite the project, use the metadata in [`CITATION.cff`](CITATION.cff); GitHub shows it

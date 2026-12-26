@@ -25,12 +25,12 @@ The data moves through three stages, and each stage can be rebuilt from the one 
 | Stage | Files | Written by | Rule |
 |---|---|---|---|
 | Bronze | `data/raw/*.jsonl`, `data/runs/*.json` | `rtf run`, `evaluar.py`, `rtf judge` | Raw API exchanges, append-only and never edited, plus one manifest per run with the prompt, the parameters and the models. Credentials are scrubbed before a line is written. |
-| Silver | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` | One row per case, model and repetition: the answer, the human grade and the judge grade. |
+| Silver | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` | One row per case, model and repetition: the answer, the author grade and the judge grade. |
 | Gold | The `AUTO` blocks of `README.md`, `docs/evidence/` | `rtf report`, `rtf evidence` | The README tables are computed from the silver file, the evidence pages from the bronze files. Never edited by hand; `rtf report --check` fails in CI when the README blocks are stale. |
 
 ```mermaid
 flowchart LR
-    cases["casos.csv<br/>hand-written cases"]
+    cases["casos.csv<br/>test cases"]
     config["config/evaluation.toml<br/>models, parameters, judge, prompts, case groups"]
     api[("OpenRouter API")]
 
@@ -51,7 +51,7 @@ flowchart LR
     run <-->|"ChatClient"| api
     run --> raw
     run --> results
-    results --> grade["rtf grade<br/>human, blind"]
+    results --> grade["rtf grade<br/>author, blind"]
     grade --> results
     results --> judge["rtf judge<br/>LLM judge"]
     config --> judge
@@ -96,8 +96,8 @@ lets the whole test suite run without the network: tests inject `FakeChatClient`
 
 These are the failure modes the code is built and tested against.
 
-1. **Re-running never destroys human grades.** `merge_run` matches rows by case, model and
-   repetition. A row with a human grade keeps its answer and its grades whatever the new
+1. **Re-running never destroys author grades.** `merge_run` matches rows by case, model and
+   repetition. A row with an author grade keeps its answer and its grades whatever the new
    run returned; only `--replace-graded` lets a run replace it, after a backup. A failed
    call or a dry-run placeholder never replaces a stored answer.
 2. **CSV cells round-trip exactly.** Commas, quotes, line breaks, accents and «angle quotes»

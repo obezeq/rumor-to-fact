@@ -6,8 +6,8 @@ labels: dataset
 ---
 
 <!--
-The test cases, their criteria and their grades are the author's own work for a class
-assignment. Feedback is welcome, and the author decides what to do with it. Pull requests
+The test cases, their criteria and their grades belong to an individual class assignment, and were
+drafted with Claude. Feedback is welcome, and the author decides what to do with it. Pull requests
 that rewrite cases cannot be accepted.
 -->
 

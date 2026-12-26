@@ -1,5 +1,7 @@
 # 18 casos: el condicional de rumor
 
+Los 18 casos se redactaron con Claude, que también propuso los criterios y las reglas.
+
 ## Predicción (escrita antes de probar ningún modelo)
 
 Creo que la tarea que más va a fallar es el titular, porque con ocho palabras lo primero que se quita es el «habría», y que el modelo que más fallará será el más pequeño de los que probemos.

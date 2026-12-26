@@ -16,9 +16,9 @@ class MergeOutcome:
         rows: The rows to write to the results file.
         kept_answers: Failed calls and dry-run placeholders that were dropped because
             something better was already stored.
-        kept_graded: Rows with a human grade that kept their stored answer and grades
+        kept_graded: Rows with an author grade that kept their stored answer and grades
             although the run returned another answer.
-        cleared_grades: Stored rows that were replaced and so lost their human grade.
+        cleared_grades: Stored rows that were replaced and so lost their author grade.
         cleared_judge_grades: Stored rows that were replaced and so lost their judge grade.
     """
 
@@ -54,7 +54,7 @@ def merge_run(
 
     - A failed call never replaces anything but another failed call, and a dry-run
       placeholder never replaces anything but another placeholder.
-    - A stored row with a human grade is never replaced by a different answer: providers
+    - A stored row with an author grade is never replaced by a different answer: providers
       are not deterministic, so a re-run would otherwise wipe the author's grading. The
       new answer stays in the raw log. ``replace_graded`` turns this rule off.
     - Anything else follows ``merge_results``: an unchanged answer keeps its grades and a

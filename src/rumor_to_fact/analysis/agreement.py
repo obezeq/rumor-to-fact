@@ -1,4 +1,4 @@
-"""Agreement between the human grades and the judge grades."""
+"""Agreement between the author grades and the judge grades."""
 
 from dataclasses import dataclass
 
@@ -11,7 +11,7 @@ type ConfusionMatrix = tuple[tuple[int, ...], ...]
 
 @dataclass(frozen=True)
 class Disagreement:
-    """A row that the human grader and the judge graded differently."""
+    """A row that the author and the judge graded differently."""
 
     case_id: int
     model: str
@@ -22,13 +22,13 @@ class Disagreement:
 
 @dataclass(frozen=True)
 class AgreementReport:
-    """How far the judge grades match the human grades.
+    """How far the judge grades match the author grades.
 
     Attributes:
         n: Rows graded by both.
         raw_agreement: Share of those rows with the same grade; None when ``n`` is 0.
         kappa: Cohen's kappa; None when it is undefined (see ``cohen_kappa``).
-        confusion: Counts with the human grade on rows and the judge grade on columns,
+        confusion: Counts with the author grade on rows and the judge grade on columns,
             both in ``GRADE_ORDER``.
         disagreements: The rows graded differently, in file order.
     """
@@ -43,8 +43,8 @@ class AgreementReport:
 def agreement(rows: list[ResultRow]) -> AgreementReport:
     """Compare the two grades on every row that has both.
 
-    Failed calls are compared like any other row: they only count when both the human
-    grader and the judge actually graded them.
+    Failed calls are compared like any other row: they only count when both the author
+    and the judge actually graded them.
     """
     counts = [[0] * len(GRADE_ORDER) for _ in GRADE_ORDER]
     disagreements: list[Disagreement] = []

@@ -15,7 +15,7 @@ type ReasoningEffort = Literal["none", "minimal", "low", "medium", "high"]
 
 
 class Grade(StrEnum):
-    """Grade given to one model answer, by the human grader or by the judge model."""
+    """Grade given to one model answer, by the author or by the judge model."""
 
     CORRECT = "correcta"
     PARTIAL = "parcialmente correcta"
@@ -31,7 +31,7 @@ class ModelKind(StrEnum):
 
 
 class Case(BaseModel, frozen=True):
-    """One row of ``casos.csv``: a hand-written test case and its grading criterion."""
+    """One row of ``casos.csv``: a test case and its grading criterion."""
 
     id: int
     entrada: str

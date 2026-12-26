@@ -1,4 +1,4 @@
-"""Reader for ``casos.csv``, the hand-written test cases."""
+"""Reader for ``casos.csv``, the test cases."""
 
 from pathlib import Path
 

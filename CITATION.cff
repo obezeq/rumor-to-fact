@@ -2,13 +2,12 @@ cff-version: 1.2.0
 message: "If you use this software or its dataset, please cite it using the metadata in this file."
 title: "rumor-to-fact: an evaluation of the Spanish reportative conditional in language models"
 abstract: >-
-  An evaluation harness for hand-written test cases about the Spanish reportative conditional
-  (condicional de rumor). It sends the cases to several language models and supports grading
-  of the answers by a human and by an LLM judge.
+  An evaluation of the Spanish reportative conditional (condicional de rumor) in language models.
+  The 18 test cases were drafted with Claude. The harness sends them to five models and compares
+  two gradings of the answers: one proposed by Claude and handed in by the author, and one from an
+  LLM judge.
 type: software
-# Before delivery, the author should replace the entry below with the person form
-# (given-names, family-names, optional alias) and add date-released. The version is added
-# with the first tagged release.
+# date-released and version are added with the first tagged release.
 authors:
   - name: obezeq
 repository-code: "https://github.com/obezeq/rumor-to-fact"

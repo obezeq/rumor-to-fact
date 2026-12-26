@@ -52,7 +52,7 @@ def test_an_empty_project_has_everything_pending() -> None:
     assert progress([], [], config()) == [
         ProgressItem(label="Cases written", detail="0 of 15 to 20", done=False),
         ProgressItem(label="Responses collected", detail="0 (no cases written yet)", done=False),
-        ProgressItem(label="Human grades", detail="0 (no answers to grade yet)", done=False),
+        ProgressItem(label="Author grades", detail="0 (no answers to grade yet)", done=False),
         ProgressItem(label="Judge grades", detail="0 (no answers to grade yet)", done=False),
     ]
 
@@ -99,7 +99,7 @@ def test_grades_are_counted_per_grader() -> None:
 
     items = progress(cases(3), rows, config(models=1))
 
-    assert items[2] == ProgressItem(label="Human grades", detail="2 of 3", done=False)
+    assert items[2] == ProgressItem(label="Author grades", detail="2 of 3", done=False)
     assert items[3] == ProgressItem(label="Judge grades", detail="1 of 3", done=False)
 
 
@@ -117,7 +117,7 @@ def test_a_failed_call_needs_no_grade() -> None:
 
     item = progress(cases(2), rows, config(models=1))[2]
 
-    assert item == ProgressItem(label="Human grades", detail="1 of 1", done=True)
+    assert item == ProgressItem(label="Author grades", detail="1 of 1", done=True)
 
 
 def test_rows_of_a_model_or_a_case_that_is_gone_are_not_collected_responses() -> None:
@@ -155,7 +155,7 @@ def test_dry_run_placeholders_are_not_collected_responses_and_need_no_grade() ->
         label="Responses collected", detail="0 of 2 (2 dry-run placeholders)", done=False
     )
     assert items[2] == ProgressItem(
-        label="Human grades", detail="0 (no answers to grade yet)", done=False
+        label="Author grades", detail="0 (no answers to grade yet)", done=False
     )
 
 
@@ -168,9 +168,9 @@ def test_a_row_that_names_its_model_by_label_is_a_collected_response() -> None:
 def test_the_checklist_marks_done_and_pending_items() -> None:
     items = [
         ProgressItem(label="Cases written", detail="15 of 15 to 20", done=True),
-        ProgressItem(label="Human grades", detail="0 of 30", done=False),
+        ProgressItem(label="Author grades", detail="0 of 30", done=False),
     ]
 
     assert render_checklist(items) == (
-        "- [x] Cases written: 15 of 15 to 20\n- [ ] Human grades: 0 of 30"
+        "- [x] Cases written: 15 of 15 to 20\n- [ ] Author grades: 0 of 30"
     )

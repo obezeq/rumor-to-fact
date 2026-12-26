@@ -27,7 +27,7 @@ class ProgressItem:
 def progress(
     cases: list[Case], rows: list[ResultRow], config: EvaluationConfig
 ) -> list[ProgressItem]:
-    """Measure how far the evaluation is: cases, responses, human grades, judge grades."""
+    """Measure how far the evaluation is: cases, responses, author grades, judge grades."""
     return [
         ProgressItem(
             label="Cases written",
@@ -35,7 +35,7 @@ def progress(
             done=MIN_CASES <= len(cases) <= MAX_CASES,
         ),
         _responses(cases, rows, config),
-        _grades("Human grades", rows, "human"),
+        _grades("Author grades", rows, "human"),
         _grades("Judge grades", rows, "judge"),
     ]
 

@@ -1,4 +1,4 @@
-"""The ``rtf ab-judge`` command: compare judge prompt versions against the human grades."""
+"""The ``rtf ab-judge`` command: compare judge prompt versions against the author grades."""
 
 from pathlib import Path
 from typing import Annotated
@@ -35,19 +35,19 @@ def ab_judge(
     ],
     results: ResultsOption = None,
 ) -> None:
-    """Compare judge prompt versions: agreement and kappa of each against the human grades."""
+    """Compare judge prompt versions: agreement and kappa of each against the author grades."""
     human_rows = load_results(results)
     variant_rows = {
         name: load_results(_existing(name, path)) for name, path in _parse_variants(variant).items()
     }
     scores = compare_judge_variants(human_rows, variant_rows)
     if not any(score.n for score in scores):
-        typer.echo("No results yet: no answer has both a human grade and a variant's grade.")
+        typer.echo("No results yet: no answer has both an author grade and a variant's grade.")
         return
     typer.echo(_scores_table(scores))
     winner = pick_winner(scores)
     typer.echo(
-        f"\nWinner: {winner.name} (closest to the human grades on the answers every "
+        f"\nWinner: {winner.name} (closest to the author grades on the answers every "
         "variant graded)."
         if winner
         else f"\nNo winner: {no_winner_reason(scores)}."
@@ -95,7 +95,7 @@ def _scores_table(scores: list[VariantScore]) -> str:
 
 def _differences_table(differences: list[VariantDifference], names: list[str]) -> str:
     return markdown_table(
-        ["Case", "Model", "Human", *names],
+        ["Case", "Model", "Author", *names],
         [
             [
                 item.case_id,

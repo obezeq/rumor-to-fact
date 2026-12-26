@@ -14,6 +14,6 @@ def register(app: typer.Typer) -> None:
 def status(
     cases: CasesOption = None, results: ResultsOption = None, config: ConfigOption = None
 ) -> None:
-    """Show how far the evaluation is: cases, responses, human grades and judge grades."""
+    """Show how far the evaluation is: cases, responses, author grades and judge grades."""
     project = load_project(cases, results, config)
     typer.echo(render_checklist(progress(project.cases, project.rows, project.config)))

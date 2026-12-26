@@ -162,7 +162,7 @@ def test_empty_data_gives_a_pending_checklist_and_no_results_yet() -> None:
     assert blocks["status"] == (
         "- [ ] Cases written: 0 of 15 to 20\n"
         "- [ ] Responses collected: 0 (no cases written yet)\n"
-        "- [ ] Human grades: 0 (no answers to grade yet)\n"
+        "- [ ] Author grades: 0 (no answers to grade yet)\n"
         "- [ ] Judge grades: 0 (no answers to grade yet)"
     )
     assert blocks["accuracy"] == "No results yet."
@@ -178,7 +178,7 @@ def test_the_status_block_shows_real_counts() -> None:
     assert status.splitlines() == [
         "- [x] Cases written: 15 of 15 to 20",
         "- [ ] Responses collected: 2 of 30",
-        "- [x] Human grades: 2 of 2",
+        "- [x] Author grades: 2 of 2",
         "- [ ] Judge grades: 1 of 2",
     ]
 
@@ -216,7 +216,7 @@ def test_the_models_block_says_when_there_is_no_seed() -> None:
     assert "seed none" in models
 
 
-def test_the_accuracy_block_puts_human_and_judge_side_by_side() -> None:
+def test_the_accuracy_block_puts_author_and_judge_side_by_side() -> None:
     rows = [
         row(1, SMALL, C, C),
         row(2, SMALL, P, I),
@@ -229,7 +229,7 @@ def test_the_accuracy_block_puts_human_and_judge_side_by_side() -> None:
     lines = build_readme_blocks(cases(3), rows, config())["accuracy"].splitlines()
 
     assert lines[0] == (
-        "| Model | Kind | Human graded | Human C / P / I | Human accuracy | Human lenient "
+        "| Model | Kind | Author graded | Author C / P / I | Author accuracy | Author lenient "
         "| Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |"
     )
     assert lines[2] == (
@@ -320,7 +320,7 @@ def test_the_tasks_block_counts_the_correct_answers_of_each_grader_per_group() -
     rows = [*graded(SMALL, P, I, C, I), *graded(LARGE, C, C, C, C)]
 
     assert tasks_block(rows) == (
-        "Human grades:\n\n"
+        "Author grades:\n\n"
         "| Model | First (1-2) | Second (3) | All 3 rumour cases | Check (4) |\n"
         "| --- | --- | --- | --- | --- |\n"
         "| Large | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |\n"
@@ -340,8 +340,8 @@ def test_the_tasks_block_says_when_a_grader_has_graded_nothing() -> None:
 
     block = tasks_block(rows)
 
-    assert block.startswith("Human grades: none yet.\n\nJudge grades:\n\n| Model |")
-    assert "Human grades:" not in block.removeprefix("Human grades: none yet.")
+    assert block.startswith("Author grades: none yet.\n\nJudge grades:\n\n| Model |")
+    assert "Author grades:" not in block.removeprefix("Author grades: none yet.")
 
 
 def test_the_tasks_block_puts_the_controls_last_and_names_separate_ids() -> None:
@@ -419,9 +419,9 @@ def test_the_agreement_block_reports_the_statistics_and_the_matrix() -> None:
         "- Raw agreement: 70.0%\n"
         "- Cohen's kappa: 0.52\n"
         "\n"
-        "Confusion matrix (rows: human grade, columns: judge grade):\n"
+        "Confusion matrix (rows: author grade, columns: judge grade):\n"
         "\n"
-        "| Human grade | correcta | parcialmente correcta | incorrecta |\n"
+        "| Author grade | correcta | parcialmente correcta | incorrecta |\n"
         "| --- | --- | --- | --- |\n"
         "| correcta | 4 | 1 | 0 |\n"
         "| parcialmente correcta | 1 | 1 | 1 |\n"
@@ -430,7 +430,7 @@ def test_the_agreement_block_reports_the_statistics_and_the_matrix() -> None:
         "<details>\n"
         "<summary>Disagreements (3)</summary>\n"
         "\n"
-        "| Case | Model | Human | Judge |\n"
+        "| Case | Model | Author | Judge |\n"
         "| --- | --- | --- | --- |\n"
         "| 5 | Small | correcta | parcialmente correcta |\n"
         "| 6 | Small | parcialmente correcta | correcta |\n"
@@ -462,5 +462,5 @@ def test_disagreements_show_the_repetition_when_there_are_several() -> None:
 
     block = build_readme_blocks([], rows, config(SMALL))["agreement"]
 
-    assert "| Case | Model | Repetition | Human | Judge |" in block
+    assert "| Case | Model | Repetition | Author | Judge |" in block
     assert "| 1 | Small | 2 | correcta | incorrecta |" in block

@@ -123,7 +123,7 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     judge_scores = {score.model: score for score in by_judge}
     human_scores = _model_scores(cases, rows, config, source="human")
     headers = ["Model", "Kind"]
-    for grader in ("Human", "Judge"):
+    for grader in ("Author", "Judge"):
         headers += [
             f"{grader} {column}" for column in ("graded", "C / P / I", "accuracy", "lenient")
         ]
@@ -191,7 +191,7 @@ def _tasks_block(cases: list[Case], rows: list[ResultRow], config: EvaluationCon
         *((_group_heading(group), group.cases) for group in groups if group.control),
     ]
     parts = [
-        _tasks_table("Human grades", columns, cases, rows, config, source="human"),
+        _tasks_table("Author grades", columns, cases, rows, config, source="human"),
         _tasks_table("Judge grades", columns, cases, rows, config, source="judge"),
     ]
     if any(NOT_AVAILABLE in part for part in parts):
@@ -280,7 +280,7 @@ def _agreement_block(report: AgreementReport, names: dict[str, str]) -> str:
         else decimal(report.kappa)
     )
     matrix = markdown_table(
-        ["Human grade", *(grade.value for grade in GRADE_ORDER)],
+        ["Author grade", *(grade.value for grade in GRADE_ORDER)],
         [
             [grade.value, *counts]
             for grade, counts in zip(GRADE_ORDER, report.confusion, strict=True)
@@ -290,7 +290,7 @@ def _agreement_block(report: AgreementReport, names: dict[str, str]) -> str:
         f"- Answers graded by both the author and the judge: {report.n}\n"
         f"- Raw agreement: {percent(report.raw_agreement)}\n"
         f"- Cohen's kappa: {kappa}\n\n"
-        "Confusion matrix (rows: human grade, columns: judge grade):\n\n"
+        "Confusion matrix (rows: author grade, columns: judge grade):\n\n"
         f"{matrix}\n\n"
         f"{_disagreements(report, names)}"
     )
@@ -300,7 +300,7 @@ def _disagreements(report: AgreementReport, names: dict[str, str]) -> str:
     if not report.disagreements:
         return "No disagreements."
     with_repetition = any(item.repetition != 1 for item in report.disagreements)
-    headers = ["Case", "Model", *(["Repetition"] if with_repetition else []), "Human", "Judge"]
+    headers = ["Case", "Model", *(["Repetition"] if with_repetition else []), "Author", "Judge"]
     table = markdown_table(
         headers,
         [

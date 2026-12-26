@@ -42,8 +42,9 @@ def test_the_variants_are_scored_and_the_winner_is_named(project: Path) -> None:
     assert "| Variant | Coverage | Compared | Agreement | Kappa |" in result.output
     assert "| v1 | 100.0% | 12 | 50.0% | 0.27 |" in result.output
     assert "| v2 | 100.0% | 12 | 100.0% | 1.00 |" in result.output
-    assert "Winner: v2" in result.output
+    assert "Winner: v2 (closest to the author grades" in result.output
     assert "Answers the variants graded differently: 6" in result.output
+    assert "| Case | Model | Author | v1 | v2 |" in result.output
     assert "| 2 | vendor/large | parcialmente correcta | incorrecta | parcialmente correcta |" in (
         result.output
     )
@@ -94,14 +95,14 @@ def test_empty_results_are_reported_without_failing(project: Path) -> None:
     assert "No results yet" in result.output
 
 
-def test_results_without_human_grades_are_reported_without_failing(project: Path) -> None:
+def test_results_without_author_grades_are_reported_without_failing(project: Path) -> None:
     write_results(project / "resultados.csv", rows([None, None], [None, None]))
     v1 = variant(project, "v1", [C, I])
 
     result = runner.invoke(app, ["ab-judge", "--variant", v1])
 
     assert result.exit_code == 0
-    assert "No results yet" in result.output
+    assert "No results yet: no answer has both an author grade" in result.output
 
 
 def test_another_main_results_file_can_be_given(project: Path) -> None:

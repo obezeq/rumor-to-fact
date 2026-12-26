@@ -8,8 +8,8 @@
   passed with the same coverage.
 - Re-run on 2026-12-22 on the branch `fix/audit-findings`: 716 tests passed, with a coverage
   of 99.96 % (1906 statements, 370 branches).
-- Re-run on 2026-12-26 on the branch `docs/author-answers`: 737 tests passed, with a coverage of 99.96 %
-  (1975 statements, 398 branches). The figures below are those of 2026-12-21.
+- Re-run on 2026-12-26 on the branch `docs/author-answers`: 738 tests passed, with a coverage of 99.96 %
+  (1978 statements, 400 branches). The figures below are those of 2026-12-21.
 - Network: the tests never reach the network and never read the real `.env`; see
   [`tests/README.md`](../../tests/README.md).
 

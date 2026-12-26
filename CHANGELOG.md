@@ -9,6 +9,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The 18 cases, one of them in full, in Step 2 of the README; the four vendors in the two leaderboards, in
+  Step 5; and a table that puts the three strategies side by side, in Step 9.
+- The raw logs and manifests of the two paid judge runs of 23 December.
+- The grading decisions in `docs/cases/casos.md`, with a note in the four headline cases they affect.
 - The answers of the author in Steps 2, 4, 5, 7, 9 and 10 and in Part 3 of the README, translated by
   Claude, which corrected the statements that did not match the sources.
 - The job offers and the study plans in the tables of Step 10.
@@ -39,7 +43,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   of cases. The groups are declared in `config/evaluation.toml`.
 - The judge grades with both prompts, and a first grading made by Claude, kept apart in
   `data/grading/`.
-- The grading decisions at the end of each criterion in `casos.csv`, fixed before any grade.
+- The grading decisions at the end of each criterion in `casos.csv`, taken after the models had answered.
 - The first run of the five models on the 18 cases: 90 answers.
 - The 18 test cases in `casos.csv`, drafted with Claude, with the original notes in `docs/cases/casos.md`.
 - Step 8: 16 citations of the two research reports verified, with the summary of the verdicts.
@@ -76,6 +80,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The rubric map links to the exact headings and files, and the table of contents of the README lists them.
+- The accuracy table of the README starts with the percentages, and the results by task show one table
+  when both gradings give the same counts.
 - The README, the dataset card, the licence notice, the citation file and the rubric map state who made
   the cases and the grades: the cases were drafted with Claude, and the grades were proposed by Claude and
   are not an independent human grading.
@@ -112,6 +119,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Earlier commits, merge messages and README versions called the cases author-written and the grades human.
+  That was wrong: the cases were drafted with Claude and the grades were proposed by Claude.
+- The prediction of Step 1 is dated before the run on the 18 cases, not before any run: a test on eight
+  AI-written prompts had been run earlier that day.
 - An answer whose whole token limit went on hidden reasoning is recorded as truncated, not as
   empty, and a truncated answer is never cached.
 - A run stops before any call when two cases share an id; one of them used to be lost.

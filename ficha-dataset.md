@@ -2,11 +2,13 @@
 license: cc-by-4.0
 language:
   - es
+  - en
 annotations_creators:
   - machine-generated
 language_creators:
   - machine-generated
 task_categories:
+  - question-answering
   - summarization
   - translation
   - text-generation
@@ -71,6 +73,11 @@ change the grade. There are three labels, in Spanish:
   doubted and the other stated, or a translation has *would have* and nothing else.
 - `incorrecta` (incorrect): the rumour is stated as a fact, or a fact is presented as a rumour.
 
+Each criterion ends with a block headed «Decisiones del autor antes de corregir». Those decisions were taken
+after the models had answered. Claude proposed five of them; the author accepted four, changed one and added
+a sixth. In cases 7, 8, 9 and 17 the criterion first makes a headline of more than 8 words partially correct,
+and the decision on length at the end of the same cell overrides that condition.
+
 ## Results of the models tested
 
 Each model answered each case once, on 22 December 2026, with the same instructions and a temperature of
@@ -83,6 +90,9 @@ Each model answered each case once, on 22 December 2026, with the same instructi
 | Mistral Large 4 | Open weights | 13 | 0 | 5 | 72.2% |
 | Mistral Small 4 | Open weights | 12 | 0 | 6 | 66.7% |
 | Llama 3.2 3B Instruct | Small | 5 | 4 | 9 | 27.8% |
+
+For case 5 of Mistral Small 4 the author later preferred `parcialmente correcta`; the stored grade was not
+changed. The accuracy is the same either way.
 
 **Who graded.** The grades were proposed by Claude and handed in by the author, who states that the final
 correction was theirs. They are identical to the first grading made by Claude, so they are not an

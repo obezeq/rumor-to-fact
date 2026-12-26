@@ -1,8 +1,8 @@
 # Claims index of the deep research reports
 
-This file lists every passage of the two reports that carries a citation, so that the author
-can choose the claims to verify in Step 8 of the assignment (at least eight per report). It
-is a mechanical extraction and nothing more: it copies text from the reports and URLs from
+This file lists every passage of the two reports that carries a citation. It was made to choose
+the claims to verify in Step 8 of the assignment (at least eight per report); Claude picked the
+16 that were checked. It is a mechanical extraction and nothing more: it copies text from the reports and URLs from
 their reference lists. It does not say whether a source exists, whether it supports the
 claim, or which claims are worth choosing. The verification is in the
 [README](../../README.md#step-8-source-verification), not here.

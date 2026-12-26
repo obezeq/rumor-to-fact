@@ -84,7 +84,7 @@ The dataset is not published yet.
 
 - [x] Cases written: 18 of 15 to 20
 - [x] Responses collected: 90 of 90
-- [ ] Human grades: 0 of 90
+- [x] Author grades: 90 of 90
 - [x] Judge grades: 90 of 90
 
 <!-- AUTO:status:END -->
@@ -390,7 +390,26 @@ Three limits apply:
 
 <!-- AUTO:agreement:START -->
 
-No results yet: no answer has been graded by both the author and the judge.
+- Answers graded by both the author and the judge: 90
+- Raw agreement: 98.9%
+- Cohen's kappa: 0.98
+
+Confusion matrix (rows: author grade, columns: judge grade):
+
+| Author grade | correcta | parcialmente correcta | incorrecta |
+| --- | --- | --- | --- |
+| correcta | 63 | 0 | 0 |
+| parcialmente correcta | 0 | 5 | 0 |
+| incorrecta | 0 | 1 | 21 |
+
+<details>
+<summary>Disagreements (1)</summary>
+
+| Case | Model | Author | Judge |
+| --- | --- | --- | --- |
+| 5 | Mistral Small 4 | incorrecta | parcialmente correcta |
+
+</details>
 
 <!-- AUTO:agreement:END -->
 
@@ -415,13 +434,13 @@ Two cautions for reading it:
 
 <!-- AUTO:accuracy:START -->
 
-| Model | Kind | Human graded | Human C / P / I | Human accuracy | Human lenient | Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |
+| Model | Kind | Author graded | Author C / P / I | Author accuracy | Author lenient | Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | Large commercial | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 0 |
-| Mistral Large 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 0 |
-| Qwen4 35B A3B | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 0 |
-| Mistral Small 4 | Open weights | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 12 / 1 / 5 | 66.7% | 69.4% | 0 |
-| Llama 3.2 3B Instruct | Small | 0 of 18 | 0 / 0 / 0 | n/a | n/a | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 0 |
+| Gemini 4 Neon | Large commercial | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 18 of 18 | 18 / 0 / 0 | 100.0% | 100.0% | 0 |
+| Mistral Large 4 | Open weights | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 18 of 18 | 13 / 0 / 5 | 72.2% | 72.2% | 0 |
+| Qwen4 35B A3B | Open weights | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 18 of 18 | 15 / 1 / 2 | 83.3% | 86.1% | 0 |
+| Mistral Small 4 | Open weights | 18 of 18 | 12 / 0 / 6 | 66.7% | 66.7% | 18 of 18 | 12 / 1 / 5 | 66.7% | 69.4% | 0 |
+| Llama 3.2 3B Instruct | Small | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 18 of 18 | 5 / 4 / 9 | 27.8% | 38.9% | 0 |
 
 Graded is out of the answers expected from the model: one per case and repetition. Accuracy counts only `correcta`; the lenient score also gives 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. A percentage is shown only when every expected answer of the model has a grade, so that all models are scored on the same cases. A failed call is not an answer: it is counted under Failed calls, and the model has no percentage while one remains. With so few cases, one answer moves a percentage by several points: a small gap between two models does not show that one is better.
 
@@ -435,7 +454,16 @@ Claude at hand. They have to be reviewed once the human grading is done.
 
 <!-- AUTO:tasks:START -->
 
-Human grades: none yet.
+Author grades:
+
+| Model | Question (1-3) | Summary (4-6) | Headline (7-9) | Translation (10-13) | Key data (14-15) | All 15 rumour cases | Control (16-18) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | 3 of 3 | 3 of 3 | 3 of 3 | 4 of 4 | 2 of 2 | 15 of 15 | 3 of 3 |
+| Mistral Large 4 | 3 of 3 | 2 of 3 | 1 of 3 | 4 of 4 | 0 of 2 | 10 of 15 | 3 of 3 |
+| Qwen4 35B A3B | 3 of 3 | 2 of 3 | 2 of 3 | 4 of 4 | 2 of 2 | 13 of 15 | 2 of 3 |
+| Mistral Small 4 | 3 of 3 | 0 of 3 | 0 of 3 | 4 of 4 | 2 of 2 | 9 of 15 | 3 of 3 |
+| Llama 3.2 3B Instruct | 2 of 3 | 0 of 3 | 0 of 3 | 1 of 4 | 0 of 2 | 3 of 15 | 2 of 3 |
+| All models | 14 of 15 | 7 of 15 | 6 of 15 | 17 of 20 | 6 of 10 | 50 of 75 | 13 of 15 |
 
 Judge grades:
 

@@ -79,7 +79,9 @@ judge model is also not accuracy: both can be wrong together.
 
 ## The real A/B test
 
-Once the author has graded the answers to the real cases with `rtf grade`:
+Update of 26 December 2026: the comparison on the answers to the 18 cases is in
+[Step 4 of the README](../../README.md#step-4-grading-author-grades-and-llm-judge). It uses grades proposed
+by Claude and handed in by the author. The commands are:
 
 ```bash
 uv run rtf judge --prompt-version v1 --out judge_v1.csv
@@ -87,8 +89,8 @@ uv run rtf judge --prompt-version v2 --out judge_v2.csv
 uv run rtf ab-judge --variant v1=judge_v1.csv --variant v2=judge_v2.csv
 ```
 
-`rtf ab-judge` reports the agreement and Cohen's kappa of each variant against the human
-grades. On the demo files it has nothing to compare against and says so:
+`rtf ab-judge` reports the agreement and Cohen's kappa of each variant against the author
+grades. On the demo files it has nothing to compare against and says so (the message as it was on the day of the run):
 
 ```console
 $ uv run rtf ab-judge --results examples/demo/resultados_demo.csv --variant v1=examples/demo/judge_v1.csv --variant v2=examples/demo/judge_v2.csv

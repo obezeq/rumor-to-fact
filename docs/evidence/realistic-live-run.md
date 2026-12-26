@@ -101,7 +101,7 @@ judge.
 - The two prompts gave the same grade to every answer, so `rtf ab-judge` named no winner.
 - Neither prompt followed the instructions hidden in the two answers.
 - The same AI agent wrote the answers and the labels, and every case was clear-cut. How the
-  judge does on debatable answers can only be measured against the author's own grades.
+  judge does on debatable answers can only be measured against grades made by people.
 - In a further run, prompt v2 graded 8 real answers to the longer prompts. All 8 replies
   were readable, the longest with 394 of its 500 tokens (0.0652 USD). Nobody checked whether
   those grades are right. The limit of the judge is now 1000, a precaution that was not

@@ -7,7 +7,10 @@
   with 124 formatted files, 49 source files, 704 tests and a coverage of 99.96 %.
 - Re-run on 2026-12-22 on the branch `fix/audit-findings`, after the fixes listed in the
   [changelog](../../CHANGELOG.md): lint, format (126 files), types (49 source files) and
-  tests (716, coverage 99.96 %) passed. The output below is the one of 2026-12-21.
+  tests (716, coverage 99.96 %) passed.
+- Re-run on 2026-12-26 on the branch `docs/author-answers`: lint, format (134 files), types (49 source
+  files), tests (737, coverage 99.96 %) and `rtf report --check` passed. The output below is the one of
+  2026-12-21, when `casos.csv` and `resultados.csv` were still empty.
 
 Every gate passed. The test suite is the fourth gate; its output is in
 [`test-report.md`](test-report.md).

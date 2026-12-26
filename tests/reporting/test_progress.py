@@ -50,7 +50,9 @@ def row(
 
 def test_an_empty_project_has_everything_pending() -> None:
     assert progress([], [], config()) == [
-        ProgressItem(label="Cases written", detail="0 of 15 to 20", done=False),
+        ProgressItem(
+            label="Cases written", detail="0 (the assignment asks for 15 to 20)", done=False
+        ),
         ProgressItem(label="Responses collected", detail="0 (no cases written yet)", done=False),
         ProgressItem(label="Author grades", detail="0 (no answers to grade yet)", done=False),
         ProgressItem(label="Judge grades", detail="0 (no answers to grade yet)", done=False),
@@ -60,7 +62,7 @@ def test_an_empty_project_has_everything_pending() -> None:
 def test_cases_are_done_between_fifteen_and_twenty() -> None:
     assert not progress(cases(14), [], config())[0].done
     assert progress(cases(15), [], config())[0] == ProgressItem(
-        label="Cases written", detail="15 of 15 to 20", done=True
+        label="Cases written", detail="15 (the assignment asks for 15 to 20)", done=True
     )
     assert progress(cases(20), [], config())[0].done
     assert not progress(cases(21), [], config())[0].done
@@ -167,10 +169,12 @@ def test_a_row_that_names_its_model_by_label_is_a_collected_response() -> None:
 
 def test_the_checklist_marks_done_and_pending_items() -> None:
     items = [
-        ProgressItem(label="Cases written", detail="15 of 15 to 20", done=True),
+        ProgressItem(
+            label="Cases written", detail="15 (the assignment asks for 15 to 20)", done=True
+        ),
         ProgressItem(label="Author grades", detail="0 of 30", done=False),
     ]
 
     assert render_checklist(items) == (
-        "- [x] Cases written: 15 of 15 to 20\n- [ ] Author grades: 0 of 30"
+        "- [x] Cases written: 15 (the assignment asks for 15 to 20)\n- [ ] Author grades: 0 of 30"
     )

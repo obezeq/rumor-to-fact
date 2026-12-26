@@ -31,7 +31,7 @@ def progress(
     return [
         ProgressItem(
             label="Cases written",
-            detail=f"{len(cases)} of {MIN_CASES} to {MAX_CASES}",
+            detail=f"{len(cases)} (the assignment asks for {MIN_CASES} to {MAX_CASES})",
             done=MIN_CASES <= len(cases) <= MAX_CASES,
         ),
         _responses(cases, rows, config),

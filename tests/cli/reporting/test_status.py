@@ -21,7 +21,7 @@ def test_an_empty_project_shows_everything_pending(project: Path) -> None:
 
     assert result.exit_code == 0
     assert result.output.splitlines() == [
-        "- [ ] Cases written: 0 of 15 to 20",
+        "- [ ] Cases written: 0 (the assignment asks for 15 to 20)",
         "- [ ] Responses collected: 0 (no cases written yet)",
         "- [ ] Author grades: 0 (no answers to grade yet)",
         "- [ ] Judge grades: 0 (no answers to grade yet)",
@@ -43,7 +43,7 @@ def test_the_checklist_shows_real_counts(project: Path, write_cases: Callable[..
 
     assert result.exit_code == 0
     assert result.output.splitlines() == [
-        "- [x] Cases written: 15 of 15 to 20",
+        "- [x] Cases written: 15 (the assignment asks for 15 to 20)",
         "- [ ] Responses collected: 2 of 30 (1 failed call)",
         "- [ ] Author grades: 1 of 2",
         "- [ ] Judge grades: 0 of 2",
@@ -62,7 +62,7 @@ def test_other_files_can_be_given(project: Path, write_cases: Callable[..., None
     )
 
     assert result.exit_code == 0
-    assert "- [ ] Cases written: 5 of 15 to 20" in result.output
+    assert "- [ ] Cases written: 5 (the assignment asks for 15 to 20)" in result.output
     assert "- [ ] Responses collected: 1 of 10" in result.output
 
 

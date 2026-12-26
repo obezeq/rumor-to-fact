@@ -123,18 +123,21 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     judge_scores = {score.model: score for score in by_judge}
     human_scores = _model_scores(cases, rows, config, source="human")
     headers = ["Model", "Kind"]
-    for grader in ("Author", "Judge"):
-        headers += [
-            f"{grader} {column}" for column in ("graded", "C / P / I", "accuracy", "lenient")
-        ]
+    for column in ("accuracy", "lenient", "C / P / I", "graded"):
+        headers += [f"{grader} {column}" for grader in ("Author", "Judge")]
     table = markdown_table(
         [*headers, "Failed calls"],
         [
             [
                 names.get(human.model, human.model),
                 _kind_label(human.kind),
-                *_score_cells(human),
-                *_score_cells(judge_scores[human.model]),
+                *(
+                    cell
+                    for pair in zip(
+                        _score_cells(human), _score_cells(judge_scores[human.model]), strict=True
+                    )
+                    for cell in pair
+                ),
                 human.errors,
             ]
             for human in human_scores
@@ -143,14 +146,9 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     labels = [f"`{grade.value}`" for grade in GRADE_ORDER]
     return (
         f"{table}\n\n"
-        "Graded is out of the answers expected from the model: one per case and repetition. "
         f"Accuracy counts only {labels[0]}; the lenient score also gives {PARTIAL_CREDIT:g} "
         f"points to {labels[1]}. C / P / I are the counts of {labels[0]}, {labels[1]} and "
-        f"{labels[2]}. A percentage is shown only when every expected answer of the model has a "
-        "grade, so that all models are scored on the same cases. A failed call is not an "
-        "answer: it is counted under Failed calls, and the model has no percentage while one "
-        "remains. With so few cases, one answer moves a percentage by several points: a small "
-        "gap between two models does not show that one is better."
+        f"{labels[2]}. Graded is out of the answers expected from the model."
     )
 
 
@@ -168,10 +166,10 @@ def _model_scores(
 def _score_cells(score: ModelAccuracy) -> list[str]:
     """Return the cells of one grader; the percentages only once the grading is complete."""
     return [
-        f"{score.graded} of {score.expected}",
-        f"{score.correct} / {score.partial} / {score.incorrect}",
         percent(score.strict_accuracy if score.complete else None),
         percent(score.lenient_score if score.complete else None),
+        f"{score.correct} / {score.partial} / {score.incorrect}",
+        f"{score.graded} of {score.expected}",
     ]
 
 
@@ -190,10 +188,18 @@ def _tasks_block(cases: list[Case], rows: list[ResultRow], config: EvaluationCon
         (f"All {len(rumour_ids)} rumour cases", rumour_ids),
         *((_group_heading(group), group.cases) for group in groups if group.control),
     ]
-    parts = [
-        _tasks_table("Author grades", columns, cases, rows, config, source="human"),
-        _tasks_table("Judge grades", columns, cases, rows, config, source="judge"),
-    ]
+    author = _tasks_table(columns, cases, rows, config, source="human")
+    judge = _tasks_table(columns, cases, rows, config, source="judge")
+    if author is not None and author == judge:
+        parts = [
+            f"Author grades:\n\n{author}",
+            "The judge grades give the same counts in every cell.",
+        ]
+    else:
+        parts = [
+            f"{title}: none yet." if table is None else f"{title}:\n\n{table}"
+            for title, table in (("Author grades", author), ("Judge grades", judge))
+        ]
     if any(NOT_AVAILABLE in part for part in parts):
         parts.append(
             f"{NOT_AVAILABLE}: at least one expected answer is missing, is a failed call or has "
@@ -206,30 +212,31 @@ def _tasks_block(cases: list[Case], rows: list[ResultRow], config: EvaluationCon
 
 
 def _tasks_table(
-    title: str,
     columns: list[tuple[str, list[int]]],
     cases: list[Case],
     rows: list[ResultRow],
     config: EvaluationConfig,
     *,
     source: GradeSource,
-) -> str:
-    """Render the answers graded correct by one grader, per model and group of cases."""
+) -> str | None:
+    """Render the answers graded correct by one grader, per model and group of cases.
+
+    Returns ``None`` when that grader has graded nothing.
+    """
     # One list of scores per column, each with the models in the same order.
     scores = [
         _model_scores([case for case in cases if case.id in ids], rows, config, source=source)
         for _, ids in columns
     ]
     if not any(score.graded for column in scores for score in column):
-        return f"{title}: none yet."
+        return None
     names = _display_names(config)
     body = [
         [names.get(by_group[0].model, by_group[0].model), *(_count([score]) for score in by_group)]
         for by_group in zip(*scores, strict=True)
     ]
     body.append(["All models", *(_count(column) for column in scores)])
-    table = markdown_table(["Model", *(heading for heading, _ in columns)], body)
-    return f"{title}:\n\n{table}"
+    return markdown_table(["Model", *(heading for heading, _ in columns)], body)
 
 
 def _check_case_groups(groups: list[CaseGroup], cases: list[Case]) -> None:

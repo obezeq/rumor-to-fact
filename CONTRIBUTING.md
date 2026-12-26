@@ -5,11 +5,10 @@ please read the first section before opening a pull request.
 
 ## What can and cannot be contributed
 
-The assignment behind this repository requires the phenomenon, the test cases, their
-criteria, the human grades, the source verification and the analysis to be the author's own
-work. Pull requests that add or rewrite any of those cannot be accepted. That covers
-`casos.csv`, the grade columns of `resultados.csv`, and every section of the README marked
-"To be written by the author".
+The assignment behind this repository is individual. Pull requests that add or rewrite the test
+cases, their criteria, the grades, the source verification or the analysis cannot be accepted. That
+covers `casos.csv`, the grade columns of `resultados.csv`, and Steps 1 to 10 and Part 3 of the README.
+How those parts were made is stated in the [AI tools disclosure](README.md#ai-tools-disclosure).
 
 Fixes and improvements to the tooling are welcome: the `rumor_to_fact` package, the tests,
 the CI workflow and the documentation of the tooling. If you think a test case or a criterion

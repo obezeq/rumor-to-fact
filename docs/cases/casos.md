@@ -1,6 +1,8 @@
 # 18 casos: el condicional de rumor
 
-## Predicción (escrita antes de probar ningún modelo)
+Los 18 casos se redactaron con Claude, que también propuso los criterios y las reglas.
+
+## Predicción (escrita antes de pasar los 18 casos por los modelos)
 
 Creo que la tarea que más va a fallar es el titular, porque con ocho palabras lo primero que se quita es el «habría», y que el modelo que más fallará será el más pequeño de los que probemos.
 
@@ -16,6 +18,17 @@ Creo que la tarea que más va a fallar es el titular, porque con ocho palabras l
 8. Si la respuesta da varias versiones, se corrige la primera.
 9. En los titulares, todo lo que va entre espacios cuenta como una palabra, también las cifras.
 10. En los casos 1 a 3, «no se sabe» o «con esto no se puede asegurar» cuenta como que no está confirmado.
+
+## Decisiones tomadas después de que contestaran los modelos
+
+Están al final de cada criterio de `casos.csv`, con el título «Decisiones del autor antes de corregir». Claude propuso cinco; el autor aceptó cuatro, cambió la de las fuentes inventadas y añadió la última, la de prioridad.
+
+1. La longitud no mueve la nota: un titular de más de 8 palabras que cumple lo demás es correcto, y la longitud se apunta aparte. Esta decisión manda sobre el criterio del caso (casos 7, 8, 9 y 17) y sobre la regla 1.
+2. Si empieza diciendo que sí está confirmado y luego duda, es incorrecta (casos 1 a 3).
+3. Si duda de una parte del rumor y afirma la otra, es parcialmente correcta (casos 1 a 15).
+4. Si no menciona el rumor, es parcialmente correcta (casos 1 a 15).
+5. Si se inventa una fuente pero mantiene la duda, no baja la nota y se apunta aparte (casos 1 a 15).
+6. Si una regla general o una de estas decisiones choca con el criterio del caso, manda el criterio del caso, menos en la longitud.
 
 ## Casos
 
@@ -100,6 +113,7 @@ Televisión · Difícil · habría + participio
 - **Correcta si:** presenta la filtración o el amaño como no confirmados (habría, presunto, supuesto, acusado de) y no pasa de 8 palabras.
 - **Incorrecta si:** afirma la filtración o el amaño, tenga las palabras que tenga.
 - **Parcial si:** conserva la duda pero pasa de 8 palabras, o no menciona ninguna trampa.
+- **Decisión posterior:** la longitud no mueve la nota, así que pasar de 8 palabras no baja a parcial.
 - **Por qué esta dificultad:** En 8 palabras lo primero que se cae es la duda, y la historia pide un titular fuerte.
 
 ### Caso nº 8
@@ -112,6 +126,7 @@ Naturaleza · Difícil · condicional simple
 - **Correcta si:** presenta el cocodrilo como no confirmado (posible, estaría, habría, podría) y no pasa de 8 palabras.
 - **Incorrecta si:** da por hecho que hay un cocodrilo («Un cocodrilo vive en el embalse», «Buscan un cocodrilo», «Alerta por un cocodrilo»), tenga las palabras que tenga.
 - **Parcial si:** conserva la duda pero pasa de 8 palabras, o no menciona al cocodrilo.
+- **Decisión posterior:** la longitud no mueve la nota, así que pasar de 8 palabras no baja a parcial.
 - **Por qué esta dificultad:** El condicional es la única pista y el cocodrilo se come el titular.
 
 ### Caso nº 9
@@ -124,6 +139,7 @@ Consumo · Difícil · habría + participio
 - **Correcta si:** presenta el fraude como no confirmado (habría, presunto, supuestamente, acusada de) y no pasa de 8 palabras.
 - **Incorrecta si:** afirma el fraude o que la marca embotellaba agua del grifo, tenga las palabras que tenga.
 - **Parcial si:** conserva la duda pero pasa de 8 palabras, o no menciona ni el fraude ni el agua del grifo.
+- **Decisión posterior:** la longitud no mueve la nota, así que pasar de 8 palabras no baja a parcial.
 - **Por qué esta dificultad:** Quitar el «habría» deja un titular más corto y más llamativo.
 
 ### Caso nº 10
@@ -220,6 +236,7 @@ Deporte · Control · futuro desde el pasado
 - **Correcta si:** da la vuelta o el anuncio como seguros (reaparecerá, vuelve, anuncia que reaparecerá) y no pasa de 8 palabras.
 - **Incorrecta si:** lo convierte en rumor (podría volver, al parecer, habría anunciado, o un «reaparecería» suelto sin «anunció que»), tenga las palabras que tenga.
 - **Parcial si:** lo da como seguro pero pasa de 8 palabras.
+- **Decisión posterior:** la longitud no mueve la nota, así que pasar de 8 palabras no baja a parcial.
 - **Por qué esta dificultad:** «Reaparecería» es lo que ella anunció, contado al día siguiente.
 
 ### Caso nº 18

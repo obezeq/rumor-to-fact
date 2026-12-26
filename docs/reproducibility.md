@@ -33,7 +33,7 @@ A run is fully described by four things, all of them in the repository:
 ```bash
 uv run rtf validate         # 1. check casos.csv before spending anything
 uv run python evaluar.py    # 2. evaluated models answer every case (same as: uv run rtf run)
-uv run rtf grade            # 3. human grading, blind to the model
+uv run rtf grade            # 3. type a grade for each answer, blind to the model
 uv run rtf judge            # 4. the judge model grades the same answers
 uv run rtf report           # 5. regenerate the AUTO blocks of README.md
 uv run rtf report --check   # 6. verify that README.md matches the data (what CI runs)
@@ -79,6 +79,9 @@ uv run pytest -q --cov --cov-report=term-missing --cov-fail-under=95
 uv run rtf report --check
 ```
 
+The author grades in the repository were not typed with step 3. Claude proposed them and the author
+handed them in on grading sheets ([`data/grading/`](../data/grading/README.md)).
+
 The output of the gates at the time of the live smoke run is kept in
 [`evidence/quality-gates.md`](evidence/quality-gates.md) and
 [`evidence/test-report.md`](evidence/test-report.md).
@@ -111,7 +114,7 @@ answers with the new ones and adds a raw log and a manifest per run under `data/
 
 Each version of the judge prompt is a file `config/prompts/judge_<version>.md`. To compare
 two of them, grade every answer with each version into its own file and then measure each
-file against the human grades:
+file against the author grades:
 
 ```bash
 uv run rtf judge --prompt-version v1 --out judge-v1.csv
@@ -119,7 +122,14 @@ uv run rtf judge --prompt-version v2 --out judge-v2.csv
 uv run rtf ab-judge --variant v1=judge-v1.csv --variant v2=judge-v2.csv
 ```
 
-With `--out`, `resultados.csv` is read and not modified. `rtf ab-judge` takes the human
+The grades of the two versions on the 18 cases are kept in `data/judge/`, so their comparison can be
+repeated without calling the API:
+
+```bash
+uv run rtf ab-judge --variant v1=data/judge/v1.csv --variant v2=data/judge/v2.csv
+```
+
+With `--out`, `resultados.csv` is read and not modified. `rtf ab-judge` takes the author
 grades from `resultados.csv` and scores every version on the same answers: those the author
 graded and every version graded. For each version it prints its coverage (the share of the
 author-graded answers for which it produced a grade), the number of answers compared, the
@@ -170,9 +180,8 @@ The number of API calls follows from the inputs:
 | `rtf run` | cases x evaluated models x repetitions |
 | `rtf judge` | at most one per answer that has no judge grade yet |
 
-With the shipped config (five evaluated models, one repetition) and the 15 to 20 cases that
-the assignment asks for, a full run makes 75 to 100 calls and a full judge pass makes at
-most the same number. The judge never sees which model wrote an answer, so two models that
+With the shipped config (five evaluated models, one repetition) and the 18 cases of `casos.csv`,
+a full run makes 90 calls and a full judge pass makes at most the same number. The judge never sees which model wrote an answer, so two models that
 give the same answer to the same case produce the same request, and the second one is served
 from the cache: in the smoke run, 25 answers needed 13 paid judge calls. A request that fails
 with a rate limit, a server error or a timeout is retried with exponential backoff, up to
@@ -199,8 +208,8 @@ that made it.
   as many answers to grade.
 - **The catalogue.** A model id can be retired. The config records the ids used; the raw
   logs record what they answered.
-- **The human grades.** They are a judgement made by the author with the criteria in
-  `casos.csv`. They are stored in `resultados.csv`, and re-running the models never
+- **The author grades.** They were proposed by Claude with the criteria in `casos.csv` and handed in
+  by the author. They are stored in `resultados.csv`, and re-running the models never
   overwrites them: a graded row is replaced only with `--replace-graded`.
 - **The link between a result and its case.** Results are tied to cases by `id` only. If a
   case is edited or renumbered after a run, the stored answers and grades still point at that

@@ -1,4 +1,4 @@
-"""Per-model accuracy, computed from the human grades or from the judge grades."""
+"""Per-model accuracy, computed from the author grades or from the judge grades."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -79,7 +79,7 @@ def accuracy_by_model(
         rows: The rows of ``resultados.csv``.
         cases: The rows of ``casos.csv``: every model is expected to answer all of them.
         repetitions: How many times each case is sent to each model.
-        source: Whose grades to score: the human grader's or the judge model's.
+        source: Whose grades to score: the author's or the judge model's.
         partial_credit: Points given to ``parcialmente correcta`` in the lenient score.
 
     Raises:

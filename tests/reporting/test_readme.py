@@ -160,7 +160,7 @@ def test_empty_data_gives_a_pending_checklist_and_no_results_yet() -> None:
     blocks = build_readme_blocks([], [], config())
 
     assert blocks["status"] == (
-        "- [ ] Cases written: 0 of 15 to 20\n"
+        "- [ ] Cases written: 0 (the assignment asks for 15 to 20)\n"
         "- [ ] Responses collected: 0 (no cases written yet)\n"
         "- [ ] Author grades: 0 (no answers to grade yet)\n"
         "- [ ] Judge grades: 0 (no answers to grade yet)"
@@ -176,7 +176,7 @@ def test_the_status_block_shows_real_counts() -> None:
     status = build_readme_blocks(cases, rows, config())["status"]
 
     assert status.splitlines() == [
-        "- [x] Cases written: 15 of 15 to 20",
+        "- [x] Cases written: 15 (the assignment asks for 15 to 20)",
         "- [ ] Responses collected: 2 of 30",
         "- [x] Author grades: 2 of 2",
         "- [ ] Judge grades: 1 of 2",
@@ -229,21 +229,20 @@ def test_the_accuracy_block_puts_author_and_judge_side_by_side() -> None:
     lines = build_readme_blocks(cases(3), rows, config())["accuracy"].splitlines()
 
     assert lines[0] == (
-        "| Model | Kind | Author graded | Author C / P / I | Author accuracy | Author lenient "
-        "| Judge graded | Judge C / P / I | Judge accuracy | Judge lenient | Failed calls |"
+        "| Model | Kind | Author accuracy | Judge accuracy | Author lenient | Judge lenient "
+        "| Author C / P / I | Judge C / P / I | Author graded | Judge graded | Failed calls |"
     )
     assert lines[2] == (
-        "| Large | Large commercial | 1 of 3 | 1 / 0 / 0 | n/a | n/a "
-        "| 0 of 3 | 0 / 0 / 0 | n/a | n/a | 1 |"
+        "| Large | Large commercial | n/a | n/a | n/a | n/a "
+        "| 1 / 0 / 0 | 0 / 0 / 0 | 1 of 3 | 0 of 3 | 1 |"
     )
     assert lines[3] == (
-        "| Small | Small | 3 of 3 | 1 / 1 / 1 | 33.3% | 50.0% "
-        "| 3 of 3 | 1 / 0 / 2 | 33.3% | 33.3% | 0 |"
+        "| Small | Small | 33.3% | 33.3% | 50.0% | 33.3% "
+        "| 1 / 1 / 1 | 1 / 0 / 2 | 3 of 3 | 3 of 3 | 0 |"
     )
     assert len(lines) == 6
     assert "0.5 points" in lines[5]
-    assert "only when every expected answer of the model has a grade" in lines[5]
-    assert "A failed call is not an answer" in lines[5]
+    assert "Graded is out of the answers expected from the model." in lines[5]
 
 
 @pytest.mark.parametrize(
@@ -256,7 +255,7 @@ def test_a_model_without_every_case_shows_no_percentage(missing: list[ResultRow]
 
     lines = build_readme_blocks(cases(3), rows, config(SMALL))["accuracy"].splitlines()
 
-    assert "| 2 of 3 | 2 / 0 / 0 | n/a | n/a | 2 of 3 | 2 / 0 / 0 | n/a | n/a |" in lines[2]
+    assert "| n/a | n/a | n/a | n/a | 2 / 0 / 0 | 2 / 0 / 0 | 2 of 3 | 2 of 3 |" in lines[2]
 
 
 def test_the_accuracy_block_handles_a_single_model() -> None:
@@ -291,7 +290,7 @@ def test_rows_that_name_the_model_by_its_label_are_matched_too() -> None:
 def test_results_without_grades_show_not_available_instead_of_dividing_by_zero() -> None:
     blocks = build_readme_blocks(cases(1), [row(1, SMALL)], config(SMALL))
 
-    assert "| 0 of 1 | 0 / 0 / 0 | n/a | n/a |" in blocks["accuracy"]
+    assert "| n/a | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 / 0 | 0 of 1 |" in blocks["accuracy"]
     assert blocks["agreement"].startswith("No results yet")
 
 
@@ -333,6 +332,16 @@ def test_the_tasks_block_counts_the_correct_answers_of_each_grader_per_group() -
         "| Small | 2 of 2 | 0 of 1 | 2 of 3 | 1 of 1 |\n"
         "| All models | 2 of 4 | 0 of 2 | 2 of 6 | 1 of 2 |"
     )
+
+
+def test_the_tasks_block_shows_one_table_when_both_graders_give_the_same_counts() -> None:
+    rows = [row(number, SMALL, C, C) for number in range(1, 5)]
+
+    block = tasks_block(rows)
+
+    assert block.startswith("Author grades:\n\n| Model |")
+    assert "Judge grades:" not in block
+    assert block.endswith("\n\nThe judge grades give the same counts in every cell.")
 
 
 def test_the_tasks_block_says_when_a_grader_has_graded_nothing() -> None:

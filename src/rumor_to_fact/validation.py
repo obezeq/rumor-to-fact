@@ -1,4 +1,4 @@
-"""Checks on the hand-written test cases against what the assignment asks for."""
+"""Checks on the test cases against what the assignment asks for."""
 
 from collections import Counter
 from dataclasses import dataclass

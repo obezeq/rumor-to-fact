@@ -4,8 +4,8 @@ Copyright (c) 2026 obezeq
 
 This notice applies to the data of this project:
 
-  - casos.csv, the hand-written test cases;
-  - the dataset published from casos.csv on Hugging Face, together with its
+  - casos.csv, the test cases, which were drafted with Claude;
+  - the dataset prepared from casos.csv for Hugging Face, together with its
     dataset card (ficha-dataset.md).
 
 That material is licensed under the Creative Commons Attribution 4.0
@@ -37,9 +37,9 @@ Suggested attribution:
 
 Other data in this repository:
 
-  - resultados.csv: the author's grades and justifications (the columns
-    correccion and justificacion) are licensed under CC BY 4.0 like the test
-    cases. The model answers (respuesta) and the judge's grades and reasons
+  - resultados.csv: the columns correccion and justificacion, proposed by
+    Claude and handed in by the author, are licensed under CC BY 4.0 like the
+    test cases. The model answers (respuesta) and the judge's grades and reasons
     (correccion_juez, justificacion_juez) are outputs of third-party language
     models, redistributed here as evidence of the evaluation; the author
     claims no rights over them beyond those of the compilation.

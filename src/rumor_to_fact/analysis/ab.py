@@ -1,4 +1,4 @@
-"""A/B test of judge prompt versions against the human grades."""
+"""A/B test of judge prompt versions against the author grades."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -11,15 +11,15 @@ MIN_COMMON_ROWS = 10
 
 @dataclass(frozen=True)
 class VariantScore:
-    """How well one judge prompt version matches the human grades.
+    """How well one judge prompt version matches the author grades.
 
     Attributes:
         name: The variant name, for example ``v1``.
-        n: Rows graded by the human grader and by every variant: the same rows for all.
+        n: Rows graded by the author and by every variant: the same rows for all.
         raw_agreement: Share of those rows with the same grade; None when ``n`` is 0.
-        kappa: Cohen's kappa against the human grades; None when it is undefined.
-        coverage: Share of the rows the human graded for which this variant produced a
-            grade; None when the human graded none.
+        kappa: Cohen's kappa against the author grades; None when it is undefined.
+        coverage: Share of the rows the author graded for which this variant produced a
+            grade; None when the author graded none.
     """
 
     name: str
@@ -43,18 +43,18 @@ class VariantDifference:
 def compare_judge_variants(
     human_rows: list[ResultRow], variant_rows: dict[str, list[ResultRow]]
 ) -> list[VariantScore]:
-    """Score every judge variant against the human grades of the main results.
+    """Score every judge variant against the author grades of the main results.
 
-    Rows are matched by case, model and repetition. The human grade is always taken from
+    Rows are matched by case, model and repetition. The author grade is always taken from
     ``human_rows`` and the judge grade from the variant; a variant row about a different
     answer text is left out.
 
-    Every variant is scored on the same rows: those the human graded and every variant
+    Every variant is scored on the same rows: those the author graded and every variant
     graded. A variant that fails to produce a grade for a row therefore cannot improve
     its score by dropping that row; the failure shows in its ``coverage`` instead.
 
     Args:
-        human_rows: The main results, holding the human grades.
+        human_rows: The main results, holding the author grades.
         variant_rows: The results judged with each prompt version, by variant name.
     """
     gradable = [row for row in human_rows if row.correccion is not None]
@@ -79,7 +79,7 @@ def compare_judge_variants(
 
 
 def pick_winner(scores: list[VariantScore]) -> VariantScore | None:
-    """Return the variant that matches the human grades best, or None when there is none.
+    """Return the variant that matches the author grades best, or None when there is none.
 
     Variants are ranked by kappa, then by raw agreement. When the kappa of a variant is
     undefined, raw agreement alone ranks them all. See ``no_winner_reason`` for the cases

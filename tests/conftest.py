@@ -19,6 +19,12 @@ def _no_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(autouse=True)
+def _plain_help(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Print the help without styles: Typer forces them on GitHub Actions and splits the options."""
+    monkeypatch.setattr("typer.rich_utils.FORCE_TERMINAL", None)
+
+
+@pytest.fixture(autouse=True)
 def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     """Make every socket connection fail, so a forgotten mock cannot reach a paid API."""
 

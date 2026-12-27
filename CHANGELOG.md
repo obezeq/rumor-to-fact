@@ -36,6 +36,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Makefile, pre-commit hooks, editor config, and a CI workflow that runs the quality gates.
 - Project document: `README.md` with the sections of the assignment, the generated blocks
   and placeholders for the parts that were still to be written.
+- The dataset, published on Hugging Face as [obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact).
 - Animated banner in light and dark variants.
 - `docs/research/leaderboards.md`: published figures of IberBench, of the Spanish index of Artificial
   Analysis and of the training data of the evaluated models, collected and checked by AI agents.

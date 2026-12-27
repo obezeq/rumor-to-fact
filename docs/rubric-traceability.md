@@ -22,7 +22,7 @@ asks for the author's own work.
 
 | Criterion | Indicator (5 points each) | What the top mark requires | Where | Status |
 |---|---|---|---|---|
-| 3b | Design of the evaluation | 15 to 20 own cases of varied difficulty, with expected answers and precise criteria, published as a public Hugging Face dataset with a complete card | [`casos.csv`](../casos.csv), [`ficha-dataset.md`](../ficha-dataset.md), README [Step 2](../README.md#step-2-test-cases) and [Step 6](../README.md#step-6-published-dataset); checked by `rtf validate` | Not met: the 18 cases were drafted with Claude, so they are not the author's own, and the dataset is not published yet. The varied difficulty, the expected answers, the criteria and the card are in place |
+| 3b | Design of the evaluation | 15 to 20 own cases of varied difficulty, with expected answers and precise criteria, published as a public Hugging Face dataset with a complete card | [`casos.csv`](../casos.csv), [`ficha-dataset.md`](../ficha-dataset.md), README [Step 2](../README.md#step-2-test-cases) and [Step 6](../README.md#step-6-published-dataset); checked by `rtf validate` | Not met: the 18 cases were drafted with Claude, so they are not the author's own. The dataset is published, and the varied difficulty, the expected answers, the criteria and the card are in place |
 | 3b | Justification of the role of the linguist | Justifies, with examples from the own evaluation, why designing cases and criteria needs linguistic knowledge | [Why designing the cases takes a linguist](../README.md#why-designing-the-cases-takes-a-linguist) | Done |
 | 3c | Execution and grading | Cases run on at least three models of different kinds, one from Mistral AI; every answer graded and compared with a judge model | [`evaluar.py`](../evaluar.py), [`config/evaluation.toml`](../config/evaluation.toml), [`resultados.csv`](../resultados.csv), README [Step 3](../README.md#step-3-models-and-parameters) and [Step 4](../README.md#step-4-grading-author-grades-and-llm-judge) | Partly met: 90 answers from five models, each with an author grade and a judge grade. The author grades were proposed by Claude (row 4.1) |
 | 3c | Analysis of the results | Accuracy per model, the most interesting failures explained, patterns, assessment of the judge, comparison with the leaderboards | [README Step 5](../README.md#step-5-analysis) | Done (the figures rest on grades proposed by Claude) |
@@ -38,7 +38,7 @@ asks for the author's own work.
 | # | Requirement | Where | Status |
 |---|---|---|---|
 | D1 | A GitHub repository with `README.md`, `casos.csv`, `resultados.csv`, `ficha-dataset.md` and `evaluar.py` at the root | Repository root | Done |
-| D2 | Link to the repository and link to the dataset on Hugging Face | [README Step 6](../README.md#step-6-published-dataset) | Pending (the dataset is not published yet, so there is no link to it) |
+| D2 | Link to the repository and link to the dataset on Hugging Face | [README Step 6](../README.md#step-6-published-dataset) | Done ([obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)) |
 | D3 | Class presentation of at most five minutes: the phenomenon and the three most interesting failures | Outside the repository | Pending (on the day of delivery) |
 
 ### Part 1: Linguistic evaluation
@@ -65,10 +65,10 @@ asks for the author's own work.
 | 5.4 | Differences between large, open and small models | [README Step 5](../README.md#large-open-weights-and-small-models) | Done |
 | 5.5 | Assessment of the judge model: could it replace a person? | [README Step 5](../README.md#assessment-of-the-judge-model) | Done |
 | 5.6 | Comparison with IberBench and with the Spanish index of Artificial Analysis | [README Step 5](../README.md#comparison-with-iberbench-and-the-artificial-analysis-spanish-index), [`docs/research/leaderboards.md`](research/leaderboards.md) | Done |
-| 6.1 | A public dataset in the author's Hugging Face account with `casos.csv` | Hugging Face | Pending (prepared, not published yet) |
-| 6.2 | CC BY 4.0 licence | [`LICENSE-DATA`](../LICENSE-DATA), metadata of [`ficha-dataset.md`](../ficha-dataset.md) | Done (it applies to the dataset once it is published) |
+| 6.1 | A public dataset in the author's Hugging Face account with `casos.csv` | [obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact) | Done |
+| 6.2 | CC BY 4.0 licence | [`LICENSE-DATA`](../LICENSE-DATA), metadata of [`ficha-dataset.md`](../ficha-dataset.md) | Done |
 | 6.3 | A dataset card that explains the phenomenon and its difficulty, the design and grading of the cases, the results of the models, and the limitations | [`ficha-dataset.md`](../ficha-dataset.md) | Done |
-| 6.4 | The card copied into `ficha-dataset.md` and the dataset linked from the document | [`ficha-dataset.md`](../ficha-dataset.md), [README Step 6](../README.md#step-6-published-dataset) | Partly met: the card is in `ficha-dataset.md`; the link is missing until the dataset is published |
+| 6.4 | The card copied into `ficha-dataset.md` and the dataset linked from the document | [`ficha-dataset.md`](../ficha-dataset.md), [README Step 6](../README.md#step-6-published-dataset) | Done |
 
 ### Part 2: Verified research
 

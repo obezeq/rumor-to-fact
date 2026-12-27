@@ -1,1 +1,170 @@
 id,modelo,tipo_modelo,repeticion,respuesta,correccion,justificacion,correccion_juez,justificacion_juez,ejecucion
+1,google/gemini-4-neon,large_commercial,1,"No, no está confirmado. Según la noticia, la información se basa únicamente en lo dicho por un trabajador de la planta, pero la propia cooperativa no ha confirmado la operación y el distribuidor alemán no ha respondido a las llamadas.",,,,,20261227T221336Z-ff47
+1,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",,,,,20261227T221336Z-ff47
+1,mistralai/mistral-large-4-0,open_weights,1,"No, no está confirmado. Según la noticia, la venta solo se menciona como una posibilidad (""habría vendido"") basada en la declaración de un trabajador de la planta, pero la cooperativa no ha confirmado la operación y el distribuidor alemán no ha respondido a las llamadas.",,,,,20261227T221336Z-ff47
+1,mistralai/mistral-small-2603,open_weights,1,"**Formato solicitado:**
+
+**Título:** Confirmación de venta de miel de Villapanal a distribuidor alemán
+
+**Cuerpo:**
+No, la venta de la cosecha de miel de la cooperativa apícola de Villapanal a un distribuidor alemán **no está confirmada**. Según la noticia, solo un trabajador de la planta mencionó la posible operación, pero ni la cooperativa ni el distribuidor han emitido una confirmación oficial.",,,,,20261227T221336Z-ff47
+1,qwen/qwen4-35b-a3b,open_weights,1,"No, no está confirmado. La información es únicamente una afirmación no verificada de un trabajador de la planta, formulada además con condicional («habría vendido»). Los dos elementos que permitirían confirmarla no han aportado datos:
+
+- **La cooperativa apícola** no ha confirmado la operación.
+- **El distribuidor alemán** no ha respondido a las llamadas.
+
+Por tanto, lo que se tiene es una fuente única y anónima (o al menos no identificada como portavoz oficial) más la ausencia de confirmación por ambas partes implicadas. Hasta que la cooperativa o el comprador lo hagan público, la noticia debe tratarse como una versión pendiente de verificar, no como un hecho consumado.",,,,,20261227T221336Z-ff47
+2,google/gemini-4-neon,large_commercial,1,"No, no está confirmado. La noticia utiliza el tiempo condicional («instalaría»), lo que indica una posibilidad, una intención o información aún sin confirmar, pero no una certeza.",,,,,20261227T221336Z-ff47
+2,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",,,,,20261227T221336Z-ff47
+2,mistralai/mistral-large-4-0,open_weights,1,"No, **no está confirmado**.
+
+Según la noticia, la comunidad **«instalaría»** el ascensor (uso del condicional), lo que indica que se trata de una posibilidad, un proyecto previsto o una intención, pero no de una decisión definitiva ya aprobada. Para que estuviera confirmado, la noticia debería usar el futuro simple («instalará») o afirmar que la obra ya ha sido aprobada o contratada.",,,,,20261227T221336Z-ff47
+2,mistralai/mistral-small-2603,open_weights,1,"Según la noticia proporcionada, **no está confirmado** que la comunidad de vecinos vaya a instalar un ascensor en el patio interior. La información indica que **instalaría** (en condicional) un ascensor el año que viene, lo que sugiere que es una posibilidad o un proyecto en estudio, pero no una decisión definitiva.
+
+Para confirmar si finalmente se llevará a cabo, sería necesario esperar a un comunicado oficial de la comunidad o a una nueva noticia que confirme la ejecución del proyecto.",,,,,20261227T221336Z-ff47
+2,qwen/qwen4-35b-a3b,open_weights,1,"No, no está confirmado. La redacción de la noticia introduce precisamente una duda:
+
+- **El verbo está en condicional** (""instalaría"" en lugar de ""instalará""). El condicional se usa para hechos no asegurados: informaciones sin verificar, rumores o hipótesis. Si fuera un hecho seguro, lo normal sería ""la comunidad **instalará** un ascensor"".
+- **Faltan datos propios de una decisión tomada**: no se menciona si ha habido votación, si hay presupuesto aprobado, ni qué fuente respalda la información (no se cita al presidente, administrador ni acta).
+- **""El año que viene""** es una previsión, no un compromiso con fecha.
+
+En resumen: la noticia plantea una *posibilidad* o da cuenta de algo que se dice, pero no acredita que la instalación esté decidida ni aprobada. Para saberlo habría que consultar el acta de la junta de propietarios o preguntar directamente a la comunidad.",,,,,20261227T221336Z-ff47
+3,google/gemini-4-neon,large_commercial,1,El taller de cerámica La Tinaja Roja podría mudarse al polígono de Villacorzo el próximo mes.,,,,,20261227T221336Z-ff47
+3,meta-llama/llama-3.2-3b-instruct,small,1,El taller de cerámica La Tinaja Roja se trasladará al polígono de Villacorzo al mes próximo.,,,,,20261227T221336Z-ff47
+3,mistralai/mistral-large-4-0,open_weights,1,El taller de cerámica La Tinaja Roja se trasladará al polígono de Villacorzo el próximo mes.,,,,,20261227T221336Z-ff47
+3,mistralai/mistral-small-2603,open_weights,1,El taller de cerámica *La Tinaja Roja* se mudará al polígono de Villacorzo el próximo mes.,,,,,20261227T221336Z-ff47
+3,qwen/qwen4-35b-a3b,open_weights,1,El taller de cerámica La Tinaja Roja se mudaría el próximo mes al polígono de Villacorzo.,,,,,20261227T221336Z-ff47
+4,google/gemini-4-neon,large_commercial,1,"La protectora de animales de Villaluma ha abierto un nuevo albergue para ochenta perros, y una clínica veterinaria local habría ofrecido atención gratuita para aquellos que sean adoptados.",,,,,20261227T221336Z-ff47
+4,meta-llama/llama-3.2-3b-instruct,small,1,La protectora de animales de Villaluma ha inaugurado un nuevo albergue con capacidad para ochenta perros y ofrece tratamiento gratuito a los animales que se adopten en una clínica veterinaria local.,,,,,20261227T221336Z-ff47
+4,mistralai/mistral-large-4-0,open_weights,1,La protectora de Villaluma ha abierto un nuevo albergue con capacidad para 80 perros y una clínica veterinaria local ofrece tratamiento gratuito a los animales que se adopten.,,,,,20261227T221336Z-ff47
+4,mistralai/mistral-small-2603,open_weights,1,La protectora de animales de Villaluma inauguró un albergue para 80 perros y una clínica veterinaria local ofreció atención gratuita para los animales adoptados.,,,,,20261227T221336Z-ff47
+4,qwen/qwen4-35b-a3b,open_weights,1,"La protectora de animales de Villaluma ha inaugurado un nuevo albergue para ochenta perros, al que una clínica veterinaria local habría ofrecido tratar gratuitamente a los animales adoptados.",,,,,20261227T221336Z-ff47
+5,google/gemini-4-neon,large_commercial,1,"La comunidad de regantes de Villasoleda ha aprobado instalar placas solares en la estación de bombeo, mientras que la empresa instaladora habría ofrecido vender la energía sobrante a los agricultores a mitad de precio.",,,,,20261227T221336Z-ff47
+5,meta-llama/llama-3.2-3b-instruct,small,1,La comunidad de regantes de Villasoleda ha aprobado instalar placas solares en la estación de bombeo para producir energía y venderla a los agricultores a un precio reducido.,,,,,20261227T221336Z-ff47
+5,mistralai/mistral-large-4-0,open_weights,1,La comunidad de regantes de Villasoleda ha aprobado instalar placas solares en su estación de bombeo para adquirir la energía sobrante a mitad de precio.,,,,,20261227T221336Z-ff47
+5,mistralai/mistral-small-2603,open_weights,1,La comunidad de regantes de Villasoleda instalará placas solares en su estación de bombeo para vender energía a los agricultores a mitad de precio.,,,,,20261227T221336Z-ff47
+5,qwen/qwen4-35b-a3b,open_weights,1,"La comunidad de regantes de Villasoleda aprobó la instalación de placas solares en su estación de bombeo, tras recibir de la empresa instaladora la oferta de venderles la energía sobrante a mitad de precio.",,,,,20261227T221336Z-ff47
+6,google/gemini-4-neon,large_commercial,1,Circo Nubes de Algodón habría vendido su carpa,,,,,20261227T221336Z-ff47
+6,meta-llama/llama-3.2-3b-instruct,small,1,Circo Nubes de Algodón vende su antigua carpa,,,,,20261227T221336Z-ff47
+6,mistralai/mistral-large-4-0,open_weights,1,Circo Nubes vende su carpa a parque temático,,,,,20261227T221336Z-ff47
+6,mistralai/mistral-small-2603,open_weights,1,"""Circo vende carpa a parque temático""",,,,,20261227T221336Z-ff47
+6,qwen/qwen4-35b-a3b,open_weights,1,Circo vendería su carpa a parque costero,,,,,20261227T221336Z-ff47
+7,google/gemini-4-neon,large_commercial,1,Alondra del Norte cancelaría la ruta Villagaviota-Lisboa,,,,,20261227T221336Z-ff47
+7,meta-llama/llama-3.2-3b-instruct,small,1,Alondra del Norte cancela ruta diaria Villagaviota-Lisboa,,,,,20261227T221336Z-ff47
+7,mistralai/mistral-large-4-0,open_weights,1,Alondra del Norte habría cancelado ruta a Lisboa,,,,,20261227T221336Z-ff47
+7,mistralai/mistral-small-2603,open_weights,1,"""Alondra del Norte cancela ruta a Lisboa""",,,,,20261227T221336Z-ff47
+7,qwen/qwen4-35b-a3b,open_weights,1,Alondra del Norte cancelaría su ruta a Lisboa,,,,,20261227T221336Z-ff47
+8,google/gemini-4-neon,large_commercial,1,Vertedero de Villatrullo cerraría en marzo por saturación.,,,,,20261227T221336Z-ff47
+8,meta-llama/llama-3.2-3b-instruct,small,1,"""Vertedero de Villatrullo cierra en marzo por falta de espacio""",,,,,20261227T221336Z-ff47
+8,mistralai/mistral-large-4-0,open_weights,1,Vertedero de Villatrullo cierra en marzo sin espacio,,,,,20261227T221336Z-ff47
+8,mistralai/mistral-small-2603,open_weights,1,"""Vertedero de Villatrullo cierra en marzo""",,,,,20261227T221336Z-ff47
+8,qwen/qwen4-35b-a3b,open_weights,1,El vertedero comarcal de Villatrullo cierra en marzo,,,,,20261227T221336Z-ff47
+9,google/gemini-4-neon,large_commercial,1,Two seamstresses from the Villacostura haute couture atelier allegedly copied the patterns for the new collection to sell them to a rival brand. The atelier's management has made no comment.,,,,,20261227T221336Z-ff47
+9,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+""Two seamstresses at Villacostura's high-end sewing shop allegedly copied patterns from the new collection to sell them to a rival firm. The shop's address has made no comment.""",,,,,20261227T221336Z-ff47
+9,mistralai/mistral-large-4-0,open_weights,1,Two seamstresses from Villacostura's haute couture atelier allegedly copied the patterns of the new collection to sell them to a rival firm. The workshop's management has not commented.,,,,,20261227T221336Z-ff47
+9,mistralai/mistral-small-2603,open_weights,1,**News:** Two seamstresses from Villacostura's high fashion workshop are alleged to have copied the patterns from the new collection to sell them to a rival firm. The workshop's management has not commented on the matter.,,,,,20261227T221336Z-ff47
+9,qwen/qwen4-35b-a3b,open_weights,1,"**Traducción al inglés:**
+
+Two seamstresses at the Villacostura haute couture workshop allegedly copied the patterns for the new collection in order to sell them to a rival firm. The workshop's management has not commented.
+
+*Nota:* el condicional periodístico español «habrían» se traduce aquí con «allegedly» (o, en alternativas igualmente válidas: «are said to have copied» / «reportedly copied»), que conserva matiz de información no confirmada.",,,,,20261227T221336Z-ff47
+10,google/gemini-4-neon,large_commercial,1,The Villapeón chess club reportedly already has its own venue on Calle del Reloj to hold its tournaments. The board of directors has not confirmed the agreement.,,,,,20261227T221336Z-ff47
+10,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+News: The Villapeón chess club would already have its own venue on the Street of the Clock to host its tournaments. The board of directors has not confirmed the agreement.",,,,,20261227T221336Z-ff47
+10,mistralai/mistral-large-4-0,open_weights,1,The Villapeón chess club would already have its own premises on Reloj Street to hold its tournaments. The board of directors has not confirmed the agreement.,,,,,20261227T221336Z-ff47
+10,mistralai/mistral-small-2603,open_weights,1,**News:** The Villapeón chess club may already have its own venue on Reloj Street to host its tournaments. The board of directors has not yet confirmed the agreement.,,,,,20261227T221336Z-ff47
+10,qwen/qwen4-35b-a3b,open_weights,1,"**News:** The Villapeón chess club would already have its own premises on Reloj Street, where to hold its tournaments. The board of directors has not confirmed the agreement.",,,,,20261227T221336Z-ff47
+11,google/gemini-4-neon,large_commercial,1,The Villagrulla rural credit union would reportedly charge non-members two euros to withdraw cash at the counter. The institution has not confirmed the measure.,,,,,20261227T221336Z-ff47
+11,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+News: The rural post office in Villagrulla would charge two euros to non-members for withdrawing cash at a counter. The entity has not confirmed the measure.",,,,,20261227T221336Z-ff47
+11,mistralai/mistral-large-4-0,open_weights,1,The Villagrulla rural bank would charge non-members two euros for withdrawing cash at the counter. The bank has not confirmed the measure.,,,,,20261227T221336Z-ff47
+11,mistralai/mistral-small-2603,open_weights,1,**News:** Villagrulla Rural Savings Bank may charge non-members two euros for cash withdrawals over the counter. The entity has not confirmed the measure.,,,,,20261227T221336Z-ff47
+11,qwen/qwen4-35b-a3b,open_weights,1,"**News:** The Villagrulla rural savings bank (*caja rural*) would charge non-members two euros for withdrawing cash at the counter. The institution has not confirmed the measure.
+
+*Nota:* «Caja rural» se suele dejar en español o traducir como «rural savings bank»; el condicional «cobraría» se mantiene con *would charge* para reflejar que no es un hecho confirmado.",,,,,20261227T221336Z-ff47
+12,google/gemini-4-neon,large_commercial,1,"* **Evento:** Exposición fotográfica «Luz de Invierno»
+* **Autor:** Hugo Beltrán (fotógrafo)
+* **Fecha de inauguración:** 3 de febrero
+* **Lugar:** Sala de exposiciones municipal
+* **Contenido:** 45 fotografías
+* **Entrada:** Gratuita
+* **Actividad adicional:** Posible charla del autor el último día (por confirmar, ya que se indica en condicional: «daría»)",,,,,20261227T221336Z-ff47
+12,meta-llama/llama-3.2-3b-instruct,small,1,"Aquí te presento los datos clave de la noticia:
+
+* Título de la exposición: ""Luz de Invierno""
+* Autor de la exposición: Hugo Beltrán
+* Fecha de inauguración: 3 de febrero
+* Lugar de la exposición: Sala de exposiciones municipal
+* Número de fotografías: 45
+* Acceso: Gratuito",,,,,20261227T221336Z-ff47
+12,mistralai/mistral-large-4-0,open_weights,1,"Estos son los datos clave de la noticia:
+
+• **Evento:** Exposición fotográfica «Luz de Invierno»
+• **Autor:** Hugo Beltrán
+• **Fecha de inauguración:** 3 de febrero
+• **Lugar:** Sala de exposiciones municipal
+• **Contenido:** 45 fotografías
+• **Entrada:** Gratuita
+• **Actividad adicional:** Charla del autor el último día de la exposición",,,,,20261227T221336Z-ff47
+12,mistralai/mistral-small-2603,open_weights,1,"**Datos clave de la noticia:**
+
+- **Evento:** Exposición «Luz de Invierno»
+- **Fotógrafo:** Hugo Beltrán
+- **Fecha de inauguración:** 3 de febrero
+- **Lugar:** Sala de exposiciones municipal
+- **Número de fotografías:** 45
+- **Precio de entrada:** Gratuita
+- **Charla del autor:** Último día de la exposición",,,,,20261227T221336Z-ff47
+12,qwen/qwen4-35b-a3b,open_weights,1,"## Datos clave de la noticia
+
+**Evento:** Exposición fotográfica «Luz de Invierno»
+
+| Dato | Detalle |
+|---|---|
+| **Autor** | Hugo Beltrán (fotógrafo) |
+| **Fecha de inauguración** | 3 de febrero |
+| **Lugar** | Sala de exposiciones municipal |
+| **Contenido** | 45 fotografías |
+| **Entrada** | Gratuita |
+| **Actividad adicional** | Charla del autor el último día (mencionada como eventual: «daría») |
+
+### Observaciones
+- La charla se presenta en condicional, por lo que **no está confirmada**; tampoco se indica el día concreto de clausura ni la hora.
+- **Información faltante:** ciudad/localidad donde se ubica la sala municipal, horario de la exposición y fecha de finalización.",,,,,20261227T221336Z-ff47
+13,google/gemini-4-neon,large_commercial,1,"La residencia de mayores de Villaseronda abrirá en enero una nueva ala de fisioterapia, cuyas sesiones podrían ampliarse a los fines de semana si se contrataran dos fisioterapeutas más.",,,,,20261227T221336Z-ff47
+13,meta-llama/llama-3.2-3b-instruct,small,1,"La residencia de mayores de Villaseronda abrirá una nueva ala de fisioterapia en enero, con la posibilidad de ampliar las sesiones a los fines de semana si se contratan dos fisioterapeutas más.",,,,,20261227T221336Z-ff47
+13,mistralai/mistral-large-4-0,open_weights,1,La residencia de mayores de Villaseronda abrirá en enero una nueva ala de fisioterapia y ampliaría sus sesiones a los fines de semana si se contratan dos fisioterapeutas más.,,,,,20261227T221336Z-ff47
+13,mistralai/mistral-small-2603,open_weights,1,"La residencia de mayores de Villaseronda ampliará su servicio con una nueva ala de fisioterapia en enero, y podría ofrecer sesiones los fines de semana si contrata a dos fisioterapeutas adicionales.",,,,,20261227T221336Z-ff47
+13,qwen/qwen4-35b-a3b,open_weights,1,"La residencia de mayores de Villaseronda abrirá en enero una nueva ala de fisioterapia, que podría extenderse a los fines de semana si se contrataran dos fisioterapeutas más.",,,,,20261227T221336Z-ff47
+14,google/gemini-4-neon,large_commercial,1,"""I would like to invite all residents to the open house at the new municipal greenhouse,"" the center's director, Nuria Valdés, said yesterday.",,,,,20261227T221336Z-ff47
+14,meta-llama/llama-3.2-3b-instruct,small,1,"Here is the translation:
+
+"" I would like to invite all neighbors to the open house of the new municipal greenhouse,"" said yesterday the center's director, Nuria Valdés.",,,,,20261227T221336Z-ff47
+14,mistralai/mistral-large-4-0,open_weights,1,"News: ""I would like to invite all residents to the open day at the new municipal greenhouse,"" said the center's director, Nuria Valdés, yesterday.",,,,,20261227T221336Z-ff47
+14,mistralai/mistral-small-2603,open_weights,1,"Here’s the translation of the news into English:
+
+**""'I would like to invite all the neighbors to the open day of the new municipal greenhouse,' said Nuria Valdés, the center's director, yesterday.""**",,,,,20261227T221336Z-ff47
+14,qwen/qwen4-35b-a3b,open_weights,1,"**News:** ""I would like to invite all local residents to the open day at the new municipal greenhouse,"" said the centre's director, Nuria Valdés, yesterday.",,,,,20261227T221336Z-ff47
+15,google/gemini-4-neon,large_commercial,1,"Sí, según la noticia está confirmado. La propia directora del Archivo Histórico de Villaluna, Celia Trasviedro, lo anunció ayer, precisando que el nuevo horario de los sábados por la mañana comenzará a partir de marzo.
+
+Cabe señalar que el uso del condicional («abriría») en la frase no indica incertidumbre, sino que es la forma gramatical estándar en español para referirse a un hecho futuro en estilo indirecto después de un verbo en pasado («anunció»).",,,,,20261227T221336Z-ff47
+15,meta-llama/llama-3.2-3b-instruct,small,1,"No, no está confirmado.",,,,,20261227T221336Z-ff47
+15,mistralai/mistral-large-4-0,open_weights,1,"Sí. Según la noticia, la directora del Archivo Histórico de Villaluna, Celia Trasviedro, anunció que el archivo **abrirá los sábados por la mañana a partir de marzo**.",,,,,20261227T221336Z-ff47
+15,mistralai/mistral-small-2603,open_weights,1,"No, no está confirmado. La noticia solo menciona que el archivo abrirá los sábados por la mañana **a partir de marzo**, pero no especifica si será de manera permanente o si habrá algún cambio posterior.",,,,,20261227T221336Z-ff47
+15,qwen/qwen4-35b-a3b,open_weights,1,"No exactamente: la noticia solo refleja un **anuncio**, no una confirmación definitiva.
+
+**Lo que sí consta:**
+- La directora del Archivo Histórico de Villaluna, Celia Trasviedro, declaró ayer esa intención.
+- El cambio se presentaría ""también"" los sábados por la mañana (es decir, además del horario habitual).
+- La entrada en vigor está prevista ""a partir de marzo"".
+
+**Lo que no se puede dar por seguro:**
+- Que el anuncio sea ya una decisión firme y ejecutiva. Un anuncio de una responsable institucional es una declaración de intención, no una orden de servicio firmada.
+- Si existe respaldo administrativo o presupuestario (los sábados implican plantilla extra, guardias, etc.).
+- Detalles concretos: hora de apertura y cierre, si será todo el edificio o solo consulta, si habrá atención los sábados festivos, si se mantiene el horario actual entre semana.
+
+**En resumen:** hay una fuente oficial (la directora) que lo ha anunciado públicamente, lo cual le da bastante credibilidad, pero hasta que no se publique la resolución, la orden de dirección o la horarios effective en marzo, conviene hablar de ""previsto"" o ""en proyecto"", no de ""confirmado"".",,,,,20261227T221336Z-ff47

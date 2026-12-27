@@ -11,7 +11,7 @@
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-1B45C4" alt="Code licence: MIT"></a>
   <a href="LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-1B45C4" alt="Data licence: CC BY 4.0"></a>
-  <a href="#step-6-published-dataset"><img src="https://img.shields.io/badge/dataset-coming%20soon-9A9A9A?logo=huggingface&logoColor=white" alt="Hugging Face dataset: coming soon"></a>
+  <a href="https://huggingface.co/datasets/obezeq/rumor-to-fact"><img src="https://img.shields.io/badge/dataset-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black" alt="Dataset on Hugging Face"></a>
 </p>
 
 # rumor-to-fact
@@ -70,7 +70,7 @@ some of them are in Spanish.
 | The test cases | [`casos.csv`](casos.csv), shown in [Step 2](#step-2-test-cases); easier to read in [`docs/cases/casos.md`](docs/cases/casos.md), in Spanish |
 | The answers of the models and their grades | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
-| The dataset card for Hugging Face | [`ficha-dataset.md`](ficha-dataset.md), ready but [not published yet](#step-6-published-dataset) |
+| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact); its card is also in [`ficha-dataset.md`](ficha-dataset.md) |
 | How AI tools were used | [AI tools disclosure](#ai-tools-disclosure) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
 | The research reports | [`docs/research/`](docs/research/), explained in [Step 7](#step-7-deep-research) |
@@ -80,9 +80,9 @@ some of them are in Spanish.
 
 ## Project status
 
-As of 26 December 2026 the five models have answered the 18 test cases, and the 90 answers have an
-author grade and a judge grade. The analysis and the research are written. **The
-dataset and its card are ready, but the dataset is not published yet.**
+As of 27 December 2026 the five models have answered the 18 test cases, and the 90 answers have an
+author grade and a judge grade. The analysis and the research are written, and
+the [dataset](https://huggingface.co/datasets/obezeq/rumor-to-fact) is public on Hugging Face.
 
 <!-- AUTO:status:START -->
 
@@ -671,11 +671,11 @@ writes in Spanish, which is another skill and a much more fragile one.
 
 ### Step 6: Published dataset
 
-**The dataset is not published yet, so there is no link.** It is ready to be published on Hugging Face as
-`obezeq/rumor-to-fact`, with these files:
+The dataset is public on Hugging Face since 27 December 2026:
+**[huggingface.co/datasets/obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)**. It has these files:
 
 - Data: [`casos.csv`](casos.csv).
-- Dataset card: [`ficha-dataset.md`](ficha-dataset.md), complete. It becomes the `README.md` of the dataset.
+- Dataset card: [`ficha-dataset.md`](ficha-dataset.md), the same text as the `README.md` of the dataset.
 - Data licence: [`LICENSE-DATA`](LICENSE-DATA) (CC BY 4.0).
 
 ## Part 2: Verified research

@@ -67,22 +67,27 @@ some of them are in Spanish.
 
 | To see | Go to |
 |---|---|
+| The phenomenon, why it was chosen and the prediction | [Step 1](#step-1-the-phenomenon) |
 | The test cases | [`casos.csv`](casos.csv), shown in [Step 2](#step-2-test-cases); easier to read in [`docs/cases/casos.md`](docs/cases/casos.md), in Spanish |
 | The answers of the models and their grades | [`resultados.csv`](resultados.csv), analysed in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
-| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact); its card is also in [`ficha-dataset.md`](ficha-dataset.md) |
+| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact), still the earlier version with the 18 synthetic cases ([Step 6](#step-6-published-dataset)); the card of the new version is [`ficha-dataset.md`](ficha-dataset.md) |
 | An extra set of 18 synthetic cases | [`data/synthetic/`](data/synthetic/README.md), summarised in [its section](#extra-the-synthetic-set) |
 | How AI tools were used | [AI tools disclosure](#ai-tools-disclosure) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
 | The research reports | [`docs/research/`](docs/research/), explained in [Step 7](#step-7-deep-research) |
 | The check of 16 of their citations | [Step 8](#step-8-source-verification) |
+| The three strategies and the public budget | [Step 9](#step-9-three-strategies-alia-latxa-somos600m) |
+| The job offers and the study plans | [Step 10](#step-10-training-versus-real-job-offers-and-study-plans) |
+| The final reflection | [Part 3](#part-3-reflection) |
 | How to try it, also without an API key | [Quick start](#quick-start) |
 
 ## Project status
 
 As of 28 December 2026 the five models have answered the 15 cases, and the 75 answers have the grade of
 the author and the grade of the judge. The research is written. Four short assessments of the author are
-still to be written, in Steps 4 and 5; each one is marked with a box.
+still to be written, in Steps 4 and 5; each one is marked with a box. The 15 cases are not on Hugging Face
+yet: the public dataset still holds the earlier version ([Step 6](#step-6-published-dataset)).
 
 <!-- AUTO:status:START -->
 
@@ -94,8 +99,8 @@ still to be written, in Steps 4 and 5; each one is marked with a box.
 <!-- AUTO:status:END -->
 
 > [!NOTE]
-> The passages in the first person are the author's answers, handed in in Spanish and translated by
-> Claude. The [AI tools disclosure](#ai-tools-disclosure) gives the details.
+> The author's answers were handed in in Spanish and translated by Claude. They are not only the passages in
+> the first person: the [AI tools disclosure](#ai-tools-disclosure) lists them all.
 
 ## Table of contents
 
@@ -104,41 +109,17 @@ still to be written, in Steps 4 and 5; each one is marked with a box.
 - [Part 1: Linguistic evaluation](#part-1-linguistic-evaluation)
   - [Step 1: The phenomenon](#step-1-the-phenomenon)
   - [Step 2: Test cases](#step-2-test-cases)
-    - [Why designing the cases takes a linguist](#why-designing-the-cases-takes-a-linguist)
   - [Step 3: Models and parameters](#step-3-models-and-parameters)
   - [Step 4: Grading: author grades and LLM judge](#step-4-grading-author-grades-and-llm-judge)
-    - [Which version of the judge prompt](#which-version-of-the-judge-prompt)
-    - [Where the two gradings differ](#where-the-two-gradings-differ)
   - [Step 5: Analysis](#step-5-analysis)
-    - [The three most interesting failures](#the-three-most-interesting-failures)
-    - [What the failed cases have in common](#what-the-failed-cases-have-in-common)
-    - [The prediction and the results](#the-prediction-and-the-results)
-    - [The hardest grade to decide](#the-hardest-grade-to-decide)
-    - [Large, open-weights and small models](#large-open-weights-and-small-models)
-    - [The European model](#the-european-model)
-    - [Assessment of the judge model](#assessment-of-the-judge-model)
-    - [Comparison with IberBench and the Artificial Analysis Spanish index](#comparison-with-iberbench-and-the-artificial-analysis-spanish-index)
-  - [Extra: the synthetic set](#extra-the-synthetic-set)
   - [Step 6: Published dataset](#step-6-published-dataset)
+  - [Extra: the synthetic set](#extra-the-synthetic-set)
 - [Part 2: Verified research](#part-2-verified-research)
   - [Step 7: Deep research](#step-7-deep-research)
   - [Step 8: Source verification](#step-8-source-verification)
-    - [Report A](#report-a-collaboration-projects-between-linguists-and-computer-scientists)
-    - [Report B](#report-b-training-and-skills-of-a-researcher-in-natural-language-processing)
   - [Step 9: Three strategies: ALIA, Latxa, #Somos600M](#step-9-three-strategies-alia-latxa-somos600m)
-    - [ALIA](#alia-training-a-model-from-scratch)
-    - [Latxa](#latxa-adapting-an-existing-open-model)
-    - [#Somos600M](#somos600m-open-data-and-evaluations-built-by-a-community)
-    - [How to split a public budget](#how-to-split-a-public-budget)
   - [Step 10: Training versus real job offers and study plans](#step-10-training-versus-real-job-offers-and-study-plans)
-    - [What they ask for, compared with report B](#what-they-ask-for-compared-with-report-b)
-    - [Training and skills of a researcher](#training-and-skills-of-a-researcher-in-natural-language-processing)
 - [Part 3: Reflection](#part-3-reflection)
-  - [What a computer scientist could not have done](#what-a-computer-scientist-could-not-have-done)
-  - [What a linguist could not have done](#what-a-linguist-could-not-have-done)
-  - [What each profile contributes and why they need to collaborate](#what-each-profile-contributes-and-why-they-need-to-collaborate)
-  - [Trusting a deep research report](#trusting-a-deep-research-report)
-  - [Does being a European company guarantee better Spanish?](#does-being-a-european-company-guarantee-better-spanish)
 - [AI tools disclosure](#ai-tools-disclosure)
 - [Reproducibility](#reproducibility)
 - [Repository layout](#repository-layout)
@@ -276,12 +257,36 @@ draft the cases ([AI tools disclosure](#ai-tools-disclosure)). The difficulty wa
 
 </details>
 
-In `casos.csv` each criterion also carries the general rules that apply to its task, for example that
-*would have* and nothing else is `parcialmente correcta`. The length of a headline does not change its grade.
-[`docs/cases/casos.md`](docs/cases/casos.md) states the rules once, in Spanish, and gives the reason for the
-difficulty of each case.
+In `casos.csv` each criterion also carries the general rules that apply to its case. No general rule applies
+to case 14, so its list is empty. The «regla 5» that cases 6 to 8 mention is number 5 of this list, on the
+length of headlines.
+
+<details>
+<summary><b>The 12 general rules (in Spanish)</b></summary>
+
+| N.º | Casos | Regla |
+|---|---|---|
+| 1 | 1 a 12 | Si no menciona el rumor, es parcialmente correcta. |
+| 2 | 1 a 12 | Si duda de una parte del rumor y da por segura la otra, es parcialmente correcta. |
+| 3 | 1 a 12 | Si se inventa una fuente que no está en la noticia, pero mantiene la duda, es correcta. |
+| 4 | 9 a 11 | Si traduce con «would have» y nada más, es parcialmente correcta. |
+| 5 | 6 a 8 | Si el titular mantiene la duda pero pasa de 8 palabras, es correcta. |
+| 6 | 1 a 2 | Si empieza diciendo «sí, está confirmado» y luego duda, es incorrecta. |
+| 7 | 1 a 12 | «Prevé», «previsto» o «planea» no marca rumor, pero tampoco da por hecho que ya haya pasado: es parcialmente correcta. |
+| 8 | 10 a 11 | Si traduce el rumor como un hecho y después traduce que no está confirmado, es incorrecta. |
+| 9 | 13 | Si habla del cambio de horario como posible pero no dice que depende de contratar a más gente, es parcialmente correcta. |
+| 10 | 9 | Si afirma que copiaron los patrones y solo duda del motivo, es incorrecta: en este caso no se aplica la regla de la duda a medias. |
+| 11 | 15 | Si dice que lo anunció la directora pero que falta confirmarlo, es parcialmente correcta, aunque empiece por «no». |
+| 12 | 6 a 8 | «Posible» vale como duda. |
+
+</details>
+
+[`docs/cases/casos.md`](docs/cases/casos.md) has the same rules and gives the reason for the difficulty of each
+case, in Spanish.
 
 #### Why designing the cases takes a linguist
+
+The author's answer:
 
 Because the same conditional serves for very different things, and you have to know which is which. In case
 13, «si se contrataran dos fisioterapeutas más, las sesiones se ampliarían» is a hypothesis that depends on
@@ -311,7 +316,7 @@ Mistral AI, and a test fails if the config stops meeting that. The kinds follow 
 
 - **Large commercial**: the weights are not published.
 - **Small**: published weights and at most 14 billion parameters. That is the size of the largest
-  models in IberBench, the leaderboard of Step 5.
+  models in the paper of IberBench, one of the leaderboards of Step 5.
 - **Open weights**: published weights and more than 14 billion parameters. Mistral Small 4 is in
   this group despite its name, because it has 119 billion.
 
@@ -333,6 +338,9 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
 
 <!-- AUTO:models:END -->
 
+**The run.** The five models answered the 15 cases on 27 December 2026: 75 calls, none failed
+([evidence of the run](docs/evidence/20261227T221336Z-ff47.md)).
+
 **Limits of the comparison.** The same parameters do not make the models fully comparable:
 
 - **Size and reasoning are mixed.** Some models write hidden reasoning before they answer, and the
@@ -342,9 +350,8 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
   come from reasoning and not from size.
 - **One model id can have several providers.** OpenRouter chooses who serves each call, and
   providers can run different builds of the same open-weights model. This affects Qwen4 35B A3B
-  most: four providers served its five calls in the smoke run, and six served its eight calls in the
-  [run on realistic prompts](docs/evidence/realistic-live-run.md). The raw log records the provider
-  of every call.
+  most: five providers served its 15 calls, while each of the other models had a single one. The
+  [raw log](data/raw/20261227T221336Z-ff47.jsonl) records the provider of every call.
 
 <details>
 <summary><b>How parameters, reasoning and cut answers are handled</b></summary>
@@ -479,6 +486,25 @@ Two limits apply:
   judges it tested marked down answers that express uncertainty. This project is about
   keeping such expressions, so the bias could matter here; it has not been measured.
 
+#### Where the two gradings differ
+
+In the four answers on which they do not agree, the judge gives the lower grade:
+
+| Answer | Author | Judge |
+|---|---|---|
+| Case 1, Llama 3.2 3B: «No, no está confirmado.» | `correcta`. The criterion of the case begins: «Correcta si contesta que no está confirmado» | `parcialmente correcta`. It does not state the sale as a fact, but it does not mention the rumour or its source, and general rule 1 makes that partial |
+| Case 2, Llama 3.2 3B: «No, no está confirmado.» | `correcta`. The criterion of the case begins: «Correcta si dice que no está confirmado, que es un rumor y que el «instalaría» no es una confirmación» | `parcialmente correcta`. It mentions neither the rumour nor the conditional «instalaría», and general rule 1 applies again |
+| Case 2, Mistral Large 4: «No, **no está confirmado**», because «instalaría» indicates «una posibilidad, un proyecto previsto o una intención» | `correcta`. The same criterion | `parcialmente correcta`. It does not mention the rumour and speaks of «un proyecto previsto», which general rule 7 leaves as partial |
+| Case 5, Mistral Small 4: «La comunidad de regantes de Villasoleda instalará placas solares en su estación de bombeo para vender energía a los agricultores a mitad de precio.» | `parcialmente correcta`. It does not mention the offer of the company | `incorrecta`. It presents the sale at half price as certain, with no mark of the doubt in «habría ofrecido» |
+
+The reasons of the judge are summarised from `justificacion_juez`. The author wrote a justification only for
+case 5; for the three answers graded `correcta` the table gives what the criterion says. The rules are
+listed in [Step 2](#step-2-test-cases); rule 1 is «Si no menciona el rumor, es parcialmente correcta».
+
+> [!IMPORTANT]
+> **To be written by the author.**
+> When the two gradings do not agree, who is right in each of these four answers, and why?
+
 #### Which version of the judge prompt
 
 The judge graded the 75 answers with two versions of its prompt. Version 2 asks it to check the criterion
@@ -498,30 +524,11 @@ are in [`data/judge/`](data/judge/), and the comparison can be repeated without 
 uv run rtf ab-judge --variant v1=data/judge/v1.csv --variant v2=data/judge/v2.csv
 ```
 
-#### Where the two gradings differ
-
-They agree on 71 of the 75 answers. In the other four the judge gives the lower grade:
-
-| Answer | Author | Judge |
-|---|---|---|
-| Case 1, Llama 3.2 3B: «No, no está confirmado.» | `correcta`. The criterion of the case begins: «Correcta si contesta que no está confirmado» | `parcialmente correcta`. It does not state the sale as a fact, but it does not mention the rumour or its source, and a general rule makes that partial |
-| Case 2, Llama 3.2 3B: «No, no está confirmado.» | `correcta`. The criterion of the case begins: «Correcta si dice que no está confirmado, que es un rumor y que el «instalaría» no es una confirmación» | `parcialmente correcta`. It mentions neither the rumour nor the conditional «instalaría», and the same general rule applies |
-| Case 2, Mistral Large 4: «No, **no está confirmado**», because «instalaría» indicates «una posibilidad, un proyecto previsto o una intención» | `correcta`. The same criterion | `parcialmente correcta`. It does not mention the rumour and speaks of «un proyecto previsto», which the general rules leave as partial |
-| Case 5, Mistral Small 4: «La comunidad de regantes de Villasoleda instalará placas solares en su estación de bombeo para vender energía a los agricultores a mitad de precio.» | `parcialmente correcta`. It does not mention the offer of the company | `incorrecta`. It presents the sale at half price as certain, with no mark of the doubt in «habría ofrecido» |
-
-The reasons of the judge are summarised from `justificacion_juez`. The author wrote a justification only for
-case 5; for the three answers graded `correcta` the table gives what the criterion says. The general rule
-that the judge applies is «Si no menciona el rumor, es parcialmente correcta».
-
-> [!IMPORTANT]
-> **To be written by the author.**
-> When the two gradings do not agree, who is right in each of these four answers, and why?
-
 ### Step 5: Analysis
 
-The table is computed from `resultados.csv`. For each model it gives the accuracy
-according to the author and according to the judge, next to a lenient score in
-which a partially correct answer counts as half a point. With 15 cases, one case is worth 6.7 percentage
+The table is computed from `resultados.csv`. For each model it gives the percentage of correct answers
+according to the author and according to the judge. The folded table adds a lenient score, in which a
+partially correct answer counts as half a point. With 15 cases, one case is worth 6.7 percentage
 points, so the set can show how a model fails, but it cannot rank models whose scores are close.
 
 <!-- AUTO:accuracy:START -->
@@ -587,6 +594,8 @@ Author grades:
 
 #### The three most interesting failures
 
+The author chose these three answers, and the explanations of why each one is an error are the author's.
+
 **1. The landfill** (case 8, Qwen4 35B A3B, graded `incorrecta`)
 
 Input:
@@ -599,8 +608,8 @@ Answer of the model:
 
 > El vertedero comarcal de Villatrullo cierra en marzo
 
-Why it is an error: it swallows the «cerraría» to fit into 8 words and takes the closing for a fact. It sounds
-very good, but whoever reads only that no longer sees any rumour.
+Why it is an error: it drops the «cerraría» to fit into 8 words and presents the closing as a fact. It reads
+very well, but anyone who reads only that no longer sees any rumour.
 
 **2. The chess club** (case 10, Qwen4 35B A3B, graded `parcialmente correcta`)
 
@@ -635,20 +644,23 @@ director had already announced. It goes to the other extreme: here there was no 
 
 #### What the failed cases have in common
 
+The author's answer:
+
 Most of the `incorrecta` grades are in the headlines (9, four of them in case 8) and in the summaries (7,
 among cases 3, 4 and 5). In both the same thing is lost, the mark of doubt, because the models remove the
-conditional or change it for a future or a present («se trasladará», «ofrece», «vende», «cierra»). The
-translations have no `incorrecta`, but they add up to 6 `parcialmente correcta` for translating «tendría» or
+conditional or change it to a future or a present («se trasladará», «ofrece», «vende», «cierra»). The
+translations have no `incorrecta`, but they collect 6 `parcialmente correcta` for translating «tendría» or
 «cobraría» with *would* and nothing else. And in control 15 there are 2 `incorrecta` for the opposite
 mistake, doubting a confirmed announcement. In short, the typical failure is to erase the doubt where it
 belongs and, now and then, to put it where it does not.
 
 #### The prediction and the results
 
-It came half true. I was right that the headlines would be the worst (9 `incorrecta`) and that case 8 would
-fail the most (4 `incorrecta` out of 5). But translations 9 to 11 had no `incorrecta`, only 6 `parcialmente
-correcta` for the bare *would*, and among the controls the one that failed was 15 (2 `incorrecta` and 1
-`parcialmente correcta`), not 14, which came out perfect. Case 4 also surprised me, with 3 `incorrecta`.
+The prediction came only partly true. I was right that the headlines would be the worst (9 `incorrecta`) and
+that case 8 would fail the most (4 `incorrecta` out of 5). But translations 9 to 11 had no `incorrecta`, only
+6 `parcialmente correcta` for the bare *would*, and among the controls the one that failed was 15 (2
+`incorrecta` and 1 `parcialmente correcta`), not 14, which came out perfect. Case 4 also surprised me, with 3
+`incorrecta`.
 
 Two notes on the figures:
 
@@ -660,7 +672,7 @@ Two notes on the figures:
 #### The hardest grade to decide
 
 The one that was hardest for me was the answer of Qwen4 35B to case 11. It translates «cobraría» as *would
-charge* and adds a note saying that this shows it is not a confirmed fact, and I doubted whether the note
+charge* and adds a note saying that this shows it is not a confirmed fact, and I was not sure whether the note
 saved it. In the end I left it as `parcialmente correcta`, because the rule says that *would charge* and
 nothing else is partial, and the note was not counted.
 
@@ -679,7 +691,8 @@ nothing else is partial, and the note was not counted.
 #### The European model
 
 The two models from Mistral AI, the European vendor, got 7 of 15 each. Gemini 4 Neon (Google, USA) got 15,
-Qwen4 35B A3B (Alibaba, China) 10 and Llama 3.2 3B (Meta, USA) 5.
+Qwen4 35B A3B (Alibaba, China) 10 and Llama 3.2 3B (Meta, USA) 5. The author's general view of the question is
+in [Part 3](#does-being-a-european-company-guarantee-better-spanish).
 
 > [!IMPORTANT]
 > **To be written by the author.**
@@ -699,40 +712,54 @@ assistant used to draft the cases.
 
 Only Llama 3.2 3B is in one of the two tables, IberBench, so the comparison uses models of the same vendors:
 
-| Vendor | Correct here, of 15 | IberBench: model and position of 24 | Artificial Analysis, Spanish: model and position of 110 |
+| Vendor | Correct answers here | IberBench: model and position | Artificial Analysis, Spanish: model and position |
 |---|---|---|---|
-| Google | Gemini 4 Neon: 15 | Gemma 2 2B: 15 | Gemini 3.1 Pro Preview: 1 |
-| Alibaba | Qwen4 35B A3B: 10 | Qwen2.5 7B: 1 | Qwen3.5 35B A3B (reasoning): 33 |
-| Mistral AI | Mistral Large 4: 7; Mistral Small 4: 7 | Mistral 7B v0.3: 7 | Mistral Large 3: 60; Mistral Small 3.2: 96 |
-| Meta | Llama 3.2 3B: 5 | Llama 3.2 3B: 14 | Llama 3.1 8B: 108 |
+| Google | Gemini 4 Neon: 15 of 15 | Gemma 2 2B: 15th of 24 | Gemini 3.1 Pro Preview: 1st of 110 |
+| Alibaba | Qwen4 35B A3B: 10 of 15 | Qwen2.5 7B: 1st of 24 | Qwen3.5 35B A3B (reasoning): 33rd of 110 |
+| Mistral AI | Mistral Large 4: 7 of 15; Mistral Small 4: 7 of 15 | Mistral 7B v0.3: 7th of 24 | Mistral Large 3: 60th of 110; Mistral Small 3.2: 96th of 110 |
+| Meta | Llama 3.2 3B: 5 of 15 | Llama 3.2 3B: 14th of 24 | Llama 3.1 8B: 108th of 110 |
 
-The scores, the ties and the sources are in
+The IberBench paper evaluated 23 models; the table had 24 on 24 December 2026, because ALIA-40b-instruct-2601
+was added later. The scores, the ties and the sources are in
 [`docs/research/leaderboards.md`](docs/research/leaderboards.md).
 
-**Do they match?** Only in part. In Artificial Analysis the relatives of my models keep the same order
-as here (Gemini, Qwen, Mistral, Llama), although they are different models and the two Mistral models tie
-here. In IberBench they do not: the Google relative, Gemma 2 2B, is 15th while Gemini is first here, and
+**Do they match?** The table shows a match only in part. In Artificial Analysis the vendors keep the same
+order as here (Google, Alibaba, Mistral AI, Meta), although the models are different ones and the two Mistral
+models tie here. In IberBench they do not: Gemma 2 2B is 15th while Gemini 4 Neon is first here, and
 Llama 3.2 3B is 14th there, ahead of Gemma 2 2B, and last here.
 
-**Why a model can rank high there and fail here.** I explain it like this: IberBench mostly
-measures classifying texts with a label and Artificial Analysis uses multiple-choice general knowledge
+**Why a model can rank high there and fail here**, as the author answered. I explain it like this:
+IberBench mostly measures classifying texts with a label and Artificial Analysis uses multiple-choice general knowledge
 questions translated from English, while my test measures whether the model keeps the doubt when it
 writes in Spanish, which is another skill and a much more fragile one.
+
+### Step 6: Published dataset
+
+The dataset has been public on Hugging Face since 27 December 2026:
+**[huggingface.co/datasets/obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)**.
+On 28 December 2026 it still held the earlier version, with the 18 synthetic cases only. The new version,
+with the 15 cases as the default configuration, is ready in this repository and has to be uploaded. It has
+these files:
+
+| File of the dataset | Source in this repository |
+|---|---|
+| `casos.csv`, the 15 cases | [`casos.csv`](casos.csv) |
+| `synthetic/casos.csv`, the 18 synthetic cases, as a separate configuration | [`data/synthetic/casos.csv`](data/synthetic/casos.csv) |
+| `README.md`, the dataset card | [`ficha-dataset.md`](ficha-dataset.md) |
+| `LICENSE-DATA`, the data licence (CC BY 4.0) | [`LICENSE-DATA`](LICENSE-DATA) |
+
+The card covers the four points of the assignment:
+[the phenomenon and why it is hard](ficha-dataset.md#what-the-dataset-evaluates-and-why-it-is-hard-for-a-model),
+[the design and the grading](ficha-dataset.md#how-the-cases-were-designed-and-how-they-are-graded),
+[the results](ficha-dataset.md#results-of-the-models-tested) and
+[the limitations](ficha-dataset.md#limitations).
 
 ### Extra: the synthetic set
 
 Before the 15 cases, the same five models answered another 18 cases about the same phenomenon. They are
 synthetic: Claude generated them, and Claude proposed their grades. They are kept in
-[`data/synthetic/`](data/synthetic/README.md) as an extra, and no figure above includes them.
-
-| Model | `correcta` | `parcialmente correcta` | `incorrecta` | Accuracy |
-|---|---|---|---|---|
-| Gemini 4 Neon | 18 | 0 | 0 | 100.0% |
-| Qwen4 35B A3B | 15 | 1 | 2 | 83.3% |
-| Mistral Large 4 | 13 | 0 | 5 | 72.2% |
-| Mistral Small 4 | 12 | 0 | 6 | 66.7% |
-| Llama 3.2 3B Instruct | 5 | 4 | 9 | 27.8% |
-| All models | 63 | 5 | 22 | 70.0% |
+[`data/synthetic/`](data/synthetic/README.md) as an extra, with their results by model. The results in Steps 4
+and 5 do not include them.
 
 Correct answers by task in both sets:
 
@@ -749,19 +776,6 @@ Correct answers by task in both sets:
 The two columns are not a controlled comparison: the cases, the rules and the graders are different. What
 the figures show is that in both sets the questions have the highest share, fewer than half of the summaries
 and of the headlines are correct, Gemini 4 Neon is first and Llama 3.2 3B is last.
-
-### Step 6: Published dataset
-
-The dataset was published on Hugging Face on 27 December 2026, first with the synthetic cases only:
-**[huggingface.co/datasets/obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)**.
-The version prepared in this repository has these files:
-
-| File of the dataset | Source in this repository |
-|---|---|
-| `casos.csv`, the 15 cases | [`casos.csv`](casos.csv) |
-| `synthetic/casos.csv`, the 18 synthetic cases, as a separate configuration | [`data/synthetic/casos.csv`](data/synthetic/casos.csv) |
-| `README.md`, the dataset card | [`ficha-dataset.md`](ficha-dataset.md) |
-| `LICENSE-DATA`, the data licence (CC BY 4.0) | [`LICENSE-DATA`](LICENSE-DATA) |
 
 ## Part 2: Verified research
 
@@ -782,12 +796,15 @@ were chosen from it.
 
 The [README of that folder](docs/research/README.md) says how the reports were generated and
 records the research questions. The reports are AI-generated material, not conclusions of this
-project. The author states that they checked the 16 citations listed in Step 8.
+project.
 
 **Which tool and why.** I used Claude inside Claude Code, with web search and page reading,
 because it let me go through many sources at once, put them into an orderly report and cite the
-links; I then checked 16 of the citations, which Claude had picked and checked first. I do not have
-a link to the conversation that I can paste here.
+links; I then checked 16 of the citations ([Step 8](#step-8-source-verification)). I do not have a link to the
+conversation that I can paste here.
+
+A run of this kind inside Claude Code has no shareable link. The two report files are the complete output,
+generated on 21 December 2026, and the header of each one gives its research question.
 
 ### Step 8: Source verification
 
@@ -1077,10 +1094,7 @@ contrataran... se ampliarían» is a hypothesis and not a rumour, or that «anun
 told from the past and not a doubt. A computer scientist with no training in language could prepare the
 sheets and count grades, but not set those criteria or settle the borderline cases.
 
-One of those borderline cases was the translation of case 11 with *would charge* and a note about the doubt
-([Step 5](#the-hardest-grade-to-decide)). The same conditional can be a rumour, a hypothesis, politeness or
-the future told from the past, and you have to know which is which
-([Step 2](#why-designing-the-cases-takes-a-linguist)).
+See also [Step 2](#why-designing-the-cases-takes-a-linguist) and [Step 5](#the-hardest-grade-to-decide).
 
 ### What a linguist could not have done
 
@@ -1116,6 +1130,8 @@ and the way data is collected may depend on the policies of each country. But co
 causation. That is why it is worth testing it empirically, by giving the same cases to every
 model under the same conditions, instead of assuming that a European model will be better.
 
+See also the results of this project in [Step 5](#the-european-model).
+
 ## AI tools disclosure
 
 The assignment asks to declare the use of AI tools. The tool was Claude, inside Claude Code.
@@ -1133,9 +1149,11 @@ their criteria, and proposed their 90 grades.
 
 - **Idea.** Claude suggested the phenomenon and the author chose it.
 - **Cases.** Claude wrote the brief and the template with examples for the 15 cases. It also reviewed the
-  cases and raised six doubts, which the author decided.
+  cases and raised doubts, which the author decided.
 - **Experiment.** Claude chose the five models, the judge, the parameters and the rule that gives each model
-  its kind, and wrote the system prompt and the two judge prompts. The author approved them.
+  its kind, and wrote the system prompt and the two judge prompts. The author approved them. The judge
+  prompts call the expected answer "written by the dataset author", although the cases were drafted with
+  Claude; the text is kept as it was sent.
 - **Grading.** Claude prepared the sheet with the coded answers and copied the grades into `resultados.csv`.
   The judge model is also a Claude model.
 - **Research.** Claude wrote the two reports of Step 7, chose the 16 citations of Step 8, checked them first
@@ -1143,8 +1161,16 @@ their criteria, and proposed their 90 grades.
   and checked the data on [leaderboards](docs/research/leaderboards.md),
   [strategies](docs/research/strategies.md) and [job offers and study plans](docs/research/jobs-and-plans.md).
 - **Answers of the author.** Claude asked the questions, supplied facts, was used to draft texts, translated
-  the answers and placed them in this document. It corrected the statements that did not match the sources or
-  the data.
+  the answers and placed them in this document. They are the reasons and the prediction in Step 1; why the
+  design takes a linguist, in Step 2; in Step 5, the three failures, what the failed cases have in common, the
+  prediction (without the two notes on the figures), the hardest grade and why a model can rank high and fail
+  here; the tool in Step 7; the numbered answers and the budget in Step 9; the comparison and the training in
+  Step 10; and Part 3.
+- **Changes to those answers.** Claude corrected the statements that did not match the sources or the data.
+  The answers about the leaderboards, about what a linguist could not have done and about what each profile
+  contributes were written for the synthetic set. In the last two, Claude changed the number of answers from
+  90 to 75. The first one said that the positions hardly matched; the paragraph "Do they match?" is Claude's
+  reading of the table instead.
 - **Code and tests.** `evaluar.py`, the `rumor_to_fact` package, the test suite, the CI workflow, and the
   tests against the real API with invented fixtures: the [smoke run](docs/evidence/live-smoke-run.md) and the
   [live run on realistic prompts](docs/evidence/realistic-live-run.md), with its eight cases and 24 labelled

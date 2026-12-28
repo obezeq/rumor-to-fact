@@ -21,8 +21,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   that puts the three strategies side by side, in Step 9.
 - The raw logs and manifests of the two paid judge runs of 23 December.
 - The grading decisions of the synthetic set, with a note in the four headline cases they affect.
-- The answers of the author in Steps 2, 4, 5, 7, 9 and 10 and in Part 3 of the README, translated by
-  Claude, which corrected the statements that did not match the sources.
+- The answers of the author in Steps 7, 9 and 10 and in the parts of Part 3 that do not depend on the 15 cases,
+  translated by Claude, which corrected the statements that did not match the sources. The earlier answers of
+  Steps 2, 4 and 5 were about the synthetic set and are no longer in the README, except the explanation of why a
+  model can rank high in a leaderboard and fail here.
 - The job offers and the study plans in the tables of Step 10.
 - The complete dataset card in `ficha-dataset.md`, with the results of the five models.
 - The 90 grades of the synthetic set, proposed by Claude and handed in by the author.
@@ -89,11 +91,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The accuracy table of the README has five columns; the lenient scores, the counts of each grade and the judge
+  table by task are folded.
+- The general rules of the 15 cases are numbered, so that the «regla 5» of cases 6 to 8 can be found.
 - The 15 cases are the dataset of the project. The earlier set of 18 cases, with its answers and grades,
   moved to `data/synthetic/` as an extra.
 - The README, the dataset card and the AI tools disclosure describe the 15 cases; the disclosure is shorter.
-- The accuracy table of the README starts with the percentages, and the results by task show one table
-  when both gradings give the same counts.
+- The results by task show one table when both gradings give the same counts.
 - The documents of the synthetic set state who made it: Claude generated the cases and proposed the grades,
   which are not an independent human grading.
 - The generated README blocks and `rtf status` say "Author grades" instead of "Human grades".

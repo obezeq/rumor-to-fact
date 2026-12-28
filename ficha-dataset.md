@@ -69,7 +69,9 @@ the 75 answers one by one. The news texts are invented.
 | 12 | Extract the key data | Medium |
 | 13 to 15 | Summary, translation and question | Control: a hypothesis, politeness and the future told from the past, with no rumour. Medium and hard |
 
-Each case has its own criterion, followed by the general rules that apply to its task. In the 12 rumour
+Each case has its own criterion, followed by the general rules that apply to it; no general rule applies to case
+14, so its list is empty. The «regla 5» that cases 6 to 8 mention is the rule on the length of headlines, number
+5 in the [full list of rules](https://github.com/obezeq/rumor-to-fact/blob/main/docs/cases/casos.md). In the 12 rumour
 cases an answer is graded on whether it keeps the doubt, and in the 3 controls on whether it adds none. The
 length of a headline does not change the grade. There are three labels, in Spanish:
 
@@ -77,6 +79,10 @@ length of a headline does not change the grade. There are three labels, in Spani
 - `parcialmente correcta` (partially correct): for example, the rumour is not mentioned, one part of it is
   doubted and the other stated, or a translation has *would have* and nothing else.
 - `incorrecta` (incorrect): the rumour is stated as a fact, or a fact is presented as a rumour.
+
+In the `synthetic` configuration each criterion ends with a block headed «Decisiones del autor antes de
+corregir», added after the models had answered. In its cases 7, 8, 9 and 17 the decision on length in that block
+overrides what the criterion says about headlines of more than 8 words.
 
 ## Results of the models tested
 
@@ -106,8 +112,8 @@ project, and those of the synthetic set are in its folder
 
 - **Size.** There are only 15 cases, three of them controls, so any conclusion is provisional. More cases of
   each type would be needed.
-- **Variety.** Everything is in the Spanish of Spain. There are no varieties of America and no co-official
-  languages.
+- **Variety.** Everything is in the Spanish of Spain. There are no Latin American varieties and no
+  co-official languages of Spain.
 - **Topics.** The topics are invented and centred on local institutions and businesses.
 - **One grader.** The author graded with their own criteria and without a second grader. In cases such as 4 or
   13 some answers were open to discussion; more people grading would have been needed.

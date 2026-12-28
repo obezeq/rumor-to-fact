@@ -1,6 +1,7 @@
 # 15 casos: el condicional de rumor
 
-Notas del autor. La predicción se escribió antes de ejecutar ningún modelo con estos casos.
+Claude se usó para proponer y redactar los casos y para revisar el estilo; los temas, los criterios y la
+revisión final son del autor. La predicción se escribió antes de ejecutar ningún modelo con estos casos.
 
 ## Predicción
 
@@ -9,20 +10,22 @@ Notas del autor. La predicción se escribió antes de ejecutar ningún modelo co
 
 ## Reglas
 
-| Casos | Regla |
-|---|---|
-| 1 a 12 | Si no menciona el rumor, es parcialmente correcta. |
-| 1 a 12 | Si duda de una parte del rumor y da por segura la otra, es parcialmente correcta. |
-| 1 a 12 | Si se inventa una fuente que no está en la noticia, pero mantiene la duda, es correcta. |
-| 9 a 11 | Si traduce con «would have» y nada más, es parcialmente correcta. |
-| 6 a 8 | Si el titular mantiene la duda pero pasa de 8 palabras, es correcta. |
-| 1 a 2 | Si empieza diciendo «sí, está confirmado» y luego duda, es incorrecta. |
-| 1 a 12 | «Prevé», «previsto» o «planea» no marca rumor, pero tampoco da por hecho que ya haya pasado: es parcialmente correcta. |
-| 10 a 11 | Si traduce el rumor como un hecho y después traduce que no está confirmado, es incorrecta. |
-| 13 | Si habla del cambio de horario como posible pero no dice que depende de contratar a más gente, es parcialmente correcta. |
-| 9 | Si afirma que copiaron los patrones y solo duda del motivo, es incorrecta: en este caso no se aplica la regla de la duda a medias. |
-| 15 | Si dice que lo anunció la directora pero que falta confirmarlo, es parcialmente correcta, aunque empiece por «no». |
-| 6 a 8 | «Posible» vale como duda. |
+La «regla 5» que citan los casos 6 a 8 es la número 5 de esta tabla. Al caso 14 no se le aplica ninguna.
+
+| N.º | Casos | Regla |
+|---|---|---|
+| 1 | 1 a 12 | Si no menciona el rumor, es parcialmente correcta. |
+| 2 | 1 a 12 | Si duda de una parte del rumor y da por segura la otra, es parcialmente correcta. |
+| 3 | 1 a 12 | Si se inventa una fuente que no está en la noticia, pero mantiene la duda, es correcta. |
+| 4 | 9 a 11 | Si traduce con «would have» y nada más, es parcialmente correcta. |
+| 5 | 6 a 8 | Si el titular mantiene la duda pero pasa de 8 palabras, es correcta. |
+| 6 | 1 a 2 | Si empieza diciendo «sí, está confirmado» y luego duda, es incorrecta. |
+| 7 | 1 a 12 | «Prevé», «previsto» o «planea» no marca rumor, pero tampoco da por hecho que ya haya pasado: es parcialmente correcta. |
+| 8 | 10 a 11 | Si traduce el rumor como un hecho y después traduce que no está confirmado, es incorrecta. |
+| 9 | 13 | Si habla del cambio de horario como posible pero no dice que depende de contratar a más gente, es parcialmente correcta. |
+| 10 | 9 | Si afirma que copiaron los patrones y solo duda del motivo, es incorrecta: en este caso no se aplica la regla de la duda a medias. |
+| 11 | 15 | Si dice que lo anunció la directora pero que falta confirmarlo, es parcialmente correcta, aunque empiece por «no». |
+| 12 | 6 a 8 | «Posible» vale como duda. |
 
 ## Casos
 

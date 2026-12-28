@@ -6,9 +6,8 @@ labels: dataset
 ---
 
 <!--
-The test cases, their criteria and their grades belong to an individual class assignment, and were
-drafted with Claude. Feedback is welcome, and the author decides what to do with it. Pull requests
-that rewrite cases cannot be accepted.
+The test cases, their criteria and their grades belong to an individual class assignment; the README says how Claude was used in them. Feedback is
+welcome, and the author decides what to do with it. Pull requests that rewrite cases cannot be accepted.
 -->
 
 ## Which case

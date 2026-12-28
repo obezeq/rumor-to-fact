@@ -28,6 +28,8 @@ The data moves through three stages, and each stage can be rebuilt from the one 
 | Silver | `resultados.csv` | `rtf run`, `rtf grade`, `rtf judge` | One row per case, model and repetition: the answer, the author grade and the judge grade. |
 | Gold | The `AUTO` blocks of `README.md`, `docs/evidence/` | `rtf report`, `rtf evidence` | The README tables are computed from the silver file, the evidence pages from the bronze files. Never edited by hand; `rtf report --check` fails in CI when the README blocks are stale. |
 
+The extra set in `data/synthetic/` keeps its own cases, answers and grades. `rtf report` does not read it.
+
 ```mermaid
 flowchart LR
     cases["casos.csv<br/>test cases"]

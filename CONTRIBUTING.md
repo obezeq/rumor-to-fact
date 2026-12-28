@@ -7,7 +7,7 @@ please read the first section before opening a pull request.
 
 The assignment behind this repository is individual. Pull requests that add or rewrite the test
 cases, their criteria, the grades, the source verification or the analysis cannot be accepted. That
-covers `casos.csv`, the grade columns of `resultados.csv`, and Steps 1 to 10 and Part 3 of the README.
+covers `casos.csv`, the grade columns of `resultados.csv`, the folder `data/synthetic/`, and Steps 1 to 10 and Part 3 of the README.
 How those parts were made is stated in the [AI tools disclosure](README.md#ai-tools-disclosure).
 
 Fixes and improvements to the tooling are welcome: the `rumor_to_fact` package, the tests,

@@ -228,21 +228,38 @@ def test_the_accuracy_block_puts_author_and_judge_side_by_side() -> None:
 
     lines = build_readme_blocks(cases(3), rows, config())["accuracy"].splitlines()
 
-    assert lines[0] == (
-        "| Model | Kind | Author accuracy | Judge accuracy | Author lenient | Judge lenient "
-        "| Author C / P / I | Judge C / P / I | Author graded | Judge graded | Failed calls |"
+    assert lines[0] == "| Model | Kind | Correct answers | Author accuracy | Judge accuracy |"
+    assert lines[2] == "| Large | Large commercial | n/a | n/a | n/a |"
+    assert lines[3] == "| Small | Small | 1 of 3 | 33.3% | 33.3% |"
+    assert lines[5] == (
+        "Correct answers are the ones the author graded `correcta`. Accuracy is the share of "
+        "answers graded `correcta` by each grader."
     )
-    assert lines[2] == (
-        "| Large | Large commercial | n/a | n/a | n/a | n/a "
-        "| 1 / 0 / 0 | 0 / 0 / 0 | 1 of 3 | 0 of 3 | 1 |"
+
+
+def test_the_accuracy_block_folds_the_lenient_scores_and_the_counts() -> None:
+    rows = [
+        row(1, SMALL, C, C),
+        row(2, SMALL, P, I),
+        row(3, SMALL, I, I),
+        row(1, LARGE, C, None),
+        row(2, LARGE, None, None),
+        row(3, LARGE, None, None, respuesta="[ERROR: HTTP 500]"),
+    ]
+
+    block = build_readme_blocks(cases(3), rows, config())["accuracy"]
+    folded = block[block.index("<details>") :].splitlines()
+
+    assert folded[1] == "<summary>Lenient scores and counts of each grade</summary>"
+    assert folded[3] == (
+        "| Model | Author lenient | Judge lenient | Author C / P / I | Judge C / P / I "
+        "| Author graded | Judge graded | Failed calls |"
     )
-    assert lines[3] == (
-        "| Small | Small | 33.3% | 33.3% | 50.0% | 33.3% "
-        "| 1 / 1 / 1 | 1 / 0 / 2 | 3 of 3 | 3 of 3 | 0 |"
-    )
-    assert len(lines) == 6
-    assert "0.5 points" in lines[5]
-    assert "Graded is out of the answers expected from the model." in lines[5]
+    assert folded[5] == "| Large | n/a | n/a | 1 / 0 / 0 | 0 / 0 / 0 | 1 of 3 | 0 of 3 | 1 |"
+    assert folded[6] == "| Small | 50.0% | 33.3% | 1 / 1 / 1 | 1 / 0 / 2 | 3 of 3 | 3 of 3 | 0 |"
+    assert "0.5 points" in folded[8]
+    assert "Graded is out of the answers expected from the model." in folded[8]
+    assert folded[-1] == "</details>"
 
 
 @pytest.mark.parametrize(
@@ -253,9 +270,10 @@ def test_the_accuracy_block_puts_author_and_judge_side_by_side() -> None:
 def test_a_model_without_every_case_shows_no_percentage(missing: list[ResultRow]) -> None:
     rows = [row(1, SMALL, C, C), row(2, SMALL, C, C), *missing]
 
-    lines = build_readme_blocks(cases(3), rows, config(SMALL))["accuracy"].splitlines()
+    block = build_readme_blocks(cases(3), rows, config(SMALL))["accuracy"]
 
-    assert "| n/a | n/a | n/a | n/a | 2 / 0 / 0 | 2 / 0 / 0 | 2 of 3 | 2 of 3 |" in lines[2]
+    assert "| Small | Small | n/a | n/a | n/a |" in block
+    assert "| Small | n/a | n/a | 2 / 0 / 0 | 2 / 0 / 0 | 2 of 3 | 2 of 3 |" in block
 
 
 def test_the_accuracy_block_handles_a_single_model() -> None:
@@ -290,7 +308,8 @@ def test_rows_that_name_the_model_by_its_label_are_matched_too() -> None:
 def test_results_without_grades_show_not_available_instead_of_dividing_by_zero() -> None:
     blocks = build_readme_blocks(cases(1), [row(1, SMALL)], config(SMALL))
 
-    assert "| n/a | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 / 0 | 0 of 1 |" in blocks["accuracy"]
+    assert "| Small | Small | n/a | n/a | n/a |" in blocks["accuracy"]
+    assert "| Small | n/a | n/a | 0 / 0 / 0 | 0 / 0 / 0 | 0 of 1 |" in blocks["accuracy"]
     assert blocks["agreement"].startswith("No results yet")
 
 
@@ -325,12 +344,13 @@ def test_the_tasks_block_counts_the_correct_answers_of_each_grader_per_group() -
         "| Large | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |\n"
         "| Small | 0 of 2 | 1 of 1 | 1 of 3 | 0 of 1 |\n"
         "| All models | 2 of 4 | 2 of 2 | 4 of 6 | 1 of 2 |\n\n"
-        "Judge grades:\n\n"
+        "<details>\n<summary>Judge grades</summary>\n\n"
         "| Model | First (1-2) | Second (3) | All 3 rumour cases | Check (4) |\n"
         "| --- | --- | --- | --- | --- |\n"
         "| Large | 0 of 2 | 0 of 1 | 0 of 3 | 0 of 1 |\n"
         "| Small | 2 of 2 | 0 of 1 | 2 of 3 | 1 of 1 |\n"
-        "| All models | 2 of 4 | 0 of 2 | 2 of 6 | 1 of 2 |"
+        "| All models | 2 of 4 | 0 of 2 | 2 of 6 | 1 of 2 |\n\n"
+        "</details>"
     )
 
 
@@ -340,7 +360,7 @@ def test_the_tasks_block_shows_one_table_when_both_graders_give_the_same_counts(
     block = tasks_block(rows)
 
     assert block.startswith("Author grades:\n\n| Model |")
-    assert "Judge grades:" not in block
+    assert "<summary>Judge grades" not in block
     assert block.endswith("\n\nThe judge grades give the same counts in every cell.")
 
 

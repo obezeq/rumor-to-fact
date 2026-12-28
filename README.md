@@ -526,15 +526,30 @@ points, so the set can show how a model fails, but it cannot rank models whose s
 
 <!-- AUTO:accuracy:START -->
 
-| Model | Kind | Author accuracy | Judge accuracy | Author lenient | Judge lenient | Author C / P / I | Judge C / P / I | Author graded | Judge graded | Failed calls |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | Large commercial | 100.0% | 100.0% | 100.0% | 100.0% | 15 / 0 / 0 | 15 / 0 / 0 | 15 of 15 | 15 of 15 | 0 |
-| Mistral Large 4 | Open weights | 46.7% | 40.0% | 56.7% | 53.3% | 7 / 3 / 5 | 6 / 4 / 5 | 15 of 15 | 15 of 15 | 0 |
-| Qwen4 35B A3B | Open weights | 66.7% | 66.7% | 76.7% | 76.7% | 10 / 3 / 2 | 10 / 3 / 2 | 15 of 15 | 15 of 15 | 0 |
-| Mistral Small 4 | Open weights | 46.7% | 46.7% | 50.0% | 46.7% | 7 / 1 / 7 | 7 / 0 / 8 | 15 of 15 | 15 of 15 | 0 |
-| Llama 3.2 3B Instruct | Small | 33.3% | 20.0% | 46.7% | 40.0% | 5 / 4 / 6 | 3 / 6 / 6 | 15 of 15 | 15 of 15 | 0 |
+| Model | Kind | Correct answers | Author accuracy | Judge accuracy |
+| --- | --- | --- | --- | --- |
+| Gemini 4 Neon | Large commercial | 15 of 15 | 100.0% | 100.0% |
+| Mistral Large 4 | Open weights | 7 of 15 | 46.7% | 40.0% |
+| Qwen4 35B A3B | Open weights | 10 of 15 | 66.7% | 66.7% |
+| Mistral Small 4 | Open weights | 7 of 15 | 46.7% | 46.7% |
+| Llama 3.2 3B Instruct | Small | 5 of 15 | 33.3% | 20.0% |
 
-Accuracy counts only `correcta`; the lenient score also gives 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. Graded is out of the answers expected from the model.
+Correct answers are the ones the author graded `correcta`. Accuracy is the share of answers graded `correcta` by each grader.
+
+<details>
+<summary>Lenient scores and counts of each grade</summary>
+
+| Model | Author lenient | Judge lenient | Author C / P / I | Judge C / P / I | Author graded | Judge graded | Failed calls |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | 100.0% | 100.0% | 15 / 0 / 0 | 15 / 0 / 0 | 15 of 15 | 15 of 15 | 0 |
+| Mistral Large 4 | 56.7% | 53.3% | 7 / 3 / 5 | 6 / 4 / 5 | 15 of 15 | 15 of 15 | 0 |
+| Qwen4 35B A3B | 76.7% | 76.7% | 10 / 3 / 2 | 10 / 3 / 2 | 15 of 15 | 15 of 15 | 0 |
+| Mistral Small 4 | 50.0% | 46.7% | 7 / 1 / 7 | 7 / 0 / 8 | 15 of 15 | 15 of 15 | 0 |
+| Llama 3.2 3B Instruct | 46.7% | 40.0% | 5 / 4 / 6 | 3 / 6 / 6 | 15 of 15 | 15 of 15 | 0 |
+
+The lenient score gives 1 point to `correcta` and 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. Graded is out of the answers expected from the model.
+
+</details>
 
 <!-- AUTO:accuracy:END -->
 
@@ -554,7 +569,8 @@ Author grades:
 | Llama 3.2 3B Instruct | 2 of 2 | 0 of 3 | 0 of 3 | 1 of 3 | 0 of 1 | 3 of 12 | 2 of 3 |
 | All models | 10 of 10 | 5 of 15 | 6 of 15 | 9 of 15 | 2 of 5 | 32 of 60 | 12 of 15 |
 
-Judge grades:
+<details>
+<summary>Judge grades</summary>
 
 | Model | Question (1-2) | Summary (3-5) | Headline (6-8) | Translation (9-11) | Key data (12) | All 12 rumour cases | Control (13-15) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -564,6 +580,8 @@ Judge grades:
 | Mistral Small 4 | 2 of 2 | 0 of 3 | 0 of 3 | 3 of 3 | 0 of 1 | 5 of 12 | 2 of 3 |
 | Llama 3.2 3B Instruct | 0 of 2 | 0 of 3 | 0 of 3 | 1 of 3 | 0 of 1 | 1 of 12 | 2 of 3 |
 | All models | 7 of 10 | 5 of 15 | 6 of 15 | 9 of 15 | 2 of 5 | 29 of 60 | 12 of 15 |
+
+</details>
 
 <!-- AUTO:tasks:END -->
 

@@ -122,15 +122,29 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     by_judge = accuracy_by_model(rows, cases, repetitions=repetitions, source="judge")
     judge_scores = {score.model: score for score in by_judge}
     human_scores = _model_scores(cases, rows, config, source="human")
-    headers = ["Model", "Kind"]
-    for column in ("accuracy", "lenient", "C / P / I", "graded"):
-        headers += [f"{grader} {column}" for grader in ("Author", "Judge")]
     table = markdown_table(
-        [*headers, "Failed calls"],
+        ["Model", "Kind", "Correct answers", "Author accuracy", "Judge accuracy"],
         [
             [
                 names.get(human.model, human.model),
                 _kind_label(human.kind),
+                _count([human]),
+                _accuracy(human),
+                _accuracy(judge_scores[human.model]),
+            ]
+            for human in human_scores
+        ],
+    )
+    headers = [
+        f"{grader} {column}"
+        for column in ("lenient", "C / P / I", "graded")
+        for grader in ("Author", "Judge")
+    ]
+    details = markdown_table(
+        ["Model", *headers, "Failed calls"],
+        [
+            [
+                names.get(human.model, human.model),
                 *(
                     cell
                     for pair in zip(
@@ -146,10 +160,25 @@ def _accuracy_block(cases: list[Case], rows: list[ResultRow], config: Evaluation
     labels = [f"`{grade.value}`" for grade in GRADE_ORDER]
     return (
         f"{table}\n\n"
-        f"Accuracy counts only {labels[0]}; the lenient score also gives {PARTIAL_CREDIT:g} "
-        f"points to {labels[1]}. C / P / I are the counts of {labels[0]}, {labels[1]} and "
-        f"{labels[2]}. Graded is out of the answers expected from the model."
+        f"Correct answers are the ones the author graded {labels[0]}. Accuracy is the share of "
+        f"answers graded {labels[0]} by each grader.\n\n"
+        + _folded(
+            "Lenient scores and counts of each grade",
+            f"{details}\n\n"
+            f"The lenient score gives 1 point to {labels[0]} and {PARTIAL_CREDIT:g} points to "
+            f"{labels[1]}. C / P / I are the counts of {labels[0]}, {labels[1]} and {labels[2]}. "
+            "Graded is out of the answers expected from the model.",
+        )
     )
+
+
+def _accuracy(score: ModelAccuracy) -> str:
+    """Return the share of correct answers, only once the grading is complete."""
+    return percent(score.strict_accuracy if score.complete else None)
+
+
+def _folded(summary: str, markdown: str) -> str:
+    return f"<details>\n<summary>{summary}</summary>\n\n{markdown}\n\n</details>"
 
 
 def _model_scores(
@@ -164,9 +193,8 @@ def _model_scores(
 
 
 def _score_cells(score: ModelAccuracy) -> list[str]:
-    """Return the cells of one grader; the percentages only once the grading is complete."""
+    """Return the detail cells of one grader; the lenient score only once grading is complete."""
     return [
-        percent(score.strict_accuracy if score.complete else None),
         percent(score.lenient_score if score.complete else None),
         f"{score.correct} / {score.partial} / {score.incorrect}",
         f"{score.graded} of {score.expected}",
@@ -195,6 +223,8 @@ def _tasks_block(cases: list[Case], rows: list[ResultRow], config: EvaluationCon
             f"Author grades:\n\n{author}",
             "The judge grades give the same counts in every cell.",
         ]
+    elif author is not None and judge is not None:
+        parts = [f"Author grades:\n\n{author}", _folded("Judge grades", judge)]
     else:
         parts = [
             f"{title}: none yet." if table is None else f"{title}:\n\n{table}"
@@ -321,12 +351,7 @@ def _disagreements(report: AgreementReport, names: dict[str, str]) -> str:
             for item in report.disagreements
         ],
     )
-    return (
-        "<details>\n"
-        f"<summary>Disagreements ({len(report.disagreements)})</summary>\n\n"
-        f"{table}\n\n"
-        "</details>"
-    )
+    return _folded(f"Disagreements ({len(report.disagreements)})", table)
 
 
 def _display_names(config: EvaluationConfig) -> dict[str, str]:

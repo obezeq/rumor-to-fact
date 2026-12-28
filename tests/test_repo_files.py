@@ -29,7 +29,12 @@ def header_of(path: Path) -> list[str]:
 
 @pytest.mark.parametrize(
     ("name", "columns"),
-    [("casos.csv", CASE_COLUMNS), ("resultados.csv", RESULT_COLUMNS)],
+    [
+        ("casos.csv", CASE_COLUMNS),
+        ("resultados.csv", RESULT_COLUMNS),
+        ("data/synthetic/casos.csv", CASE_COLUMNS),
+        ("data/synthetic/resultados.csv", RESULT_COLUMNS),
+    ],
 )
 def test_the_deliverable_csv_files_have_the_required_header(name: str, columns: list[str]) -> None:
     assert header_of(ROOT / name) == columns
@@ -54,7 +59,7 @@ def test_the_shipped_case_groups_hold_every_case_once() -> None:
     ids = [case.id for case in read_cases(ROOT / "casos.csv")]
 
     assert sorted(number for group in groups for number in group.cases) == sorted(ids)
-    assert [group.cases for group in groups if group.control] == [[16, 17, 18]]
+    assert [group.cases for group in groups if group.control] == [[13, 14, 15]]
 
 
 def test_the_demo_fixtures_are_readable_cases() -> None:

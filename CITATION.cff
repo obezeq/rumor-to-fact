@@ -3,9 +3,9 @@ message: "If you use this software or its dataset, please cite it using the meta
 title: "rumor-to-fact: an evaluation of the Spanish reportative conditional in language models"
 abstract: >-
   An evaluation of the Spanish reportative conditional (condicional de rumor) in language models.
-  The 18 test cases were drafted with Claude. The harness sends them to five models and compares
-  two gradings of the answers: one proposed by Claude and handed in by the author, and one from an
-  LLM judge.
+  The harness sends 15 test cases to five models and compares two gradings of the answers: the
+  grades of the author and those of an LLM judge. Claude was used to propose and draft the cases.
+  An extra set of 18 synthetic cases, generated with Claude, is kept apart.
 type: software
 # date-released and version are added with the first tagged release.
 authors:

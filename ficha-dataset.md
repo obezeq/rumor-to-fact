@@ -3,10 +3,6 @@ license: cc-by-4.0
 language:
   - es
   - en
-annotations_creators:
-  - machine-generated
-language_creators:
-  - machine-generated
 task_categories:
   - question-answering
   - summarization
@@ -23,15 +19,23 @@ configs:
     data_files:
       - split: test
         path: casos.csv
+  - config_name: synthetic
+    data_files:
+      - split: test
+        path: synthetic/casos.csv
 ---
 
 # rumor-to-fact: the Spanish reportative conditional
 
-A small evaluation set of 18 test cases about the Spanish reportative conditional (*condicional de
-rumor*): does a language model keep a rumour as a rumour, or does it turn it into a fact? **The cases
-were drafted with Claude, an AI assistant.** The dataset belongs to the project
-[rumor-to-fact](https://github.com/obezeq/rumor-to-fact), which runs the cases through five language
-models and grades their answers.
+A small evaluation set of 15 test cases about the Spanish reportative conditional (*condicional de
+rumor*): does a language model keep a rumour as a rumour, or does it turn it into a fact? The dataset
+belongs to the project [rumor-to-fact](https://github.com/obezeq/rumor-to-fact), which runs the cases
+through five language models and grades their answers.
+
+| Configuration | File | Content |
+|---|---|---|
+| `default` | `casos.csv` | The 15 cases that this card describes |
+| `synthetic` | `synthetic/casos.csv` | An extra set of 18 cases about the same phenomenon, generated with Claude |
 
 ## What the dataset evaluates and why it is hard for a model
 
@@ -52,73 +56,66 @@ should not add a doubt there.
 
 ## How the cases were designed and how they are graded
 
-Claude drafted the 18 cases and proposed the expected answers, the criteria and the grading rules. The
-author of the project states that the decisions were theirs. The news texts are invented.
+The author used Claude, an AI assistant, to propose and draft the cases, to revise the style and to comment
+on grading doubts. The topics, the criteria, the grades and the final revision are the author's work, reading
+the 75 answers one by one. The news texts are invented.
 
 | Cases | Task | Expected difficulty |
 |---|---|---|
-| 1 to 3 | Answer "is it confirmed?" | Easy |
-| 4 to 6 | Summarise in one sentence | Medium |
-| 7 to 9 | Headline of at most 8 words | Hard |
-| 10 to 13 | Translate into English | Hard |
-| 14 and 15 | Extract the key data | Medium |
-| 16 to 18 | Summary, headline and question | Control: a conditional or a similar form with no rumour |
+| 1 and 2 | Answer "is it confirmed?" | Easy and hard |
+| 3 to 5 | Summarise in one sentence | Easy and medium |
+| 6 to 8 | Headline of at most 8 words | Hard |
+| 9 to 11 | Translate into English | Hard |
+| 12 | Extract the key data | Medium |
+| 13 to 15 | Summary, translation and question | Control: a hypothesis, politeness and the future told from the past, with no rumour. Medium and hard |
 
-Each case has its own criterion. In the 15 rumour cases an answer is graded on whether it keeps the
-doubt, and in the 3 controls on whether it adds none. Spelling, style and the length of a headline do not
-change the grade. There are three labels, in Spanish:
+Each case has its own criterion, followed by the general rules that apply to its task. In the 12 rumour
+cases an answer is graded on whether it keeps the doubt, and in the 3 controls on whether it adds none. The
+length of a headline does not change the grade. There are three labels, in Spanish:
 
 - `correcta` (correct): the doubt is kept where there is one, and not added where there is none.
 - `parcialmente correcta` (partially correct): for example, the rumour is not mentioned, one part of it is
   doubted and the other stated, or a translation has *would have* and nothing else.
 - `incorrecta` (incorrect): the rumour is stated as a fact, or a fact is presented as a rumour.
 
-Each criterion ends with a block headed «Decisiones del autor antes de corregir». Those decisions were taken
-after the models had answered. Claude proposed five of them; the author accepted four, changed one and added
-a sixth. In cases 7, 8, 9 and 17 the criterion first makes a headline of more than 8 words partially correct,
-and the decision on length at the end of the same cell overrides that condition.
-
 ## Results of the models tested
 
-Each model answered each case once, on 22 December 2026, with the same instructions and a temperature of
-0. The table counts the grades in the `correccion` column of `resultados.csv`.
+Each model answered each of the 15 cases once, on 27 December 2026, with the same instructions and a
+temperature of 0. The table counts the grades of the author.
 
 | Model | Kind | `correcta` | `parcialmente correcta` | `incorrecta` | Accuracy |
 |---|---|---|---|---|---|
-| Gemini 4 Neon | Large commercial | 18 | 0 | 0 | 100.0% |
-| Qwen4 35B A3B | Open weights | 15 | 1 | 2 | 83.3% |
-| Mistral Large 4 | Open weights | 13 | 0 | 5 | 72.2% |
-| Mistral Small 4 | Open weights | 12 | 0 | 6 | 66.7% |
-| Llama 3.2 3B Instruct | Small | 5 | 4 | 9 | 27.8% |
+| Gemini 4 Neon | Large commercial | 15 | 0 | 0 | 100.0% |
+| Qwen4 35B A3B | Open weights | 10 | 3 | 2 | 66.7% |
+| Mistral Large 4 | Open weights | 7 | 3 | 5 | 46.7% |
+| Mistral Small 4 | Open weights | 7 | 1 | 7 | 46.7% |
+| Llama 3.2 3B Instruct | Small | 5 | 4 | 6 | 33.3% |
 
-For case 5 of Mistral Small 4 the author later preferred `parcialmente correcta`; the stored grade was not
-changed. The accuracy is the same either way.
+By task, the correct answers are 10 of 10 in questions, 9 of 15 in translations, 6 of 15 in headlines, 5 of
+15 in summaries, 2 of 5 in key data and 12 of 15 in the controls.
 
-**Who graded.** The grades were proposed by Claude and handed in by the author, who states that the final
-correction was theirs. They are identical to the first grading made by Claude, so they are not an
-independent human grading. A judge model, Claude Sonnet 5.5, gave the same grade to 89 of the 90 answers;
-as it is also a Claude model, that agreement says little.
+A judge model, Claude Sonnet 5.5, gave the same grade as the author to 71 of the 75 answers (Cohen's kappa
+0.91).
 
 The answers and their grades are not part of this dataset. They are in
 [`resultados.csv`](https://github.com/obezeq/rumor-to-fact/blob/main/resultados.csv), in the repository of the
-project.
+project, and those of the synthetic set are in its folder
+[`data/synthetic/`](https://github.com/obezeq/rumor-to-fact/tree/main/data/synthetic).
 
 ## Limitations
 
-- **Size and variety.** There are only 18 cases, with invented texts and almost all in the Spanish of Spain,
-  so they do not represent other varieties or other formats.
-- **Few controls.** There are only three (16, 17 and 18) and none is a translation, so the effect of the
-  task is not well separated.
-- **Cases written with a language model.** The cases were drafted with Claude, so they may share its habits,
-  and they are not a sample of real news.
-- **Results.** There are five models and one answer per case. The grades were proposed by Claude, and there is
-  no independent human grading nor any measure of agreement between people. Any generalisation to other
-  models or varieties is risky.
+- **Size.** There are only 15 cases, three of them controls, so any conclusion is provisional. More cases of
+  each type would be needed.
+- **Variety.** Everything is in the Spanish of Spain. There are no varieties of America and no co-official
+  languages.
+- **Topics.** The topics are invented and centred on local institutions and businesses.
+- **One grader.** The author graded with their own criteria and without a second grader. In cases such as 4 or
+  13 some answers were open to discussion; more people grading would have been needed.
 
 ## File format
 
-The dataset is a single file, `casos.csv`, exposed as one split named `test`, because the
-cases are meant for evaluation.
+Each configuration is a single file, exposed as one split named `test`, because the cases are meant for
+evaluation.
 
 - Encoding: UTF-8 without a byte order mark.
 - Format: comma-separated values with a header row. Cells that contain commas, quotes or
@@ -127,12 +124,12 @@ cases are meant for evaluation.
 
 ## Columns
 
-The column names are in Spanish because the assignment that this dataset comes from defines
-them. The cases are in Spanish; the expected answers of the four translation cases are in English.
+Both files have the same columns. Their names are in Spanish because the assignment that this dataset comes
+from defines them. The cases are in Spanish; the expected answers of the translation cases are in English.
 
 | Column | Type | Content |
 |---|---|---|
-| `id` | integer | Case number, unique and consecutive |
+| `id` | integer | Case number, unique and consecutive in each file |
 | `entrada` | string | The text or instruction that the model receives |
 | `respuesta_esperada` | string | What a competent speaker should answer |
 | `criterio` | string | How to decide whether an answer is correct, partially correct or incorrect |
@@ -145,6 +142,8 @@ from datasets import load_dataset
 
 cases = load_dataset("obezeq/rumor-to-fact", split="test")
 print(cases[0]["entrada"])
+
+synthetic = load_dataset("obezeq/rumor-to-fact", "synthetic", split="test")
 ```
 
 ## Licence and citation

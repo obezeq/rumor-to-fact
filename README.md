@@ -45,7 +45,7 @@ something changed.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     cases["15 test cases"] --> models["Five AI models,<br/>same instructions<br/>for all"]
     models --> answers["75 answers"]
     answers --> author["Grades of<br/>the author"]

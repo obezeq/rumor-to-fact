@@ -71,7 +71,7 @@ some of them are in Spanish.
 | The test cases | [`casos.csv`](casos.csv), shown in [Step 2](#step-2-test-cases); easier to read in [`docs/cases/casos.md`](docs/cases/casos.md), in Spanish |
 | The answers of the models and their grades | [`resultados.csv`](resultados.csv), analysed in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
-| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact), still the earlier version with the 18 synthetic cases ([Step 6](#step-6-published-dataset)); the card of the new version is [`ficha-dataset.md`](ficha-dataset.md) |
+| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact), described in [Step 6](#step-6-published-dataset); its card is also in [`ficha-dataset.md`](ficha-dataset.md) |
 | An extra set of 18 synthetic cases | [`data/synthetic/`](data/synthetic/README.md), summarised in [its section](#extra-the-synthetic-set) |
 | How AI tools were used | [AI tools disclosure](#ai-tools-disclosure) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
@@ -84,10 +84,9 @@ some of them are in Spanish.
 
 ## Project status
 
-As of 28 December 2026 the five models have answered the 15 cases, and the 75 answers have the grade of
-the author and the grade of the judge. The research is written. Four short assessments of the author are
-still to be written, in Steps 4 and 5; each one is marked with a box. The 15 cases are not on Hugging Face
-yet: the public dataset still holds the earlier version ([Step 6](#step-6-published-dataset)).
+As of 31 December 2026 the project is complete: the five models have answered the 15 cases, the 75 answers
+have the grade of the author and the grade of the judge, the analysis and the research are written, and the
+[dataset](https://huggingface.co/datasets/obezeq/rumor-to-fact) is public on Hugging Face.
 
 <!-- AUTO:status:START -->
 
@@ -501,9 +500,23 @@ The reasons of the judge are summarised from `justificacion_juez`. The author wr
 case 5; for the three answers graded `correcta` the table gives what the criterion says. The rules are
 listed in [Step 2](#step-2-test-cases); rule 1 is «Si no menciona el rumor, es parcialmente correcta».
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> When the two gradings do not agree, who is right in each of these four answers, and why?
+**Who is right**, as the author answered:
+
+- **Cases 1 and 2, Llama 3.2 3B: the author.** If the question is whether it is confirmed, «No, no está
+  confirmado» already answers it well. It does not have to give the whole explanation to earn the
+  `correcta`.
+- **Case 2, Mistral Large 4: the author.** It starts by denying the confirmation and then explains that
+  «instalaría» is a possibility. «Proyecto previsto» is only a way of putting it and does not change the
+  grade: the rule about «previsto» is for an answer that says only that, not for one that has already said
+  «no está confirmado».
+- **Case 5, Mistral Small 4: the judge.** It is true that it does not name the company, but it says «vender
+  energía a los agricultores a mitad de precio» as if that were the certain purpose of the works, and no doubt
+  is left there. I gave it a `parcialmente correcta` because I noticed that it did not speak of the offer, but
+  I stayed at the formal level; I would make it `incorrecta`. The answer of Llama 3.2 3B to the same case is
+  almost the same, with «un precio reducido», so it should be reviewed too.
+
+The tables keep the grades given before seeing those of the judge. Changing these two would move them from
+`parcialmente correcta` to `incorrecta` and would not change the number of correct answers.
 
 #### Which version of the judge prompt
 
@@ -684,9 +697,10 @@ nothing else is partial, and the note was not counted.
 | Open weights | Qwen4 35B A3B; Mistral Large 4; Mistral Small 4 | 10, 7 and 7 of 15 |
 | Small | Llama 3.2 3B | 5 of 15 |
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> What differences have you seen between the large, the open-weights and the small models?
+The large one gets 15 out of 15; the open ones stay at 10, 7 and 7, and the small one at 5. When the doubt
+really has to be held while summarising, writing a headline or translating, the large one does not fail, the
+open ones fail at times and the small one only gets the easiest part right. There is also a difference among
+the open ones: Qwen, with 10, is well ahead of the two Mistral models, with 7 each.
 
 #### The European model
 
@@ -694,9 +708,9 @@ The two models from Mistral AI, the European vendor, got 7 of 15 each. Gemini 4 
 Qwen4 35B A3B (Alibaba, China) 10 and Llama 3.2 3B (Meta, USA) 5. The author's general view of the question is
 in [Part 3](#does-being-a-european-company-guarantee-better-spanish).
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Does the model developed in Europe do better with Spanish than the American or the Chinese ones here?
+No, I do not think so. That Mistral is French gives it no advantage here: its two models get 7, and Qwen,
+which is not European, gets 10. I think this is about the training of the model, not about its passport. Size
+does not explain it either: Qwen4 35B is smaller than both Mistral models.
 
 #### Assessment of the judge model
 
@@ -704,9 +718,10 @@ The judge gave the same grade as the author to 71 of the 75 answers (kappa 0.91)
 other four ([Step 4](#where-the-two-gradings-differ)). It is a Claude model, of the same family as the
 assistant used to draft the cases.
 
-> [!IMPORTANT]
-> **To be written by the author.**
-> Could the judge model replace a person in this task? Why?
+I would not use it to replace a person. 71 out of 75 sounds very good, but many of the answers are easy to
+grade, and the four differences are right in the borderline ones: sometimes the judge is too rigid, as with
+«previsto», and once it sees something that I did not see, in case 5. I would use it as a second opinion, but
+the criteria, the doubts and the last word have to belong to somebody.
 
 #### Comparison with IberBench and the Artificial Analysis Spanish index
 
@@ -737,9 +752,8 @@ writes in Spanish, which is another skill and a much more fragile one.
 
 The dataset has been public on Hugging Face since 27 December 2026:
 **[huggingface.co/datasets/obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)**.
-On 28 December 2026 it still held the earlier version, with the 18 synthetic cases only. The new version,
-with the 15 cases as the default configuration, is ready in this repository and has to be uploaded. It has
-these files:
+Since 31 December 2026 the 15 cases are its default configuration; the first version had only the 18 synthetic
+cases. It has these files:
 
 | File of the dataset | Source in this repository |
 |---|---|
@@ -1154,6 +1168,7 @@ their criteria, and proposed their 90 grades.
   its kind, and wrote the system prompt and the two judge prompts. The author approved them. The judge
   prompts call the expected answer "written by the dataset author", although the cases were drafted with
   Claude; the text is kept as it was sent.
+- **Runs.** Claude launched the runs of the models and of the judge.
 - **Grading.** Claude prepared the sheet with the coded answers and copied the grades into `resultados.csv`.
   The judge model is also a Claude model.
 - **Research.** Claude wrote the two reports of Step 7, chose the 16 citations of Step 8, checked them first
@@ -1163,10 +1178,13 @@ their criteria, and proposed their 90 grades.
 - **Answers of the author.** Claude asked the questions, supplied facts, was used to draft texts, translated
   the answers and placed them in this document. They are the reasons and the prediction in Step 1; why the
   design takes a linguist, in Step 2; in Step 5, the three failures, what the failed cases have in common, the
-  prediction (without the two notes on the figures), the hardest grade and why a model can rank high and fail
-  here; the tool in Step 7; the numbered answers and the budget in Step 9; the comparison and the training in
+  prediction (without the two notes on the figures), the hardest grade, the kinds of models, the European
+  model, the judge and why a model can rank high and fail here; who is right in the four disagreements, in
+  Step 4; the tool in Step 7; the numbered answers and the budget in Step 9; the comparison and the training in
   Step 10; and Part 3.
-- **Changes to those answers.** Claude corrected the statements that did not match the sources or the data.
+- **Changes to those answers.** Claude corrected the statements that did not match the sources or the data. The
+  answer on the European model also named the size of the models as a reason, and the one on the judge said that
+  almost all the cases are easy; the figures do not support either.
   The answers about the leaderboards, about what a linguist could not have done and about what each profile
   contributes were written for the synthetic set. In the last two, Claude changed the number of answers from
   90 to 75. The first one said that the positions hardly matched; the paragraph "Do they match?" is Claude's

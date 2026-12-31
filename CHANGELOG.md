@@ -14,8 +14,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   revision are the author's.
 - The run of the five models on the 15 cases (75 answers), the grades of the author, and the grades of the
   judge with both prompt versions, with their evidence pages.
-- The answers of the author about the 15 cases in Steps 1, 2 and 5 and in Part 3 of the README, and boxes for
-  the four assessments that are still to be written.
+- The answers of the author about the 15 cases in Steps 1, 2, 4 and 5 and in Part 3 of the README.
+- The new version of the dataset on Hugging Face, with the 15 cases as the default configuration.
 - The `synthetic` configuration of the dataset and `data/synthetic/README.md`.
 - One case in full in Step 2 of the README, the four vendors in the two leaderboards, in Step 5, and a table
   that puts the three strategies side by side, in Step 9.

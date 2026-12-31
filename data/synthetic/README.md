@@ -17,9 +17,8 @@ shows both sets [side by side](../../README.md#extra-the-synthetic-set).
 | [`judge/v1.csv`](judge/v1.csv), [`judge/v2.csv`](judge/v2.csv) | The grades of the judge with each version of its prompt |
 | [`grading/`](grading/README.md) | The record of the gradings |
 
-On 28 December 2026 the [dataset on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact) still
-held these cases only. In the version prepared in this repository, which has not been uploaded yet, they are
-the configuration `synthetic`.
+In the [dataset on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact) these cases are the
+configuration `synthetic`.
 
 Each criterion ends with a block headed «Decisiones del autor antes de corregir», added on
 23 December 2026, after the models had answered. In the headline cases (7, 8, 9 and 17) its decision

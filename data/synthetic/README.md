@@ -2,8 +2,9 @@
 
 Before the 15 cases of the project, the same five models answered 18 other cases about the Spanish
 reportative conditional. This folder keeps them as an extra. **The cases are synthetic: Claude generated
-them, with their criteria, and Claude also proposed their grades**, which the author handed in without
-changes. They are not an independent human grading.
+them, with their expected answers and criteria, and Claude also proposed their grades**, which the author handed in without
+changes. They are not an independent human grading. The 15 cases of the main dataset and their 75 grades
+are the human/author set: the author wrote the cases and graded the answers without Claude.
 
 The results of the project come from [`casos.csv`](../../casos.csv) and
 [`resultados.csv`](../../resultados.csv) at the root of the repository, not from this folder. The README

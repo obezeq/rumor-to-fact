@@ -10,8 +10,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - The 15 test cases in `casos.csv`, with their notes and a prediction written before the run in
-  `docs/cases/casos.md`. Claude was used to propose and draft them; the topics, the criteria and the final
-  revision are the author's.
+  `docs/cases/casos.md`. The author wrote the cases, expected answers, criteria and rules and made the
+  final revision; Claude was not used for them.
 - The run of the five models on the 15 cases (75 answers), the grades of the author, and the grades of the
   judge with both prompt versions, with their evidence pages.
 - The answers of the author about the 15 cases in Steps 1, 2, 4 and 5 and in Part 3 of the README.
@@ -21,10 +21,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   that puts the three strategies side by side, in Step 9.
 - The raw logs and manifests of the two paid judge runs of 23 December.
 - The grading decisions of the synthetic set, with a note in the four headline cases they affect.
-- The answers of the author in Steps 7, 9 and 10 and in the parts of Part 3 that do not depend on the 15 cases,
-  translated by Claude, which corrected the statements that did not match the sources. The earlier answers of
-  Steps 2, 4 and 5 were about the synthetic set and are no longer in the README, except the explanation of why a
-  model can rank high in a leaderboard and fail here.
+- The answers of the author in Steps 7, 9 and 10 and in the parts of Part 3 that do not depend on the 15 cases;
+  they are the author's own, written in Spanish and reproduced in English. The earlier answers about the
+  synthetic set are no longer in the README, except the explanation of why a model can rank high in a
+  leaderboard and fail here.
 - The job offers and the study plans in the tables of Step 10.
 - The complete dataset card in `ficha-dataset.md`, with the results of the five models.
 - The 90 grades of the synthetic set, proposed by Claude and handed in by the author.
@@ -133,9 +133,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Earlier commits, merge messages and README versions called the 18 cases of the synthetic set author-written
-  and their grades human. That was wrong: the cases were drafted with Claude and the grades were proposed by
-  Claude.
+- Earlier commits, merge messages and README versions called the 15 author cases drafted with Claude and the
+  author's answers drafted or corrected by Claude. That was wrong: the 15 cases, their expected answers,
+  criteria and rules, the 75 grades and the author's answers are the author's own work, without Claude. Only
+  the earlier synthetic set of 18 cases and its 90 grades were generated and proposed by Claude.
+- Earlier commits, merge messages and README versions called the 18 cases of the earlier synthetic set
+  author-written and their grades human. That was wrong: those 18 cases were drafted with Claude and their
+  grades were proposed by Claude.
 - The prediction about the synthetic set is dated before the run on its 18 cases, not before any run: a test on eight
   AI-written prompts had been run earlier that day.
 - An answer whose whole token limit went on hidden reasoning is recorded as truncated, not as

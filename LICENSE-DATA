@@ -4,10 +4,11 @@ Copyright (c) 2026 obezeq
 
 This notice applies to the data of this project:
 
-  - casos.csv, the 15 test cases, which Claude was used to propose and draft;
-    the topics, the criteria and the final revision are the author's;
+  - casos.csv, the 15 test cases, whose news, tasks, expected answers,
+    criteria and rules were written by the author;
   - data/synthetic/casos.csv and data/synthetic/casos.md, the 18 synthetic
-    cases, generated with Claude;
+    cases, generated with Claude, and the grades proposed by Claude in
+    data/synthetic/resultados.csv and data/synthetic/grading/;
   - the dataset prepared from those files for Hugging Face, together with its
     dataset card (ficha-dataset.md).
 
@@ -43,7 +44,8 @@ Other data in this repository:
   - resultados.csv: the columns correccion and justificacion, the grades of the
     author, are licensed under CC BY 4.0 like the test cases. So are the same
     columns of data/synthetic/resultados.csv and the files in
-    data/synthetic/grading/, whose grades were proposed by Claude. The model
+    data/synthetic/grading/, whose grades were proposed by Claude for the
+    synthetic set. The model
     answers (respuesta) and the judge's grades and reasons (correccion_juez,
     justificacion_juez) are outputs of third-party language models,
     redistributed here as evidence of the evaluation; the author claims no

@@ -56,9 +56,11 @@ should not add a doubt there.
 
 ## How the cases were designed and how they are graded
 
-The author used Claude, an AI assistant, to propose and draft the cases, to revise the style and to comment
-on grading doubts. The topics, the criteria, the grades and the final revision are the author's work, reading
-the 75 answers one by one. The news texts are invented.
+This default configuration is the human set: the author wrote the 15 cases, their expected answers,
+criteria and rules, and graded the 75 answers reading them one by one; Claude was not used for them. The news
+texts are invented. The extra `synthetic` configuration is different: it is the synthetic set, and Claude
+generated those 18 cases, their expected answers, criteria and rules, and proposed their 90 grades, as its
+folder states.
 
 | Cases | Task | Expected difficulty |
 |---|---|---|

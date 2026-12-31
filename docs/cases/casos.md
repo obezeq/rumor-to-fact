@@ -1,7 +1,9 @@
 # 15 casos: el condicional de rumor
 
-Claude se usó para proponer y redactar los casos y para revisar el estilo; los temas, los criterios y la
-revisión final son del autor. La predicción se escribió antes de ejecutar ningún modelo con estos casos.
+Los 15 casos, las respuestas esperadas, los criterios y las reglas son del autor; Claude no se usó para
+escribirlos ni para corregir las 75 respuestas. El conjunto sintético de 18 casos que se conserva como extra
+en `data/synthetic/` sí se generó con Claude (casos, respuestas esperadas, criterios y reglas). La predicción se escribió antes de ejecutar ningún modelo con
+estos casos.
 
 ## Predicción
 

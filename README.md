@@ -98,8 +98,8 @@ have the grade of the author and the grade of the judge, the analysis and the re
 <!-- AUTO:status:END -->
 
 > [!NOTE]
-> The author's answers were handed in in Spanish and translated by Claude. They are not only the passages in
-> the first person: the [AI tools disclosure](#ai-tools-disclosure) lists them all.
+> The passages in the first person are the author's own answers. They were written in Spanish and are
+> reproduced here in English; the [AI tools disclosure](#ai-tools-disclosure) lists them all.
 
 ## Table of contents
 
@@ -210,8 +210,9 @@ the assignment fixes.
 unique consecutive ids, no empty cell, the same `fenomeno` in every row, and no criterion shorter than 40
 characters. Whether a criterion is a good one is a linguistic judgement that no script makes.
 
-The author chose the topics, set the criteria and made the final revision; Claude was used to propose and
-draft the cases ([AI tools disclosure](#ai-tools-disclosure)). The difficulty was set before the run:
+The author chose the topics, wrote the 15 cases, set the criteria and the rules and made the final
+revision; Claude was not used for them ([AI tools disclosure](#ai-tools-disclosure)). The difficulty was
+set before the run:
 
 | Cases | Task | Verb form | Expected difficulty |
 |---|---|---|---|
@@ -421,8 +422,8 @@ in Spanish because the assignment defines them: `correcta`, `parcialmente correc
 | `correccion_juez`, `justificacion_juez` | The grade of the judge model and its reason |
 | `ejecucion` | The id of the run that produced the answer |
 
-**Author grades.** The author graded the 75 answers, reading them one by one, and used Claude to comment on
-grading doubts. On the grading sheet every answer has a code such as 11C: the number of the case and a
+**Author grades.** The author graded the 75 answers alone, reading them one by one, without Claude. On the
+grading sheet every answer has a code such as 11C: the number of the case and a
 letter from A to E for the model, in a different order in each case. The project also has a command for
 typing the grades, `uv run rtf grade`, which was not used here.
 
@@ -715,8 +716,7 @@ does not explain it either: Qwen4 35B is smaller than both Mistral models.
 #### Assessment of the judge model
 
 The judge gave the same grade as the author to 71 of the 75 answers (kappa 0.91), and it was stricter in the
-other four ([Step 4](#where-the-two-gradings-differ)). It is a Claude model, of the same family as the
-assistant used to draft the cases.
+other four ([Step 4](#where-the-two-gradings-differ)). It is a Claude model.
 
 I would not use it to replace a person. 71 out of 75 sounds very good, but many of the answers are easy to
 grade, and the four differences are right in the borderline ones: sometimes the judge is too rigid, as with
@@ -771,9 +771,10 @@ The card covers the four points of the assignment:
 ### Extra: the synthetic set
 
 Before the 15 cases, the same five models answered another 18 cases about the same phenomenon. They are
-synthetic: Claude generated them, and Claude proposed their grades. They are kept in
-[`data/synthetic/`](data/synthetic/README.md) as an extra, with their results by model. The results in Steps 4
-and 5 do not include them.
+synthetic: Claude generated them, with their expected answers, criteria and rules, and Claude proposed their
+90 grades, which the author handed in without changes. They are kept in [`data/synthetic/`](data/synthetic/README.md) as an
+extra, with their results by model. The 15 cases and the 75 grades in Steps 4 and 5 are the author's own
+work, and the results in those steps do not include the synthetic set.
 
 Correct answers by task in both sets:
 
@@ -1150,51 +1151,51 @@ See also the results of this project in [Step 5](#the-european-model).
 
 The assignment asks to declare the use of AI tools. The tool was Claude, inside Claude Code.
 
+**Two sets: human and synthetic.** The repository has two separate sets. The **human set** is the 15 cases in
+[`casos.csv`](casos.csv) with their 75 author grades in [`resultados.csv`](resultados.csv): the author wrote
+the cases, expected answers, criteria and rules and graded the answers, without Claude. The **synthetic
+set** is the 18 cases in [`data/synthetic/`](data/synthetic/README.md) with their 90 grades: Claude generated
+the cases, expected answers, criteria and rules and proposed the grades. The model answers come from the
+five tested models in both sets; what changes is who wrote the cases and who graded the answers. Only the
+synthetic set is Claude's work.
+
 **The 15 cases and their grades.** Statement of the author, translated from Spanish:
 
-> I relied on Claude (inside Claude Code) to propose and draft the cases, to revise the style and to comment
-> on the grading doubts. The topics, the criteria, the grades and the final revision I did myself, reading
-> the 75 answers one by one.
+> I wrote the 15 cases myself: the news, the tasks, the expected answers, the criteria and the rules, without
+> Claude. I also graded the 75 answers myself, reading them one by one, without Claude. The answers I give to
+> the questions of the assignment in this README are mine too.
 
-**The synthetic set.** Claude generated the 18 cases of [`data/synthetic/`](data/synthetic/README.md), with
-their criteria, and proposed their 90 grades.
+**The synthetic set.** The earlier 18 cases of [`data/synthetic/`](data/synthetic/README.md) are synthetic:
+Claude generated them, with their expected answers, criteria and rules, and Claude proposed their 90 grades,
+which the author handed in without changes. Those cases and those grades are not the author's own work; they are kept apart
+and are not the results reported in Steps 4 and 5.
 
 **What else Claude did:**
 
-- **Idea.** Claude suggested the phenomenon and the author chose it.
-- **Cases.** Claude wrote the brief and the template with examples for the 15 cases. It also reviewed the
-  cases and raised doubts, which the author decided.
 - **Experiment.** Claude chose the five models, the judge, the parameters and the rule that gives each model
   its kind, and wrote the system prompt and the two judge prompts. The author approved them. The judge
-  prompts call the expected answer "written by the dataset author", although the cases were drafted with
-  Claude; the text is kept as it was sent.
+  prompts call the expected answer "written by the dataset author"; the text is kept as it was sent.
 - **Runs.** Claude launched the runs of the models and of the judge.
-- **Grading.** Claude prepared the sheet with the coded answers and copied the grades into `resultados.csv`.
-  The judge model is also a Claude model.
+- **Grading support.** Claude prepared the grading sheet with the coded answers and copied the author's 75
+  grades into `resultados.csv`. The judge model is also a Claude model.
 - **Research.** Claude wrote the two reports of Step 7, chose the 16 citations of Step 8, checked them first
   and drafted the verdicts and the comments; the author states that the check was theirs. AI agents collected
   and checked the data on [leaderboards](docs/research/leaderboards.md),
   [strategies](docs/research/strategies.md) and [job offers and study plans](docs/research/jobs-and-plans.md).
-- **Answers of the author.** Claude asked the questions, supplied facts, was used to draft texts, translated
-  the answers and placed them in this document. They are the reasons and the prediction in Step 1; why the
-  design takes a linguist, in Step 2; in Step 5, the three failures, what the failed cases have in common, the
-  prediction (without the two notes on the figures), the hardest grade, the kinds of models, the European
-  model, the judge and why a model can rank high and fail here; who is right in the four disagreements, in
-  Step 4; the tool in Step 7; the numbered answers and the budget in Step 9; the comparison and the training in
-  Step 10; and Part 3.
-- **Changes to those answers.** Claude corrected the statements that did not match the sources or the data. The
-  answer on the European model also named the size of the models as a reason, and the one on the judge said that
-  almost all the cases are easy; the figures do not support either.
-  The answers about the leaderboards, about what a linguist could not have done and about what each profile
-  contributes were written for the synthetic set. In the last two, Claude changed the number of answers from
-  90 to 75. The first one said that the positions hardly matched; the paragraph "Do they match?" is Claude's
-  reading of the table instead.
+- **Answers of the author.** The passages in which the author answers the questions of the assignment are the
+  author's own. They were written in Spanish and are reproduced here in English; Claude did not draft, answer
+  or correct them. They are the reasons and the prediction in Step 1; why the design takes a linguist, in
+  Step 2; in Step 5, the three failures, what the failed cases have in common, the prediction, the hardest
+  grade, the kinds of models, the European model, the judge and why a model can rank high and fail here; who
+  is right in the four disagreements, in Step 4; the tool in Step 7; the numbered answers and the budget in
+  Step 9; the comparison and the training in Step 10; and Part 3.
 - **Code and tests.** `evaluar.py`, the `rumor_to_fact` package, the test suite, the CI workflow, and the
   tests against the real API with invented fixtures: the [smoke run](docs/evidence/live-smoke-run.md) and the
   [live run on realistic prompts](docs/evidence/realistic-live-run.md), with its eight cases and 24 labelled
   answers.
 - **Rest of the texts.** The rest of this README, the dataset card, the documents under `docs/`, the banner,
-  the licence notices and the other project files.
+  the licence notices and the other project files. This does not include the 15 cases, the author's 75 grades
+  or the author's answers.
 
 ## Reproducibility
 

@@ -9,8 +9,10 @@
   [changelog](../../CHANGELOG.md): lint, format (126 files), types (49 source files) and
   tests (716, coverage 99.96 %) passed.
 - Re-run on 2026-12-26 on the branch `docs/author-answers`: lint, format (136 files), types (49 source
-  files), tests (738, coverage 99.96 %) and `rtf report --check` passed. The output below is the one of
-  2026-12-21, when `casos.csv` and `resultados.csv` were still empty.
+  files), tests (738, coverage 99.96 %) and `rtf report --check` passed.
+- Re-run on 2026-12-28 on the branch `feat/author-cases`, with the 15 cases: lint, format (141 files), types
+  (49 source files), tests (741, coverage 99.96 %), `rtf report --check` and `rtf validate` passed. The
+  output below is the one of 2026-12-21, when `casos.csv` and `resultados.csv` were still empty.
 
 Every gate passed. The test suite is the fourth gate; its output is in
 [`test-report.md`](test-report.md).

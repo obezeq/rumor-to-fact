@@ -1,0 +1,24 @@
+{
+  "run_id": "20261228T153515Z-5b36",
+  "kind": "judge",
+  "created_at": "2026-12-28T15:37:14+00:00",
+  "tool": "rumor-to-fact 0.1.0",
+  "models": [
+    "anthropic/claude-sonnet-5.5"
+  ],
+  "params": {
+    "prompt_version": "v1",
+    "temperature": 0.0,
+    "max_tokens": 1000
+  },
+  "prompt_sha256": "67ea2fbd03a3993c56eebe8469b8c30773dd30ae8826a45462f5f85f7a2b1ca5",
+  "results_file": "v1.csv",
+  "only_missing": false,
+  "answers": {
+    "sent": 75,
+    "graded": 75,
+    "unparsed": 0,
+    "failed": 0
+  },
+  "raw_log": "judge-20261228T153515Z-5b36.jsonl"
+}

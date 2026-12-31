@@ -93,8 +93,9 @@ def test_report_shows_the_results(
     text = readme.read_text(encoding="utf-8")
     assert result.exit_code == 0
     assert "- [x] Cases written: 15 (the assignment asks for 15 to 20)" in text
-    assert "| Large | Large commercial | 100.0% | 100.0% |" in text
-    assert "| Small | Small | n/a | n/a | n/a | n/a | 0 / 0 / 1 |" in text
+    assert "| Large | Large commercial | 15 of 15 | 100.0% | 100.0% |" in text
+    assert "| Small | Small | n/a | n/a | n/a |" in text
+    assert "| Small | n/a | n/a | 0 / 0 / 1 |" in text
     assert "- Raw agreement: 93.8%" in text
     assert "<summary>Disagreements (1)</summary>" in text
 

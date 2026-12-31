@@ -109,7 +109,7 @@ judge.
 
 ## What was not tested
 
-- The 18 cases of the dataset (drafted with Claude), more than one repetition, or parallel calls.
+- The cases of the dataset, more than one repetition, or parallel calls.
 - Qwen4 35B, Mistral Small 4 and Llama 3.2 3B with `max_tokens = 4000`.
 - The quality of any answer: this page counts whether answers arrived, not whether they are
   good.

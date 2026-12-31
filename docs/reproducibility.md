@@ -79,8 +79,9 @@ uv run pytest -q --cov --cov-report=term-missing --cov-fail-under=95
 uv run rtf report --check
 ```
 
-The author grades in the repository were not typed with step 3. Claude proposed them and the author
-handed them in on grading sheets ([`data/grading/`](../data/grading/README.md)).
+The author grades in the repository were not typed with step 3: the author graded on a separate sheet. The
+extra set of 18 synthetic cases, with its own answers and grades, is in
+[`data/synthetic/`](../data/synthetic/README.md); the commands above do not read it.
 
 The output of the gates at the time of the live smoke run is kept in
 [`evidence/quality-gates.md`](evidence/quality-gates.md) and
@@ -122,7 +123,7 @@ uv run rtf judge --prompt-version v2 --out judge-v2.csv
 uv run rtf ab-judge --variant v1=judge-v1.csv --variant v2=judge-v2.csv
 ```
 
-The grades of the two versions on the 18 cases are kept in `data/judge/`, so their comparison can be
+The grades of the two versions on the 15 cases are kept in `data/judge/`, so their comparison can be
 repeated without calling the API:
 
 ```bash
@@ -180,8 +181,8 @@ The number of API calls follows from the inputs:
 | `rtf run` | cases x evaluated models x repetitions |
 | `rtf judge` | at most one per answer that has no judge grade yet |
 
-With the shipped config (five evaluated models, one repetition) and the 18 cases of `casos.csv`,
-a full run makes 90 calls and a full judge pass makes at most the same number. The judge never sees which model wrote an answer, so two models that
+With the shipped config (five evaluated models, one repetition) and the 15 cases of `casos.csv`,
+a full run makes 75 calls and a full judge pass makes at most the same number. The judge never sees which model wrote an answer, so two models that
 give the same answer to the same case produce the same request, and the second one is served
 from the cache: in the smoke run, 25 answers needed 13 paid judge calls. A request that fails
 with a rate limit, a server error or a timeout is retried with exponential backoff, up to
@@ -208,8 +209,8 @@ that made it.
   as many answers to grade.
 - **The catalogue.** A model id can be retired. The config records the ids used; the raw
   logs record what they answered.
-- **The author grades.** They were proposed by Claude with the criteria in `casos.csv` and handed in
-  by the author. They are stored in `resultados.csv`, and re-running the models never
+- **The author grades.** They are the author's reading of each answer with the criteria in `casos.csv`, and
+  another person could grade differently. They are stored in `resultados.csv`, and re-running the models never
   overwrites them: a graded row is replaced only with `--replace-graded`.
 - **The link between a result and its case.** Results are tied to cases by `id` only. If a
   case is edited or renumbered after a run, the stored answers and grades still point at that

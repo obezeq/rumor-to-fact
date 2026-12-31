@@ -80,9 +80,9 @@ judge model is also not accuracy: both can be wrong together.
 
 ## The real A/B test
 
-Update of 26 December 2026: the comparison on the answers to the 18 cases is in
-[Step 4 of the README](../../README.md#step-4-grading-author-grades-and-llm-judge). It uses grades proposed
-by Claude and handed in by the author. The commands are:
+Update of 28 December 2026: the comparison on the 75 answers to the 15 cases, against the grades of the
+author, is in [Step 4 of the README](../../README.md#which-version-of-the-judge-prompt). The one on the
+[synthetic set](../../data/synthetic/README.md) is in its folder. The commands are:
 
 ```bash
 uv run rtf judge --prompt-version v1 --out judge_v1.csv

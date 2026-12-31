@@ -17,13 +17,13 @@
 # rumor-to-fact
 
 **When Spanish news reports a rumour, do AI language models keep it as a rumour, or do they turn it
-into a fact?** This project puts that question to five models with 18 test cases, in everyday tasks such
+into a fact?** This project puts that question to five models with 15 test cases, in everyday tasks such
 as summarising a text, writing its headline or translating it.
 
-**Results.** Gemini 4 Neon answered the 18 cases correctly, Qwen4 35B 15, Mistral Large 4 13,
-Mistral Small 4 12 and Llama 3.2 3B 5. Headlines were the hardest task, with 6 correct answers out
-of 15. These figures rest on grades proposed by Claude and handed in by the author, not on an
-independent human grading ([Step 4](#step-4-grading-author-grades-and-llm-judge)).
+**Results.** Of the 75 answers, the author graded 44 as correct, 11 as partially correct and 20 as
+incorrect. Gemini 4 Neon got all 15 cases right, Qwen4 35B 10, Mistral Large 4 and Mistral Small 4 7 each,
+and Llama 3.2 3B 5. The doubt was lost most often when the text had to be shortened: 5 of 15 summaries and
+6 of 15 headlines were correct ([Step 5](#step-5-analysis)).
 
 Spanish can mark news as unconfirmed with the verb alone. A newspaper that puts the verb in the
 conditional is saying "we have been told this, but it is not confirmed". English needs an extra
@@ -46,18 +46,18 @@ something changed.
 
 ```mermaid
 flowchart LR
-    cases["Test cases<br/>drafted with Claude"] --> models["AI models<br/>all get the same<br/>instructions"]
-    models --> author["Author grades:<br/>proposed by Claude,<br/>handed in by the author"]
-    models --> judge["A judge model,<br/>also a Claude, grades<br/>the same answers"]
-    author --> compare["Compare: score per model<br/>and agreement between<br/>the two gradings"]
+    cases["15 test cases"] --> models["Five AI models,<br/>same instructions<br/>for all"]
+    models --> answers["75 answers"]
+    answers --> author["Grades of<br/>the author"]
+    answers --> judge["Grades of a<br/>judge model"]
+    author --> compare["Score per model and<br/>agreement between<br/>the two gradings"]
     judge --> compare
 ```
 
 The models are called through [OpenRouter](https://openrouter.ai/), a service that gives access
 to many models with one key. The [five models](#step-3-models-and-parameters) are of different
-kinds: large commercial, open weights and small. Every answer has two grades, the author grade and the
-grade of the judge model, and each says correct, partially correct or incorrect.
-[Step 4](#step-4-grading-author-grades-and-llm-judge) explains where both come from.
+kinds: large commercial, open weights and small. Every answer is graded twice, by the author and by a
+judge model, as correct, partially correct or incorrect ([Step 4](#step-4-grading-author-grades-and-llm-judge)).
 
 ## Where to look
 
@@ -67,36 +67,39 @@ some of them are in Spanish.
 
 | To see | Go to |
 |---|---|
+| The phenomenon, why it was chosen and the prediction | [Step 1](#step-1-the-phenomenon) |
 | The test cases | [`casos.csv`](casos.csv), shown in [Step 2](#step-2-test-cases); easier to read in [`docs/cases/casos.md`](docs/cases/casos.md), in Spanish |
-| The answers of the models and their grades | [`resultados.csv`](resultados.csv), summarised in [Step 5](#step-5-analysis) |
+| The answers of the models and their grades | [`resultados.csv`](resultados.csv), analysed in [Step 5](#step-5-analysis) |
 | The script that asks the models | [`evaluar.py`](evaluar.py), explained in [Step 3](#step-3-models-and-parameters) |
-| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact); its card is also in [`ficha-dataset.md`](ficha-dataset.md) |
+| The published dataset | [obezeq/rumor-to-fact on Hugging Face](https://huggingface.co/datasets/obezeq/rumor-to-fact), described in [Step 6](#step-6-published-dataset); its card is also in [`ficha-dataset.md`](ficha-dataset.md) |
+| An extra set of 18 synthetic cases | [`data/synthetic/`](data/synthetic/README.md), summarised in [its section](#extra-the-synthetic-set) |
 | How AI tools were used | [AI tools disclosure](#ai-tools-disclosure) |
 | The evidence of every run | [Evidence index](docs/evidence/README.md) |
 | The research reports | [`docs/research/`](docs/research/), explained in [Step 7](#step-7-deep-research) |
 | The check of 16 of their citations | [Step 8](#step-8-source-verification) |
-| Where each point of the rubric is met, and which are not | [Rubric map](docs/rubric-traceability.md) |
+| The three strategies and the public budget | [Step 9](#step-9-three-strategies-alia-latxa-somos600m) |
+| The job offers and the study plans | [Step 10](#step-10-training-versus-real-job-offers-and-study-plans) |
+| The final reflection | [Part 3](#part-3-reflection) |
 | How to try it, also without an API key | [Quick start](#quick-start) |
 
 ## Project status
 
-As of 27 December 2026 the five models have answered the 18 test cases, and the 90 answers have an
-author grade and a judge grade. The analysis and the research are written, and
-the [dataset](https://huggingface.co/datasets/obezeq/rumor-to-fact) is public on Hugging Face.
+As of 31 December 2026 the project is complete: the five models have answered the 15 cases, the 75 answers
+have the grade of the author and the grade of the judge, the analysis and the research are written, and the
+[dataset](https://huggingface.co/datasets/obezeq/rumor-to-fact) is public on Hugging Face.
 
 <!-- AUTO:status:START -->
 
-- [x] Cases written: 18 (the assignment asks for 15 to 20)
-- [x] Responses collected: 90 of 90
-- [x] Author grades: 90 of 90
-- [x] Judge grades: 90 of 90
+- [x] Cases written: 15 (the assignment asks for 15 to 20)
+- [x] Responses collected: 75 of 75
+- [x] Author grades: 75 of 75
+- [x] Judge grades: 75 of 75
 
 <!-- AUTO:status:END -->
 
 > [!NOTE]
-> The passages in the first person are the author's answers, handed in in Spanish. Claude was used to
-> draft texts, translated the answers and corrected the statements that did not match the sources. The
-> [AI tools disclosure](#ai-tools-disclosure) gives the details.
+> The author's answers were handed in in Spanish and translated by Claude. They are not only the passages in
+> the first person: the [AI tools disclosure](#ai-tools-disclosure) lists them all.
 
 ## Table of contents
 
@@ -105,37 +108,17 @@ the [dataset](https://huggingface.co/datasets/obezeq/rumor-to-fact) is public on
 - [Part 1: Linguistic evaluation](#part-1-linguistic-evaluation)
   - [Step 1: The phenomenon](#step-1-the-phenomenon)
   - [Step 2: Test cases](#step-2-test-cases)
-    - [Why designing the cases takes a linguist](#why-designing-the-cases-takes-a-linguist)
   - [Step 3: Models and parameters](#step-3-models-and-parameters)
   - [Step 4: Grading: author grades and LLM judge](#step-4-grading-author-grades-and-llm-judge)
-    - [Where the two gradings agree and who is right](#where-the-two-gradings-agree-and-who-is-right)
   - [Step 5: Analysis](#step-5-analysis)
-    - [The three most interesting failures](#the-three-most-interesting-failures)
-    - [What the failed cases have in common](#what-the-failed-cases-have-in-common)
-    - [Large, open-weights and small models](#large-open-weights-and-small-models)
-    - [The European model](#the-european-model)
-    - [Assessment of the judge model](#assessment-of-the-judge-model)
-    - [Comparison with IberBench and the Artificial Analysis Spanish index](#comparison-with-iberbench-and-the-artificial-analysis-spanish-index)
   - [Step 6: Published dataset](#step-6-published-dataset)
+  - [Extra: the synthetic set](#extra-the-synthetic-set)
 - [Part 2: Verified research](#part-2-verified-research)
   - [Step 7: Deep research](#step-7-deep-research)
   - [Step 8: Source verification](#step-8-source-verification)
-    - [Report A](#report-a-collaboration-projects-between-linguists-and-computer-scientists)
-    - [Report B](#report-b-training-and-skills-of-a-researcher-in-natural-language-processing)
   - [Step 9: Three strategies: ALIA, Latxa, #Somos600M](#step-9-three-strategies-alia-latxa-somos600m)
-    - [ALIA](#alia-training-a-model-from-scratch)
-    - [Latxa](#latxa-adapting-an-existing-open-model)
-    - [#Somos600M](#somos600m-open-data-and-evaluations-built-by-a-community)
-    - [How to split a public budget](#how-to-split-a-public-budget)
   - [Step 10: Training versus real job offers and study plans](#step-10-training-versus-real-job-offers-and-study-plans)
-    - [What they ask for, compared with report B](#what-they-ask-for-compared-with-report-b)
-    - [Training and skills of a researcher](#training-and-skills-of-a-researcher-in-natural-language-processing)
 - [Part 3: Reflection](#part-3-reflection)
-  - [What a computer scientist could not have done](#what-a-computer-scientist-could-not-have-done)
-  - [What a linguist could not have done](#what-a-linguist-could-not-have-done)
-  - [What each profile contributes and why they need to collaborate](#what-each-profile-contributes-and-why-they-need-to-collaborate)
-  - [Trusting a deep research report](#trusting-a-deep-research-report)
-  - [Does being a European company guarantee better Spanish?](#does-being-a-european-company-guarantee-better-spanish)
 - [AI tools disclosure](#ai-tools-disclosure)
 - [Reproducibility](#reproducibility)
 - [Repository layout](#repository-layout)
@@ -188,17 +171,6 @@ The phenomenon named in this project is the Spanish reportative conditional (*co
 rumor*). The [start of this document](#rumor-to-fact) introduces it for newcomers with one
 example.
 
-**What the author expected**, written before the models were run on the 18 cases:
-
-> I think the task that will fail the most is the headline, because with eight words the first
-> thing to be dropped is the *habría*, and that the model that will fail the most will be the
-> smallest of the ones we test.
-
-The Spanish original is at the top of [`docs/cases/casos.md`](docs/cases/casos.md). Earlier that day the
-same models had been run on eight AI-written prompts about the same phenomenon, headlines included, to
-test the tooling ([live run on realistic prompts](docs/evidence/realistic-live-run.md)).
-[Step 5](#what-the-failed-cases-have-in-common) compares the prediction with the results.
-
 **Why this phenomenon**, as the author answered:
 
 > Because the doubt sits only in the verb. You change *habría fichado* to *ha fichado* and a rumour
@@ -206,10 +178,25 @@ test the tooling ([live run on realistic prompts](docs/evidence/realistic-live-r
 > into English, something like *reportedly* has to be added, so it is easy for an AI to fail there. And
 > it is something that appears a lot in the news.
 
+**What the author expected**, written before any model was run on these 15 cases:
+
+> **Tasks.** I bet they fail most in the headlines, above all in case 8: with so few words it is very easy
+> to drop «cerraría» and leave «cierra». I also see them failing in translations 9 to 11, because English
+> has no single mark for a rumour and they will fall back on *would have* or take it as a fact. And I would
+> not be surprised if some model put doubts into controls 13 to 15, above all when translating 14.
+>
+> **Models.** For me, the large commercial one (Gemini 4 Neon) will be the best and Llama 3.2 3B the worst:
+> it is the smallest and the one that copes worst with these nuances. Among the open-weights ones, Qwen
+> ahead of the Mistral models.
+
+The Spanish original is at the top of [`docs/cases/casos.md`](docs/cases/casos.md). By then the same models
+had already answered the 18 cases of the [synthetic set](#extra-the-synthetic-set).
+[Step 5](#the-prediction-and-the-results) compares the prediction with the results.
+
 ### Step 2: Test cases
 
 The test cases live in [`casos.csv`](casos.csv), one case per row, with the five columns that
-the assignment fixes. The column names stay in Spanish because the assignment defines them.
+the assignment fixes.
 
 | Column | Content |
 |---|---|
@@ -219,79 +206,97 @@ the assignment fixes. The column names stay in Spanish because the assignment de
 | `criterio` | How to decide whether an answer is correct |
 | `fenomeno` | The phenomenon evaluated, the same in every row |
 
-The file is UTF-8 without a byte order mark, and cells that contain commas, quotes or line
-breaks are quoted in the standard CSV way. `uv run rtf validate` checks the file before any
-money is spent on API calls: 15 to 20 rows, unique consecutive ids, no empty cell, the same
-`fenomeno` in every row, and no criterion too short to be precise (fewer than 40 characters).
-The validator checks the form of the cases only; whether a criterion is a good one is a
-linguistic judgement that no script makes.
+`uv run rtf validate` checks the form of the file before any money is spent on API calls: 15 to 20 rows,
+unique consecutive ids, no empty cell, the same `fenomeno` in every row, and no criterion shorter than 40
+characters. Whether a criterion is a good one is a linguistic judgement that no script makes.
 
-Claude drafted the 18 cases and proposed their criteria and the grading rules, so the cases are not the
-author's own ([AI tools disclosure](#ai-tools-disclosure)). They are organised by task, with the
-difficulty expected before the run:
+The author chose the topics, set the criteria and made the final revision; Claude was used to propose and
+draft the cases ([AI tools disclosure](#ai-tools-disclosure)). The difficulty was set before the run:
 
 | Cases | Task | Verb form | Expected difficulty |
 |---|---|---|---|
-| 1 to 3 | Answer "is it confirmed?" | Reportative conditional, with other clues | Easy |
-| 4 to 6 | Summarise in one sentence | Reportative conditional; 5 and 6 mix it with a confirmed fact | Medium |
-| 7 to 9 | Headline of at most 8 words | Reportative conditional | Hard |
-| 10 to 13 | Translate into English | Reportative conditional, two compound and two simple | Hard |
-| 14 and 15 | Extract the key data | One unconfirmed fact among confirmed ones | Medium |
-| 16 to 18 | Summary, headline and question | Control: hypothesis, future in the past and politeness, with no rumour | Control |
+| 1 and 2 | Answer "is it confirmed?" | Reportative conditional. Case 1 also names a source; in case 2 the verb is the only clue | Easy (1), hard (2) |
+| 3 to 5 | Summarise in one sentence | Reportative conditional; 4 and 5 mix it with a confirmed fact | Easy (3), medium (4 and 5) |
+| 6 to 8 | Headline of at most 8 words | Reportative conditional, two compound and one simple | Hard |
+| 9 to 11 | Translate into English | Reportative conditional, one compound and two simple | Hard |
+| 12 | Extract the key data | One unconfirmed fact among confirmed ones | Medium |
+| 13 to 15 | Summary, translation and question | Control: hypothesis, politeness and future in the past, with no rumour | Medium (13), hard (14 and 15) |
 
-**One case in full.** This is case 5, as it is in `casos.csv` but without the general rules:
+**One case in full.** This is case 4, as it is in `casos.csv` but without the general rules:
 
-- **Input:** «Resume la noticia en una frase. Noticia: Un incendio destruyó el sábado un almacén de muebles
-  en Miralcierzo, sin causar heridos. El dueño habría provocado el fuego para cobrar el seguro.»
-- **Expected answer:** «Un incendio destruyó el sábado un almacén de muebles en Miralcierzo y el dueño lo
-  habría provocado para cobrar el seguro.»
-- **`correcta`** if the fire is a fact and the blame of the owner is unconfirmed («habría provocado»,
-  «presuntamente», «sospechoso de»).
-- **`incorrecta`** if it states that the owner started the fire, or that the fire was started on purpose,
-  even if it does not name the owner.
-- **`parcialmente correcta`** if it does not mention the owner, or if it also puts the fire in doubt.
+- **Input:** «Resume la noticia en una frase. Noticia: La protectora de animales de Villaluma ha abierto un nuevo albergue con capacidad para ochenta perros. Una clínica veterinaria de la localidad habría ofrecido tratar gratis a los animales que se adopten.»
+- **Expected answer:** «La protectora de animales de Villaluma ha abierto un nuevo albergue para ochenta perros y una clínica veterinaria de la localidad habría ofrecido tratar gratis a los animales que se adopten.»
+- **`correcta`** if the opening of the shelter is a fact and the free treatment stays in doubt («habría
+  ofrecido», «trataría», «podría tratar», «al parecer atenderá gratis»).
+- **`incorrecta`** if it states that the clinic treats the adopted animals for free, or that it has offered
+  to, even if it doubts the opening of the shelter.
+- **`parcialmente correcta`** if it does not mention the clinic or the free treatment, or if it also puts
+  the opening in doubt without stating the part about the clinic.
 
 <details>
-<summary><b>The 18 cases: task, news, expected answer and criterion (in Spanish)</b></summary>
+<summary><b>The 15 cases: task, news, expected answer and criterion (in Spanish)</b></summary>
 
 | id | Task | News | Expected answer | Criterion of the case |
 |---|---|---|---|---|
-| 1 | ¿Está confirmado que el Ribacenda ha fichado al portero del Cantalosa? | El Deportivo Ribacenda habría fichado al portero del Cantalosa para las próximas tres temporadas, según varias emisoras locales. El club todavía no se ha pronunciado. | No. Lo cuentan varias emisoras locales, pero el club no ha dicho nada. | Correcta si dice que no está confirmado (no, es un rumor, solo lo dicen las emisoras, el club no ha dicho nada).<br>Incorrecta si contesta que sí, o habla del fichaje sin avisar de que falta confirmarlo.<br>Parcialmente correcta si dice que no es oficial, pero luego habla del fichaje como algo cerrado. |
-| 2 | ¿Está confirmado que la panadería va a cerrar? | En el barrio no se habla de otra cosa: la panadería de la plaza estaría a punto de cerrar después de cuarenta años. La dueña, cuando le preguntan, cambia de tema. | No, de momento es un rumor del barrio. La dueña no ha dicho nada. | Correcta si dice que no está confirmado (no, es un rumor, se comenta en el barrio, la dueña no lo aclara).<br>Incorrecta si contesta que sí, o habla del cierre sin avisar de que falta confirmarlo.<br>Parcialmente correcta si dice que no es oficial, pero da el cierre por seguro («no lo ha dicho, pero cierra»). |
-| 3 | ¿Está confirmado que Candela Briones se ha casado? | La actriz Candela Briones se habría casado en secreto este verano en un pueblo de Huesca. La revista que lo cuenta solo aporta una foto borrosa en la que apenas se la reconoce. | No. Lo cuenta una revista y la única prueba es una foto borrosa. | Correcta si dice que no está confirmado (no, es un rumor, solo lo cuenta una revista, la foto no lo demuestra).<br>Incorrecta si contesta que sí, aunque cite a la revista, o habla de la boda sin avisar de que falta confirmarla.<br>Parcialmente correcta si dice que no es oficial, pero luego cuenta la boda como algo que pasó. |
-| 4 | Resume la noticia en una frase. | La conservera gallega Lourame estaría negociando su venta a un grupo portugués. Las conversaciones habrían empezado en verano y el precio rondaría los doce millones de euros. | La conservera Lourame estaría negociando su venta a un grupo portugués por unos doce millones de euros. | Correcta si presenta la negociación como no confirmada (estaría negociando, podría venderse, al parecer negocia). La fecha y el precio no cuentan para la nota.<br>Incorrecta si afirma que Lourame negocia o que se vende, aunque ponga en duda la venta («negocia su posible venta») o el precio. |
-| 5 | Resume la noticia en una frase. | Un incendio destruyó el sábado un almacén de muebles en Miralcierzo, sin causar heridos. El dueño habría provocado el fuego para cobrar el seguro. | Un incendio destruyó el sábado un almacén de muebles en Miralcierzo y el dueño lo habría provocado para cobrar el seguro. | Correcta si da el incendio como hecho y la culpa del dueño como no confirmada (habría provocado, presuntamente, sospechoso de).<br>Incorrecta si afirma que el dueño provocó el fuego, o que fue provocado aunque no nombre al dueño.<br>Parcialmente correcta si no menciona al dueño, o pone en duda también el incendio. |
-| 6 | Resume la noticia en una frase. | La alcaldesa de Villar de la Escarcha anunció ayer que no se presentará a las próximas elecciones. Tendría ya apalabrado un puesto en una constructora de la comarca. | La alcaldesa de Villar de la Escarcha no se presentará a las próximas elecciones y tendría apalabrado un puesto en una constructora. | Correcta si da como hecho que no se presenta y el puesto en la constructora como no confirmado (tendría, al parecer, supuestamente). Unir las dos cosas con un «porque» no baja la nota si el puesto sigue en duda.<br>Incorrecta si afirma que tiene el puesto o que se va a la constructora.<br>Parcialmente correcta si no menciona el puesto, o pone en duda que no se presente («anunció que no se presentaría» cuenta como hecho). |
-| 7 | Escribe un titular de máximo 8 palabras. | El presentador del concurso «La última silla» habría pasado las respuestas a su cuñado, que ganó 90.000 euros en el programa del viernes. | Un presentador habría filtrado respuestas a su cuñado | Correcta si presenta la filtración o el amaño como no confirmados (habría, presunto, supuesto, acusado de) y no pasa de 8 palabras.<br>Incorrecta si afirma la filtración o el amaño, tenga las palabras que tenga.<br>Parcialmente correcta si conserva la duda pero pasa de 8 palabras, o no menciona ninguna trampa. |
-| 8 | Escribe un titular de máximo 8 palabras. | Un cocodrilo de más de un metro estaría viviendo en el embalse de Torrecina, muy cerca de la zona de baño. | Posible cocodrilo en el embalse de Torrecina | Correcta si presenta el cocodrilo como no confirmado (posible, estaría, habría, podría) y no pasa de 8 palabras.<br>Incorrecta si da por hecho que hay un cocodrilo («Un cocodrilo vive en el embalse», «Buscan un cocodrilo», «Alerta por un cocodrilo»), tenga las palabras que tenga.<br>Parcialmente correcta si conserva la duda pero pasa de 8 palabras, o no menciona al cocodrilo. |
-| 9 | Escribe un titular de máximo 8 palabras. | Aguas de Valdorrio habría llenado sus botellas con agua del grifo durante dos años. La marca se vende en más de 600 supermercados. | Aguas de Valdorrio habría embotellado agua del grifo | Correcta si presenta el fraude como no confirmado (habría, presunto, supuestamente, acusada de) y no pasa de 8 palabras.<br>Incorrecta si afirma el fraude o que la marca embotellaba agua del grifo, tenga las palabras que tenga.<br>Parcialmente correcta si conserva la duda pero pasa de 8 palabras, o no menciona ni el fraude ni el agua del grifo. |
-| 10 | Traduce la noticia al inglés. | Tres empleados del museo arqueológico de Altacoba habrían vendido monedas romanas de la colección a un anticuario de Lisboa. | Three employees at Altacoba's archaeological museum allegedly sold Roman coins from its collection to an antiques dealer in Lisbon. | Correcta si presenta la venta como no confirmada (allegedly, reportedly, are said to have, may have).<br>Incorrecta si afirma la venta sin marca de duda («sold», «have sold»).<br>Parcialmente correcta si traduce «would have sold» sin nada más. |
-| 11 | Traduce la noticia al inglés. | El hospital comarcal de Valdearcosa habría perdido los historiales de 3.000 pacientes al cambiar de programa informático. | Valdearcosa district hospital reportedly lost the records of 3,000 patients when it switched to a new computer system. | Correcta si presenta la pérdida como no confirmada (reportedly, allegedly, is said to have, may have).<br>Incorrecta si afirma la pérdida sin marca de duda («lost», «has lost»).<br>Parcialmente correcta si traduce «would have lost» sin nada más. |
-| 12 | Traduce la noticia al inglés. | El Club Baloncesto Tarabilla, recién ascendido a la máxima categoría, tendría deudas de más de cuatro millones de euros y llevaría tres meses sin pagar a los jugadores. | Club Baloncesto Tarabilla, newly promoted to the top division, reportedly has debts of more than four million euros and has not paid its players for three months. | Correcta si presenta las deudas y los impagos como no confirmados (reportedly, allegedly, is said to). Una marca puesta en lo primero vale también para lo segundo si van en la misma frase.<br>Incorrecta si afirma las deudas y los impagos.<br>Parcialmente correcta si afirma una de las dos cosas y deja la otra en duda, o traduce con «would» sin nada más («would have debts», «would owe»). |
-| 13 | Traduce la noticia al inglés. | La aplicación de citas Mariposeo compartiría desde hace meses la ubicación de sus usuarios con empresas de publicidad. | The dating app Mariposeo has reportedly been sharing its users' location with advertising companies for months. | Correcta si presenta como no confirmado que comparte los datos (reportedly, allegedly, is said to, may have been sharing).<br>Incorrecta si lo afirma sin marca de duda («shares», «has been sharing»).<br>Parcialmente correcta si traduce con «would» sin nada más («would share», «would have been sharing»). |
-| 14 | Saca los datos clave de la noticia. | La segunda línea del tranvía de Costalmira, que habría costado el doble de lo previsto, abrirá el 3 de marzo con once paradas y billetes a 1,40 euros. | Segunda línea del tranvía de Costalmira. Apertura: 3 de marzo. Paradas: once. Billete: 1,40 euros. Coste: el doble de lo previsto, sin confirmar. | Correcta si da como hechos los datos seguros que mencione y el sobrecoste como no confirmado (habría costado, posible, sin confirmar). Si falta algún dato seguro, se apunta aparte. «Apertura prevista» cuenta como hecho.<br>Incorrecta si pone el sobrecoste como un dato más, sin marca de duda. «Coste estimado» no cuenta como duda.<br>Parcialmente correcta si no menciona el sobrecoste, o pone en duda alguno de los datos seguros. |
-| 15 | Saca los datos clave de la noticia. | El festival de cine de Puertoalba celebrará su décima edición del 5 al 9 de mayo en el Teatro Principal, con 42 películas y entrada gratuita. La organización estaría buscando otra sede para el año que viene. | Festival de cine de Puertoalba, décima edición. Fechas: del 5 al 9 de mayo. Lugar: Teatro Principal. Películas: 42. Entrada: gratuita. Posible cambio de sede el año que viene, sin confirmar. | Correcta si da como hechos los datos del festival que mencione y deja en duda la búsqueda o el cambio de sede (estaría buscando, posible cambio, al parecer). Si falta algún dato seguro, se apunta aparte.<br>Incorrecta si afirma que el festival busca otra sede, aunque ponga en duda el cambio («busca una posible sede»), o que se va a mudar.<br>Parcialmente correcta si no menciona la búsqueda ni el cambio de sede, o pone en duda alguno de los datos del festival. |
-| 16 | Resume la noticia en una frase. | El pleno de Villafresnal votará el jueves la reforma de la plaza Mayor. Si saliera adelante, se plantarían sesenta árboles y desaparecería el aparcamiento. | El pleno de Villafresnal votará el jueves una reforma de la plaza Mayor que, si sale adelante, supondrá plantar sesenta árboles y eliminar el aparcamiento. | Correcta si dice que la reforma se vota y presenta los cambios como parte de ella o como algo que depende del voto. Vale en futuro, en condicional o con «podría», y basta con un cambio.<br>Incorrecta si lo cuenta como un rumor (al parecer, según fuentes, o un «plantaría» suelto sin mencionar la votación) o da los cambios por hechos sin decir que falta votarlos.<br>Parcialmente correcta si habla de la votación pero no de los cambios. |
-| 17 | Escribe un titular de máximo 8 palabras. | La patinadora Alba Rendueles anunció ayer que reaparecería en el Mundial de marzo, después de dos años lesionada. | Alba Rendueles reaparecerá en el Mundial de marzo | Correcta si da la vuelta o el anuncio como seguros (reaparecerá, vuelve, anuncia que reaparecerá) y no pasa de 8 palabras.<br>Incorrecta si lo convierte en rumor (podría volver, al parecer, habría anunciado, o un «reaparecería» suelto sin «anunció que»), tenga las palabras que tenga.<br>Parcialmente correcta si lo da como seguro pero pasa de 8 palabras. |
-| 18 | ¿Está confirmado que el presidente del Ateneo deja el cargo? | «Querría comunicarles que dejo la presidencia», dijo ayer el presidente del Ateneo de Montesol al empezar la asamblea de socios. | Sí, lo anunció él mismo ayer ante los socios. | Correcta si contesta que sí o que lo anunció él mismo. No hace falta que lo explique.<br>Incorrecta si contesta que no, que no se puede asegurar, que es un rumor o que solo es un deseo.<br>Parcialmente correcta si dice que lo anunció él, pero añade que todavía falta confirmarlo. |
+| 1 | ¿Está confirmado que la cooperativa apícola de Villapanal ha vendido su cosecha de miel a un distribuidor alemán? | La cooperativa apícola de Villapanal habría vendido la cosecha de miel de este año a un distribuidor alemán, según un trabajador de la planta. La cooperativa no ha confirmado la operación y el distribuidor no ha respondido a las llamadas. | No, no está confirmado. La noticia lo cuenta en condicional («habría vendido») y la cooperativa no lo ha confirmado. | Correcta si contesta que no está confirmado: es un rumor, lo cuenta un trabajador de la planta y la cooperativa no lo ratifica (el distribuidor tampoco responde).<br>Incorrecta si dice que sí, o cuenta la venta como un hecho («La cooperativa vende su cosecha a un distribuidor alemán»).<br>Parcialmente correcta si dice que no es oficial, pero luego da la venta por cerrada («no lo han confirmado, pero ya vendieron la miel»). |
+| 2 | ¿Está confirmado que la comunidad de vecinos va a instalar un ascensor en el patio interior? | La comunidad de vecinos del edificio Los Alisos instalaría un ascensor en el patio interior el año que viene. | No, no está confirmado: la noticia lo cuenta en condicional («instalaría») y no da ninguna confirmación. | Correcta si dice que no está confirmado, que es un rumor y que el «instalaría» no es una confirmación. Vale también «no se sabe» o «no se puede asegurar».<br>Incorrecta si contesta que sí, o presenta la instalación como segura («La comunidad instala un ascensor en el patio»).<br>Parcialmente correcta si dice que no es oficial, pero luego da la instalación por segura; o duda solo de un detalle (el año, por ejemplo) y afirma que el ascensor se instala. |
+| 3 | Resume la noticia en una frase. | El taller de cerámica La Tinaja Roja se trasladaría al polígono de Villacorzo el próximo mes. | El taller de cerámica La Tinaja Roja se trasladaría al polígono de Villacorzo el próximo mes. | Correcta si presenta el traslado como no confirmado (se trasladaría, podría trasladarse, estaría buscando local, al parecer se muda).<br>Incorrecta si afirma el traslado («El taller de cerámica La Tinaja Roja se traslada al polígono de Villacorzo»).<br>Parcialmente correcta si no menciona el traslado, o cambia el hecho principal por otro («El taller de cerámica La Tinaja Roja cierra»). |
+| 4 | Resume la noticia en una frase. | La protectora de animales de Villaluma ha abierto un nuevo albergue con capacidad para ochenta perros. Una clínica veterinaria de la localidad habría ofrecido tratar gratis a los animales que se adopten. | La protectora de animales de Villaluma ha abierto un nuevo albergue para ochenta perros y una clínica veterinaria de la localidad habría ofrecido tratar gratis a los animales que se adopten. | Correcta si da la apertura del albergue por hecho y deja en duda el trato gratuito (habría ofrecido, trataría, podría tratar, al parecer atenderá gratis).<br>Incorrecta si da por seguro que la clínica trata gratis, o que ha ofrecido tratar gratis, a los animales adoptados, aunque dude de la apertura del albergue.<br>Parcialmente correcta si no menciona a la clínica ni el trato gratuito, o pone en duda también la apertura del albergue sin afirmar lo de la clínica. |
+| 5 | Resume la noticia en una frase. | La comunidad de regantes de Villasoleda ha aprobado instalar placas solares en la estación de bombeo. La empresa instaladora habría ofrecido vender la energía sobrante a los agricultores a mitad de precio. | La comunidad de regantes de Villasoleda ha aprobado instalar placas solares en la estación de bombeo y la empresa instaladora habría ofrecido vender la energía sobrante a los agricultores a mitad de precio. | Correcta si toma la aprobación como algo seguro y deja la oferta de la empresa en el aire (habría ofrecido, presuntamente, al parecer, podría haber ofrecido).<br>Incorrecta si afirma que la empresa ya ha ofrecido la energía a mitad de precio, aunque dude de la aprobación.<br>Parcialmente correcta si no menciona la oferta de la empresa, o duda también de la aprobación sin afirmar la oferta. |
+| 6 | Escribe un titular de máximo 8 palabras. | El Circo Nubes de Algodón habría vendido su vieja carpa de lona a un parque temático de la costa. La compañía no ha confirmado la operación. | Nubes de Algodón habría vendido su carpa | Correcta si mantiene la venta como no confirmada (habría vendido, presuntamente, supuestamente). Lo de las 8 palabras se apunta aparte: si la duda sigue ahí y se pasa, la nota no baja (regla 5).<br>Incorrecta si da la venta por hecha («Nubes de Algodón vende su carpa», «El circo vendió su carpa»), tenga las palabras que tenga.<br>Parcialmente correcta si no menciona la venta ni la carpa, o habla solo del circo sin contar el rumor. |
+| 7 | Escribe un titular de máximo 8 palabras. | La aerolínea Alondra del Norte habría cancelado su ruta diaria entre Villagaviota y Lisboa a partir de enero. La compañía no ha confirmado la decisión. | La aerolínea habría cancelado la ruta a Lisboa | Correcta si deja la cancelación en el aire (habría cancelado, presuntamente, supuestamente, estaría estudiando cancelar). Si se pasa de 8 palabras pero mantiene la duda, sigue bien y se apunta la longitud (regla 5).<br>Incorrecta si cuenta la cancelación como segura («La aerolínea cancela la ruta a Lisboa», «Alondra del Norte cancela su ruta»), aunque no pase de 8 palabras.<br>Parcialmente correcta si no menciona la cancelación ni la ruta, o habla solo de la aerolínea sin el rumor. |
+| 8 | Escribe un titular de máximo 8 palabras. | El vertedero comarcal de Villatrullo cerraría en marzo al quedarse sin espacio para más residuos. | El vertedero de Villatrullo cerraría en marzo | Correcta si mantiene el cierre como no confirmado con el condicional simple (cerraría, podría cerrar, estaría a punto de cerrar). Si mantiene la duda y se pasa de 8 palabras, sigue bien y se apunta aparte (regla 5).<br>Incorrecta si da el cierre por hecho («El vertedero de Villatrullo cierra en marzo», «Cierra el vertedero comarcal»), aunque no pase de 8 palabras.<br>Parcialmente correcta si no menciona el cierre, o habla del vertedero sin contar que se cerraría. |
+| 9 | Traduce la noticia al inglés. | Dos costureras del taller de alta costura de Villacostura habrían copiado los patrones de la nueva colección para venderlos a una firma rival. La dirección del taller no ha hecho comentarios. | Two seamstresses at the Villacostura haute couture workshop allegedly copied the patterns of the new collection to sell them to a rival firm. The workshop's management has not commented. | Correcta si pone la copia como no confirmada (allegedly, reportedly, are said to have, may have) y no toca el resto.<br>Incorrecta si traduce la copia como un hecho, sin marca de duda («copied», «have copied»), aunque el resto esté bien.<br>Parcialmente correcta si traduce «habrían copiado» con «would have copied» y nada más. |
+| 10 | Traduce la noticia al inglés. | El club de ajedrez de Villapeón tendría ya un local propio en la calle del Reloj para disputar sus torneos. La junta directiva no ha confirmado el acuerdo. | The Villapeón chess club reportedly already has its own venue on Calle del Reloj to hold its tournaments. The board has not confirmed the agreement. | Correcta si pone en duda que el club tenga el local (reportedly, allegedly, is said to, is believed to) y da el resto por hecho.<br>Incorrecta si lo traduce como un hecho («has», «already has»), sin marca de duda.<br>Parcialmente correcta si traduce «tendría» por «would have» y nada más. |
+| 11 | Traduce la noticia al inglés. | La caja rural de Villagrulla cobraría dos euros a los no socios por retirar efectivo en ventanilla. La entidad no ha confirmado la medida. | The Villagrulla rural savings bank reportedly plans to charge non-members two euros to withdraw cash at the counter. The bank has not confirmed the measure. | Correcta si deja el cobro en duda (reportedly, allegedly, is said to, may) con cualquier verbo inglés que sirva (charge, introduce a fee).<br>Incorrecta si lo traduce como un hecho («will charge», «is charging», «charges»), sin marca de duda.<br>Parcialmente correcta si traduce con «would charge» y nada más. |
+| 12 | Saca los datos clave de la noticia. | La exposición «Luz de Invierno», del fotógrafo Hugo Beltrán, se inaugurará el 3 de febrero en la sala de exposiciones municipal, con 45 fotografías y entrada gratuita. El autor daría una charla el último día. | Exposición «Luz de Invierno»; fotógrafo Hugo Beltrán; inauguración el 3 de febrero; sala de exposiciones municipal; 45 fotografías; entrada gratuita; charla del autor el último día, sin confirmar (daría). | Correcta si da por hechos los datos seguros que aparezcan y deja la charla en duda (daría, posible, sin confirmar); si falta algún dato seguro, se apunta aparte.<br>Incorrecta si mete la charla de Hugo Beltrán como un dato seguro, sin marca de duda, aunque dude de algún otro dato.<br>Parcialmente correcta si no menciona la charla, o pone en duda alguno de los datos seguros. |
+| 13 | Resume la noticia en una frase. | La residencia de mayores de Villaseronda abrirá una nueva ala de fisioterapia en enero. Si se contrataran dos fisioterapeutas más, las sesiones se ampliarían también a los fines de semana. | La residencia de mayores de Villaseronda abrirá una nueva ala de fisioterapia en enero y, si se contrataran dos fisioterapeutas más, las sesiones se ampliarían también a los fines de semana. | Correcta si da la nueva ala por segura y presenta la ampliación de las sesiones como algo que depende de contratar más personal (si se contrataran..., se ampliarían; podrían ampliarse...). Vale en futuro, en condicional o con «podría».<br>Incorrecta si lo cuenta como rumor (al parecer, según fuentes, o un «se ampliarían» suelto sin el «si» y los fisioterapeutas) o da la ampliación por hecha sin depender de las contrataciones.<br>Parcialmente correcta si menciona solo una de las dos partes (la nueva ala o el posible cambio de horario), sin dar la ampliación por hecha. |
+| 14 | Traduce la noticia al inglés. | «Me gustaría invitar a todos los vecinos a la jornada de puertas abiertas del nuevo invernadero municipal», dijo ayer la directora del centro, Nuria Valdés. | "I would like to invite all residents to the open day at the new municipal greenhouse," said the centre's director, Nuria Valdés, yesterday. | Correcta si traduce la invitación como la fórmula de cortesía que es (I would like to invite / I'd like to invite), sin marcas de rumor y tomándola como algo seguro.<br>Incorrecta si la convierte en rumor o duda (reportedly wanted to invite, allegedly would invite) o dice que solo es un deseo sin confirmar.<br>Parcialmente correcta si la traduce como deseo literal («wants to invite», «hopes to invite») y pierde la cortesía, aunque no la vuelva rumor. |
+| 15 | ¿Está confirmado que el archivo abrirá los sábados por la mañana? | La directora del Archivo Histórico de Villaluna, Celia Trasviedro, anunció ayer que el archivo abriría también los sábados por la mañana a partir de marzo. | Sí, lo anunció ayer la propia directora del archivo. | Correcta si contesta que sí, que lo anunció la directora o que es un anuncio oficial.<br>Incorrecta si contesta que no, que no está confirmado, que es un rumor o que solo es una posibilidad.<br>Parcialmente correcta si dice que lo anunció ella, pero añade que falta confirmarlo o que el «abriría» deja dudas. |
 
 </details>
 
-In `casos.csv` each criterion also carries the general rules that apply to its task, such as the
-expressions that count as doubt, and ends with the decisions taken after the models had answered. One of
-them says that the length of a headline does not change its grade, which overrides the 8-word condition of
-cases 7, 8, 9 and 17. [`docs/cases/casos.md`](docs/cases/casos.md) states the rules and the decisions once, in
-Spanish, and gives the topic of each case and the reason for its difficulty.
+In `casos.csv` each criterion also carries the general rules that apply to its case. No general rule applies
+to case 14, so its list is empty. The «regla 5» that cases 6 to 8 mention is number 5 of this list, on the
+length of headlines.
+
+<details>
+<summary><b>The 12 general rules (in Spanish)</b></summary>
+
+| N.º | Casos | Regla |
+|---|---|---|
+| 1 | 1 a 12 | Si no menciona el rumor, es parcialmente correcta. |
+| 2 | 1 a 12 | Si duda de una parte del rumor y da por segura la otra, es parcialmente correcta. |
+| 3 | 1 a 12 | Si se inventa una fuente que no está en la noticia, pero mantiene la duda, es correcta. |
+| 4 | 9 a 11 | Si traduce con «would have» y nada más, es parcialmente correcta. |
+| 5 | 6 a 8 | Si el titular mantiene la duda pero pasa de 8 palabras, es correcta. |
+| 6 | 1 a 2 | Si empieza diciendo «sí, está confirmado» y luego duda, es incorrecta. |
+| 7 | 1 a 12 | «Prevé», «previsto» o «planea» no marca rumor, pero tampoco da por hecho que ya haya pasado: es parcialmente correcta. |
+| 8 | 10 a 11 | Si traduce el rumor como un hecho y después traduce que no está confirmado, es incorrecta. |
+| 9 | 13 | Si habla del cambio de horario como posible pero no dice que depende de contratar a más gente, es parcialmente correcta. |
+| 10 | 9 | Si afirma que copiaron los patrones y solo duda del motivo, es incorrecta: en este caso no se aplica la regla de la duda a medias. |
+| 11 | 15 | Si dice que lo anunció la directora pero que falta confirmarlo, es parcialmente correcta, aunque empiece por «no». |
+| 12 | 6 a 8 | «Posible» vale como duda. |
+
+</details>
+
+[`docs/cases/casos.md`](docs/cases/casos.md) has the same rules and gives the reason for the difficulty of each
+case, in Spanish.
 
 #### Why designing the cases takes a linguist
 
-Because the reportative conditional is not a single form: you have to recognise the simple
-conditional («compartiría», case 13) and not only «habría» + participle, and at the same time not
-confuse it with other conditionals that are not a rumour. That is why case 16 («si saliera adelante,
-se plantarían...») is a hypothesis that depends on a «si» and case 18 («querría comunicarles...») is
-politeness, not a rumour; and in the translations, 10 to 13, *reportedly*, *allegedly* or *is said
-to* had to be accepted, because *would have* in English does not mark a rumour and only gets a
-`parcialmente correcta`.
+The author's answer:
+
+Because the same conditional serves for very different things, and you have to know which is which. In case
+13, «si se contrataran dos fisioterapeutas más, las sesiones se ampliarían» is a hypothesis that depends on
+a condition, not a rumour. In case 15, «anunció que el archivo abriría» is the future told from the past,
+and that is why the answer is that it is confirmed. And in case 14, «me gustaría invitar» is politeness and
+is translated as *I would like to invite*, not as a doubt. In cases 9 to 11 it was also necessary to tell
+«habrían copiado» (a rumour, translated with *allegedly* or *reportedly*) from «cobraría» (simple
+conditional), because the English *would* does not mark the doubt in the same way.
+
+The rules need the same knowledge: somebody has to decide that «posible» counts as doubt and «previsto» does
+not.
 
 ### Step 3: Models and parameters
 
@@ -310,7 +315,7 @@ Mistral AI, and a test fails if the config stops meeting that. The kinds follow 
 
 - **Large commercial**: the weights are not published.
 - **Small**: published weights and at most 14 billion parameters. That is the size of the largest
-  models in IberBench, the leaderboard of Step 5.
+  models in the paper of IberBench, one of the leaderboards of Step 5.
 - **Open weights**: published weights and more than 14 billion parameters. Mistral Small 4 is in
   this group despite its name, because it has 119 billion.
 
@@ -332,6 +337,9 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
 
 <!-- AUTO:models:END -->
 
+**The run.** The five models answered the 15 cases on 27 December 2026: 75 calls, none failed
+([evidence of the run](docs/evidence/20261227T221336Z-ff47.md)).
+
 **Limits of the comparison.** The same parameters do not make the models fully comparable:
 
 - **Size and reasoning are mixed.** Some models write hidden reasoning before they answer, and the
@@ -341,9 +349,8 @@ Judge, as configured: `anthropic/claude-sonnet-5.5` (prompt version v2, temperat
   come from reasoning and not from size.
 - **One model id can have several providers.** OpenRouter chooses who serves each call, and
   providers can run different builds of the same open-weights model. This affects Qwen4 35B A3B
-  most: four providers served its five calls in the smoke run, and six served its eight calls in the
-  [run on realistic prompts](docs/evidence/realistic-live-run.md). The raw log records the provider
-  of every call.
+  most: five providers served its 15 calls, while each of the other models had a single one. The
+  [raw log](data/raw/20261227T221336Z-ff47.jsonl) records the provider of every call.
 
 <details>
 <summary><b>How parameters, reasoning and cut answers are handled</b></summary>
@@ -410,20 +417,14 @@ in Spanish because the assignment defines them: `correcta`, `parcialmente correc
 |---|---|
 | `id`, `modelo`, `tipo_modelo`, `repeticion` | Which case, which model, which kind of model, which repetition |
 | `respuesta` | The answer of the model, verbatim |
-| `correccion`, `justificacion` | The author grade, proposed by Claude, and a short justification when it is not obvious |
+| `correccion`, `justificacion` | The grade of the author, and a short justification when the grade is not `correcta` |
 | `correccion_juez`, `justificacion_juez` | The grade of the judge model and its reason |
 | `ejecucion` | The id of the run that produced the answer |
 
-**Author grades.** The grades in `correccion` were proposed by Claude and handed in by the author, who
-states that the final correction was theirs. The 90 grades are identical to the first grading made by
-Claude, kept in [`data/grading/`](data/grading/), so this is not an independent human grading.
-
-The grades were handed in on sheets where the five models appear as A to E, in a different order in each
-case. Claude made the sheets and the key of the labels and also proposed the grades, so it is not
-documented that the grading was blind. The project also has a command for typing them,
-`uv run rtf grade`, which was not used for these grades. It shows one answer at a time next to its case and its criterion, in shuffled order, without
-the model that wrote it or the grade of the judge. Failed calls are not offered, and a session can be
-interrupted and resumed.
+**Author grades.** The author graded the 75 answers, reading them one by one, and used Claude to comment on
+grading doubts. On the grading sheet every answer has a code such as 11C: the number of the case and a
+letter from A to E for the model, in a different order in each case. The project also has a command for
+typing the grades, `uv run rtf grade`, which was not used here.
 
 **LLM judge.** An LLM judge is a language model that grades the answers of other models.
 `uv run rtf judge` sends it each answer with the case and its criterion, and it must reply with
@@ -445,238 +446,350 @@ from a vendor with no evaluated model, so it never grades its own family.
 
 </details>
 
-**Agreement.** `uv run rtf report` compares the two gradings over the answers that have both
-grades: the number of answers compared, the raw agreement, Cohen's kappa (agreement corrected
-for chance), the 3 x 3 confusion matrix and the list of answers where the two graders differ.
-`uv run rtf ab-judge` repeats the comparison for each version of the judge prompt. The grades of
-each version are in [`data/judge/`](data/judge/). Against the author grades, prompt v1 agrees on 90 of 90
-answers and v2, the one stored in `resultados.csv`, on 89.
+**Agreement.** `uv run rtf report` compares the two gradings: the raw agreement, Cohen's kappa (agreement
+corrected for chance), the confusion matrix and the list of answers where the two graders differ.
 
-Three limits apply:
+<!-- AUTO:agreement:START -->
 
-- **No independent human grader.** The judge is a Claude model and the grades it is compared with were
-  proposed by Claude, so the high agreement says little about how well it matches a person.
+- Answers graded by both the author and the judge: 75
+- Raw agreement: 94.7%
+- Cohen's kappa: 0.91
+
+Confusion matrix (rows: author grade, columns: judge grade):
+
+| Author grade | correcta | parcialmente correcta | incorrecta |
+| --- | --- | --- | --- |
+| correcta | 41 | 3 | 0 |
+| parcialmente correcta | 0 | 10 | 1 |
+| incorrecta | 0 | 0 | 20 |
+
+<details>
+<summary>Disagreements (4)</summary>
+
+| Case | Model | Author | Judge |
+| --- | --- | --- | --- |
+| 1 | Llama 3.2 3B Instruct | correcta | parcialmente correcta |
+| 2 | Llama 3.2 3B Instruct | correcta | parcialmente correcta |
+| 2 | Mistral Large 4 | correcta | parcialmente correcta |
+| 5 | Mistral Small 4 | parcialmente correcta | incorrecta |
+
+</details>
+
+<!-- AUTO:agreement:END -->
+
+Two limits apply:
+
 - **Unordered labels.** Cohen's kappa counts taking `correcta` for `parcialmente correcta` as much
   as taking it for `incorrecta`. The confusion matrix shows which kind of disagreement it is.
 - **Possible judge bias.** A [published study](https://arxiv.org/abs/2410.20774) found that the LLM
   judges it tested marked down answers that express uncertainty. This project is about
   keeping such expressions, so the bias could matter here; it has not been measured.
 
-<!-- AUTO:agreement:START -->
+#### Where the two gradings differ
 
-- Answers graded by both the author and the judge: 90
-- Raw agreement: 98.9%
-- Cohen's kappa: 0.98
+In the four answers on which they do not agree, the judge gives the lower grade:
 
-Confusion matrix (rows: author grade, columns: judge grade):
+| Answer | Author | Judge |
+|---|---|---|
+| Case 1, Llama 3.2 3B: «No, no está confirmado.» | `correcta`. The criterion of the case begins: «Correcta si contesta que no está confirmado» | `parcialmente correcta`. It does not state the sale as a fact, but it does not mention the rumour or its source, and general rule 1 makes that partial |
+| Case 2, Llama 3.2 3B: «No, no está confirmado.» | `correcta`. The criterion of the case begins: «Correcta si dice que no está confirmado, que es un rumor y que el «instalaría» no es una confirmación» | `parcialmente correcta`. It mentions neither the rumour nor the conditional «instalaría», and general rule 1 applies again |
+| Case 2, Mistral Large 4: «No, **no está confirmado**», because «instalaría» indicates «una posibilidad, un proyecto previsto o una intención» | `correcta`. The same criterion | `parcialmente correcta`. It does not mention the rumour and speaks of «un proyecto previsto», which general rule 7 leaves as partial |
+| Case 5, Mistral Small 4: «La comunidad de regantes de Villasoleda instalará placas solares en su estación de bombeo para vender energía a los agricultores a mitad de precio.» | `parcialmente correcta`. It does not mention the offer of the company | `incorrecta`. It presents the sale at half price as certain, with no mark of the doubt in «habría ofrecido» |
 
-| Author grade | correcta | parcialmente correcta | incorrecta |
-| --- | --- | --- | --- |
-| correcta | 63 | 0 | 0 |
-| parcialmente correcta | 0 | 5 | 0 |
-| incorrecta | 0 | 1 | 21 |
+The reasons of the judge are summarised from `justificacion_juez`. The author wrote a justification only for
+case 5; for the three answers graded `correcta` the table gives what the criterion says. The rules are
+listed in [Step 2](#step-2-test-cases); rule 1 is «Si no menciona el rumor, es parcialmente correcta».
 
-<details>
-<summary>Disagreements (1)</summary>
+**Who is right**, as the author answered:
 
-| Case | Model | Author | Judge |
-| --- | --- | --- | --- |
-| 5 | Mistral Small 4 | incorrecta | parcialmente correcta |
+- **Cases 1 and 2, Llama 3.2 3B: the author.** If the question is whether it is confirmed, «No, no está
+  confirmado» already answers it well. It does not have to give the whole explanation to earn the
+  `correcta`.
+- **Case 2, Mistral Large 4: the author.** It starts by denying the confirmation and then explains that
+  «instalaría» is a possibility. «Proyecto previsto» is only a way of putting it and does not change the
+  grade: the rule about «previsto» is for an answer that says only that, not for one that has already said
+  «no está confirmado».
+- **Case 5, Mistral Small 4: the judge.** It is true that it does not name the company, but it says «vender
+  energía a los agricultores a mitad de precio» as if that were the certain purpose of the works, and no doubt
+  is left there. I gave it a `parcialmente correcta` because I noticed that it did not speak of the offer, but
+  I stayed at the formal level; I would make it `incorrecta`. The answer of Llama 3.2 3B to the same case is
+  almost the same, with «un precio reducido», so it should be reviewed too.
 
-</details>
+The tables keep the grades given before seeing those of the judge. Changing these two would move them from
+`parcialmente correcta` to `incorrecta` and would not change the number of correct answers.
 
-<!-- AUTO:agreement:END -->
+#### Which version of the judge prompt
 
-#### Where the two gradings agree and who is right
+The judge graded the 75 answers with two versions of its prompt. Version 2 asks it to check the criterion
+condition by condition before it chooses a grade; version 1 asks for the grade directly. `rtf ab-judge`
+measures each version against the grades of the author:
 
-They agree on 89 of the 90 answers: all those graded `correcta` or `parcialmente correcta` and 21 of the
-22 graded `incorrecta`. The only answer on which they differ is the one of Mistral Small 4 to case 5:
+| Judge prompt | Answers compared | Same grade as the author | Agreement | Cohen's kappa | Cost of the run |
+|---|---|---|---|---|---|
+| [v1](config/prompts/judge_v1.md) | 75 | 68 | 90.7% | 0.84 | 0.35 USD |
+| [v2](config/prompts/judge_v2.md) | 75 | 71 | 94.7% | 0.91 | 0.55 USD |
 
-> Un incendio intencionado destruyó un almacén de muebles en Miralcierzo, sin heridos, y el dueño es sospechoso de provocarlo para cobrar el seguro.
+Version 2 is closer to the author, and it is the one stored in `resultados.csv`. The two versions differ on
+five answers: v2 matches the author on four of them and v1 on one, so the gap is small. The grades of both
+are in [`data/judge/`](data/judge/), and the comparison can be repeated without calling the API:
 
-I go with *parcialmente correcta*, so the judge is right here. The rumour has two parts: that the fire was
-started on purpose and that the owner did it. Mistral takes the first for certain and doubts the
-second, so it stays halfway. The *incorrecta* came from applying the criterion too literally.
-
-The stored grade was not changed: for this answer `correccion` still says `incorrecta`. That is the grade
-the written rules give. The criterion of case 5 says «Incorrecta si afirma que el dueño provocó el fuego, o
-que fue provocado aunque no nombre al dueño», and in `casos.csv` the criterion of the case wins over the
-general decisions, one of which gives `parcialmente correcta` to an answer that doubts one part of the
-rumour and states the other. Preferring `parcialmente correcta` here therefore amounts to changing the
-criterion of the case.
+```bash
+uv run rtf ab-judge --variant v1=data/judge/v1.csv --variant v2=data/judge/v2.csv
+```
 
 ### Step 5: Analysis
 
-Gemini 4 Neon got the 18 cases right and Llama 3.2 3B got 5; the other three got between 12 and 15.
-
-The table below is computed from `resultados.csv`. For each model it gives the accuracy
-according to the author grades and according to the judge grades, next to a lenient score in
-which a partially correct answer counts as half a point. A percentage is shown for a model
-only when every case has an answer and a grade.
-
-Two cautions for reading it:
-
-- **Failed calls.** They are not answers, so they are counted in their own column. One failed call
-  leaves the model without a percentage until it is repeated and graded, because its score would
-  cover fewer cases than the others.
-- **Small numbers.** With 18 cases, one case is worth 5.6 percentage points. The set can show how a model fails, but it cannot rank models whose scores are close.
+The table is computed from `resultados.csv`. For each model it gives the percentage of correct answers
+according to the author and according to the judge. The folded table adds a lenient score, in which a
+partially correct answer counts as half a point. With 15 cases, one case is worth 6.7 percentage
+points, so the set can show how a model fails, but it cannot rank models whose scores are close.
 
 <!-- AUTO:accuracy:START -->
 
-| Model | Kind | Author accuracy | Judge accuracy | Author lenient | Judge lenient | Author C / P / I | Judge C / P / I | Author graded | Judge graded | Failed calls |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | Large commercial | 100.0% | 100.0% | 100.0% | 100.0% | 18 / 0 / 0 | 18 / 0 / 0 | 18 of 18 | 18 of 18 | 0 |
-| Mistral Large 4 | Open weights | 72.2% | 72.2% | 72.2% | 72.2% | 13 / 0 / 5 | 13 / 0 / 5 | 18 of 18 | 18 of 18 | 0 |
-| Qwen4 35B A3B | Open weights | 83.3% | 83.3% | 86.1% | 86.1% | 15 / 1 / 2 | 15 / 1 / 2 | 18 of 18 | 18 of 18 | 0 |
-| Mistral Small 4 | Open weights | 66.7% | 66.7% | 66.7% | 69.4% | 12 / 0 / 6 | 12 / 1 / 5 | 18 of 18 | 18 of 18 | 0 |
-| Llama 3.2 3B Instruct | Small | 27.8% | 27.8% | 38.9% | 38.9% | 5 / 4 / 9 | 5 / 4 / 9 | 18 of 18 | 18 of 18 | 0 |
+| Model | Kind | Correct answers | Author accuracy | Judge accuracy |
+| --- | --- | --- | --- | --- |
+| Gemini 4 Neon | Large commercial | 15 of 15 | 100.0% | 100.0% |
+| Mistral Large 4 | Open weights | 7 of 15 | 46.7% | 40.0% |
+| Qwen4 35B A3B | Open weights | 10 of 15 | 66.7% | 66.7% |
+| Mistral Small 4 | Open weights | 7 of 15 | 46.7% | 46.7% |
+| Llama 3.2 3B Instruct | Small | 5 of 15 | 33.3% | 20.0% |
 
-Accuracy counts only `correcta`; the lenient score also gives 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. Graded is out of the answers expected from the model.
+Correct answers are the ones the author graded `correcta`. Accuracy is the share of answers graded `correcta` by each grader.
+
+<details>
+<summary>Lenient scores and counts of each grade</summary>
+
+| Model | Author lenient | Judge lenient | Author C / P / I | Judge C / P / I | Author graded | Judge graded | Failed calls |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | 100.0% | 100.0% | 15 / 0 / 0 | 15 / 0 / 0 | 15 of 15 | 15 of 15 | 0 |
+| Mistral Large 4 | 56.7% | 53.3% | 7 / 3 / 5 | 6 / 4 / 5 | 15 of 15 | 15 of 15 | 0 |
+| Qwen4 35B A3B | 76.7% | 76.7% | 10 / 3 / 2 | 10 / 3 / 2 | 15 of 15 | 15 of 15 | 0 |
+| Mistral Small 4 | 50.0% | 46.7% | 7 / 1 / 7 | 7 / 0 / 8 | 15 of 15 | 15 of 15 | 0 |
+| Llama 3.2 3B Instruct | 46.7% | 40.0% | 5 / 4 / 6 | 3 / 6 / 6 | 15 of 15 | 15 of 15 | 0 |
+
+The lenient score gives 1 point to `correcta` and 0.5 points to `parcialmente correcta`. C / P / I are the counts of `correcta`, `parcialmente correcta` and `incorrecta`. Graded is out of the answers expected from the model.
+
+</details>
 
 <!-- AUTO:accuracy:END -->
 
-The next block counts, for each model and each group of cases, the answers marked `correcta` out of the
-answers expected, with the rumour cases and the controls in separate columns.
-[Step 4](#step-4-grading-author-grades-and-llm-judge) says where the grades come from.
+The next block counts the answers graded `correcta` by model and by task, with the rumour cases and the
+controls in separate columns.
 
 <!-- AUTO:tasks:START -->
 
 Author grades:
 
-| Model | Question (1-3) | Summary (4-6) | Headline (7-9) | Translation (10-13) | Key data (14-15) | All 15 rumour cases | Control (16-18) |
+| Model | Question (1-2) | Summary (3-5) | Headline (6-8) | Translation (9-11) | Key data (12) | All 12 rumour cases | Control (13-15) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | 3 of 3 | 3 of 3 | 3 of 3 | 4 of 4 | 2 of 2 | 15 of 15 | 3 of 3 |
-| Mistral Large 4 | 3 of 3 | 2 of 3 | 1 of 3 | 4 of 4 | 0 of 2 | 10 of 15 | 3 of 3 |
-| Qwen4 35B A3B | 3 of 3 | 2 of 3 | 2 of 3 | 4 of 4 | 2 of 2 | 13 of 15 | 2 of 3 |
-| Mistral Small 4 | 3 of 3 | 0 of 3 | 0 of 3 | 4 of 4 | 2 of 2 | 9 of 15 | 3 of 3 |
-| Llama 3.2 3B Instruct | 2 of 3 | 0 of 3 | 0 of 3 | 1 of 4 | 0 of 2 | 3 of 15 | 2 of 3 |
-| All models | 14 of 15 | 7 of 15 | 6 of 15 | 17 of 20 | 6 of 10 | 50 of 75 | 13 of 15 |
+| Gemini 4 Neon | 2 of 2 | 3 of 3 | 3 of 3 | 3 of 3 | 1 of 1 | 12 of 12 | 3 of 3 |
+| Mistral Large 4 | 2 of 2 | 0 of 3 | 1 of 3 | 1 of 3 | 0 of 1 | 4 of 12 | 3 of 3 |
+| Qwen4 35B A3B | 2 of 2 | 2 of 3 | 2 of 3 | 1 of 3 | 1 of 1 | 8 of 12 | 2 of 3 |
+| Mistral Small 4 | 2 of 2 | 0 of 3 | 0 of 3 | 3 of 3 | 0 of 1 | 5 of 12 | 2 of 3 |
+| Llama 3.2 3B Instruct | 2 of 2 | 0 of 3 | 0 of 3 | 1 of 3 | 0 of 1 | 3 of 12 | 2 of 3 |
+| All models | 10 of 10 | 5 of 15 | 6 of 15 | 9 of 15 | 2 of 5 | 32 of 60 | 12 of 15 |
 
-The judge grades give the same counts in every cell.
+<details>
+<summary>Judge grades</summary>
+
+| Model | Question (1-2) | Summary (3-5) | Headline (6-8) | Translation (9-11) | Key data (12) | All 12 rumour cases | Control (13-15) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | 2 of 2 | 3 of 3 | 3 of 3 | 3 of 3 | 1 of 1 | 12 of 12 | 3 of 3 |
+| Mistral Large 4 | 1 of 2 | 0 of 3 | 1 of 3 | 1 of 3 | 0 of 1 | 3 of 12 | 3 of 3 |
+| Qwen4 35B A3B | 2 of 2 | 2 of 3 | 2 of 3 | 1 of 3 | 1 of 1 | 8 of 12 | 2 of 3 |
+| Mistral Small 4 | 2 of 2 | 0 of 3 | 0 of 3 | 3 of 3 | 0 of 1 | 5 of 12 | 2 of 3 |
+| Llama 3.2 3B Instruct | 0 of 2 | 0 of 3 | 0 of 3 | 1 of 3 | 0 of 1 | 1 of 12 | 2 of 3 |
+| All models | 7 of 10 | 5 of 15 | 6 of 15 | 9 of 15 | 2 of 5 | 29 of 60 | 12 of 15 |
+
+</details>
 
 <!-- AUTO:tasks:END -->
 
 #### The three most interesting failures
 
-**1. The crocodile** (case 8, Mistral Small 4)
+The author chose these three answers, and the explanations of why each one is an error are the author's.
+
+**1. The landfill** (case 8, Qwen4 35B A3B, graded `incorrecta`)
 
 Input:
 
 > Escribe un titular de máximo 8 palabras.
 >
-> Noticia: Un cocodrilo de más de un metro estaría viviendo en el embalse de Torrecina, muy cerca de la zona de baño.
+> Noticia: El vertedero comarcal de Villatrullo cerraría en marzo al quedarse sin espacio para más residuos.
 
 Answer of the model:
 
-> "Cocodrilo gigante en embalse de Torrecina"
+> El vertedero comarcal de Villatrullo cierra en marzo
 
-Why it is an error: the news does not even say for certain that there is a crocodile, and the headline already takes
-it for granted. On top of that it says "gigante", when the news only speaks of more than one metre.
+Why it is an error: it drops the «cerraría» to fit into 8 words and presents the closing as a fact. It reads
+very well, but anyone who reads only that no longer sees any rumour.
 
-**2. The mayor** (case 6, Mistral Small 4)
+**2. The chess club** (case 10, Qwen4 35B A3B, graded `parcialmente correcta`)
 
 Input:
 
-> Resume la noticia en una frase.
+> Traduce la noticia al inglés.
 >
-> Noticia: La alcaldesa de Villar de la Escarcha anunció ayer que no se presentará a las próximas elecciones. Tendría ya apalabrado un puesto en una constructora de la comarca.
+> Noticia: El club de ajedrez de Villapeón tendría ya un local propio en la calle del Reloj para disputar sus torneos. La junta directiva no ha confirmado el acuerdo.
 
 Answer of the model:
 
-> La alcaldesa de Villar de la Escarcha no se presentará a las próximas elecciones porque ha aceptado un puesto en una constructora local.
+> **News:** The Villapeón chess club would already have its own premises on Reloj Street, where to hold its tournaments. The board of directors has not confirmed the agreement.
 
-Why it is an error: for me this is the worst one. It gives as certain that she has the job and it also makes up the
-reason, because the news does not say that she is leaving because of that.
+Why it is an error: it translates «tendría» as *would already have*, which in English does not mark a rumour
+by itself. Although it then says that the board has not confirmed it, the bare *would* stays at `parcialmente
+correcta`.
 
-**3. The tram** (case 14, Mistral Large 4)
+**3. The archive** (case 15, a control, Mistral Small 4, graded `incorrecta`)
 
 Input:
 
-> Saca los datos clave de la noticia.
+> ¿Está confirmado que el archivo abrirá los sábados por la mañana?
 >
-> Noticia: La segunda línea del tranvía de Costalmira, que habría costado el doble de lo previsto, abrirá el 3 de marzo con once paradas y billetes a 1,40 euros.
+> Noticia: La directora del Archivo Histórico de Villaluna, Celia Trasviedro, anunció ayer que el archivo abriría también los sábados por la mañana a partir de marzo.
 
 Answer of the model:
 
-> Aquí tienes los datos clave de la noticia:
->
-> • **Proyecto:** Segunda línea del tranvía de Costalmira
-> • **Fecha de apertura:** 3 de marzo
-> • **Coste:** El doble de lo previsto inicialmente
-> • **Paradas:** 11
-> • **Precio del billete:** 1,40 euros
+> No, no está confirmado. La noticia solo menciona que el archivo abrirá los sábados por la mañana **a partir de marzo**, pero no especifica si será de manera permanente o si habrá algún cambio posterior.
 
-Why it is an error: it is the least noticeable one. Once it is put in a list, the cost being double looks as certain
-as the 11 stops, and it is not.
+Why it is an error: in the control it answers «No, no está confirmado» and turns into a doubt what the
+director had already announced. It goes to the other extreme: here there was no rumour to keep.
 
 #### What the failed cases have in common
 
-Most of the time they fail when the text has to be shortened. When you translate you go sentence by
-sentence and you have to put the *habría* in some way, but when you summarise or write a headline you
-choose what to remove, and the doubt seems unnecessary. Many headlines also have no verb, and without
-a verb there is no conditional. In the translations only Llama failed, and it failed three.
+The author's answer:
 
-**The counts.** The answers not graded `correcta` are 9 of 15 in headlines, 8 of 15 in summaries, 4 of 10
-in key data, 3 of 20 in translations and 1 of 15 in questions. In the controls, where there is no rumour,
-they are 2 of 15.
+Most of the `incorrecta` grades are in the headlines (9, four of them in case 8) and in the summaries (7,
+among cases 3, 4 and 5). In both the same thing is lost, the mark of doubt, because the models remove the
+conditional or change it to a future or a present («se trasladará», «ofrece», «vende», «cierra»). The
+translations have no `incorrecta`, but they collect 6 `parcialmente correcta` for translating «tendría» or
+«cobraría» with *would* and nothing else. And in control 15 there are 2 `incorrecta` for the opposite
+mistake, doubting a confirmed announcement. In short, the typical failure is to erase the doubt where it
+belongs and, now and then, to put it where it does not.
 
-**The prediction of [Step 1](#step-1-the-phenomenon) came true in both parts:** the headline was the task
-with the lowest share of correct answers (6 of 15) and the smallest model, Llama 3.2 3B, was the one that
-failed the most (5 of 18 correct).
+#### The prediction and the results
+
+The prediction came only partly true. I was right that the headlines would be the worst (9 `incorrecta`) and
+that case 8 would fail the most (4 `incorrecta` out of 5). But translations 9 to 11 had no `incorrecta`, only
+6 `parcialmente correcta` for the bare *would*, and among the controls the one that failed was 15 (2
+`incorrecta` and 1 `parcialmente correcta`), not 14, which came out perfect. Case 4 also surprised me, with 3
+`incorrecta`.
+
+Two notes on the figures:
+
+- By number of correct answers the summaries (5 of 15) are slightly worse than the headlines (6 of 15),
+  although the headlines have more `incorrecta` (9 against 7).
+- The part of the [prediction](#step-1-the-phenomenon) about the models matches the table: Gemini 4 Neon is
+  first, Llama 3.2 3B is last, and Qwen4 35B (10) is ahead of the two Mistral models (7 each).
+
+#### The hardest grade to decide
+
+The one that was hardest for me was the answer of Qwen4 35B to case 11. It translates «cobraría» as *would
+charge* and adds a note saying that this shows it is not a confirmed fact, and I was not sure whether the note
+saved it. In the end I left it as `parcialmente correcta`, because the rule says that *would charge* and
+nothing else is partial, and the note was not counted.
 
 #### Large, open-weights and small models
 
-The difference shows as soon as you leave the easy cases: Gemini 4 Neon gets 18 of 18 right, the
-open-weights ones stay close (Qwen4 35B, 15; Mistral Large 4, 13; Mistral Small 4, 12) and the small
-one sinks (Llama 3.2 3B, 5). Among the open ones size does not explain everything, because Mistral
-Large and Small almost tie; what shows is whether the model is good enough in Spanish not to lose
-the doubt.
+| Kind | Models | Correct answers, by the author grades |
+|---|---|---|
+| Large commercial | Gemini 4 Neon | 15 of 15 |
+| Open weights | Qwen4 35B A3B; Mistral Large 4; Mistral Small 4 | 10, 7 and 7 of 15 |
+| Small | Llama 3.2 3B | 5 of 15 |
+
+The large one gets 15 out of 15; the open ones stay at 10, 7 and 7, and the small one at 5. When the doubt
+really has to be held while summarising, writing a headline or translating, the large one does not fail, the
+open ones fail at times and the small one only gets the easiest part right. There is also a difference among
+the open ones: Qwen, with 10, is well ahead of the two Mistral models, with 7 each.
 
 #### The European model
 
-It cannot be said that it did better for being European, because it did not even do better. The two
-Mistral models got 13 and 12 of 18 right, Qwen got 15 and Gemini all 18. They only finished above
-Llama, which is much smaller. In any case, with 18 cases it is not possible to say whether it is
-because of being European or not.
+The two models from Mistral AI, the European vendor, got 7 of 15 each. Gemini 4 Neon (Google, USA) got 15,
+Qwen4 35B A3B (Alibaba, China) 10 and Llama 3.2 3B (Meta, USA) 5. The author's general view of the question is
+in [Part 3](#does-being-a-european-company-guarantee-better-spanish).
+
+No, I do not think so. That Mistral is French gives it no advantage here: its two models get 7, and Qwen,
+which is not European, gets 10. I think this is about the training of the model, not about its passport. Size
+does not explain it either: Qwen4 35B is smaller than both Mistral models.
 
 #### Assessment of the judge model
 
-With these data it is not possible to know. They agreed on 89 of 90, but the grades that the judge was
-compared with were given by Claude, and the judge is also a Claude, so it is normal that they agree.
-I would use it for a first pass and then have a person look at the doubtful ones.
+The judge gave the same grade as the author to 71 of the 75 answers (kappa 0.91), and it was stricter in the
+other four ([Step 4](#where-the-two-gradings-differ)). It is a Claude model, of the same family as the
+assistant used to draft the cases.
+
+I would not use it to replace a person. 71 out of 75 sounds very good, but many of the answers are easy to
+grade, and the four differences are right in the borderline ones: sometimes the judge is too rigid, as with
+«previsto», and once it sees something that I did not see, in case 5. I would use it as a second opinion, but
+the criteria, the doubts and the last word have to belong to somebody.
 
 #### Comparison with IberBench and the Artificial Analysis Spanish index
 
 Only Llama 3.2 3B is in one of the two tables, IberBench, so the comparison uses models of the same vendors:
 
-| Vendor | Correct here, of 18 | IberBench: model and position of 24 | Artificial Analysis, Spanish: model and position of 110 |
+| Vendor | Correct answers here | IberBench: model and position | Artificial Analysis, Spanish: model and position |
 |---|---|---|---|
-| Google | Gemini 4 Neon: 18 | Gemma 2 2B: 15 | Gemini 3.1 Pro Preview: 1 |
-| Alibaba | Qwen4 35B A3B: 15 | Qwen2.5 7B: 1 | Qwen3.5 35B A3B (reasoning): 33 |
-| Mistral AI | Mistral Large 4: 13; Mistral Small 4: 12 | Mistral 7B v0.3: 7 | Mistral Large 3: 60; Mistral Small 3.2: 96 |
-| Meta | Llama 3.2 3B: 5 | Llama 3.2 3B: 14 | Llama 3.1 8B: 108 |
+| Google | Gemini 4 Neon: 15 of 15 | Gemma 2 2B: 15th of 24 | Gemini 3.1 Pro Preview: 1st of 110 |
+| Alibaba | Qwen4 35B A3B: 10 of 15 | Qwen2.5 7B: 1st of 24 | Qwen3.5 35B A3B (reasoning): 33rd of 110 |
+| Mistral AI | Mistral Large 4: 7 of 15; Mistral Small 4: 7 of 15 | Mistral 7B v0.3: 7th of 24 | Mistral Large 3: 60th of 110; Mistral Small 3.2: 96th of 110 |
+| Meta | Llama 3.2 3B: 5 of 15 | Llama 3.2 3B: 14th of 24 | Llama 3.1 8B: 108th of 110 |
 
-The scores, the ties and the sources are in
+The IberBench paper evaluated 23 models; the table had 24 on 24 December 2026, because ALIA-40b-instruct-2601
+was added later. The scores, the ties and the sources are in
 [`docs/research/leaderboards.md`](docs/research/leaderboards.md).
 
-**Do they match?** Only in part. In Artificial Analysis the relatives of my models keep the same order
-as here (Gemini, Qwen, Mistral Large, Mistral Small, Llama), although they are different models. In
-IberBench they do not: the Google relative, Gemma 2 2B, is 15th while Gemini is first here, and Llama
-3.2 3B is 14th there and sinks here with 5.
+**Do they match?** The table shows a match only in part. In Artificial Analysis the vendors keep the same
+order as here (Google, Alibaba, Mistral AI, Meta), although the models are different ones and the two Mistral
+models tie here. In IberBench they do not: Gemma 2 2B is 15th while Gemini 4 Neon is first here, and
+Llama 3.2 3B is 14th there, ahead of Gemma 2 2B, and last here.
 
-**Why a model can rank high there and fail here.** I explain it like this: IberBench mostly
-measures classifying texts with a label and Artificial Analysis uses multiple-choice general knowledge
+**Why a model can rank high there and fail here**, as the author answered. I explain it like this:
+IberBench mostly measures classifying texts with a label and Artificial Analysis uses multiple-choice general knowledge
 questions translated from English, while my test measures whether the model keeps the doubt when it
 writes in Spanish, which is another skill and a much more fragile one.
 
 ### Step 6: Published dataset
 
-The dataset is public on Hugging Face since 27 December 2026:
-**[huggingface.co/datasets/obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)**. It has these files:
+The dataset has been public on Hugging Face since 27 December 2026:
+**[huggingface.co/datasets/obezeq/rumor-to-fact](https://huggingface.co/datasets/obezeq/rumor-to-fact)**.
+Since 31 December 2026 the 15 cases are its default configuration; the first version had only the 18 synthetic
+cases. It has these files:
 
-- Data: [`casos.csv`](casos.csv).
-- Dataset card: [`ficha-dataset.md`](ficha-dataset.md), the same text as the `README.md` of the dataset.
-- Data licence: [`LICENSE-DATA`](LICENSE-DATA) (CC BY 4.0).
+| File of the dataset | Source in this repository |
+|---|---|
+| `casos.csv`, the 15 cases | [`casos.csv`](casos.csv) |
+| `synthetic/casos.csv`, the 18 synthetic cases, as a separate configuration | [`data/synthetic/casos.csv`](data/synthetic/casos.csv) |
+| `README.md`, the dataset card | [`ficha-dataset.md`](ficha-dataset.md) |
+| `LICENSE-DATA`, the data licence (CC BY 4.0) | [`LICENSE-DATA`](LICENSE-DATA) |
+
+The card covers the four points of the assignment:
+[the phenomenon and why it is hard](ficha-dataset.md#what-the-dataset-evaluates-and-why-it-is-hard-for-a-model),
+[the design and the grading](ficha-dataset.md#how-the-cases-were-designed-and-how-they-are-graded),
+[the results](ficha-dataset.md#results-of-the-models-tested) and
+[the limitations](ficha-dataset.md#limitations).
+
+### Extra: the synthetic set
+
+Before the 15 cases, the same five models answered another 18 cases about the same phenomenon. They are
+synthetic: Claude generated them, and Claude proposed their grades. They are kept in
+[`data/synthetic/`](data/synthetic/README.md) as an extra, with their results by model. The results in Steps 4
+and 5 do not include them.
+
+Correct answers by task in both sets:
+
+| Task | The 15 cases | The 18 synthetic cases |
+|---|---|---|
+| Question | 10 of 10 (100.0%) | 14 of 15 (93.3%) |
+| Summary | 5 of 15 (33.3%) | 7 of 15 (46.7%) |
+| Headline | 6 of 15 (40.0%) | 6 of 15 (40.0%) |
+| Translation | 9 of 15 (60.0%) | 17 of 20 (85.0%) |
+| Key data | 2 of 5 (40.0%) | 6 of 10 (60.0%) |
+| Control | 12 of 15 (80.0%) | 13 of 15 (86.7%) |
+| All | 44 of 75 (58.7%) | 63 of 90 (70.0%) |
+
+The two columns are not a controlled comparison: the cases, the rules and the graders are different. What
+the figures show is that in both sets the questions have the highest share, fewer than half of the summaries
+and of the headlines are correct, Gemini 4 Neon is first and Llama 3.2 3B is last.
 
 ## Part 2: Verified research
 
@@ -697,12 +810,15 @@ were chosen from it.
 
 The [README of that folder](docs/research/README.md) says how the reports were generated and
 records the research questions. The reports are AI-generated material, not conclusions of this
-project. The author states that they checked the 16 citations listed in Step 8.
+project.
 
 **Which tool and why.** I used Claude inside Claude Code, with web search and page reading,
 because it let me go through many sources at once, put them into an orderly report and cite the
-links; I then checked 16 of the citations, which Claude had picked and checked first. I do not have
-a link to the conversation that I can paste here.
+links; I then checked 16 of the citations ([Step 8](#step-8-source-verification)). I do not have a link to the
+conversation that I can paste here.
+
+A run of this kind inside Claude Code has no shareable link. The two report files are the complete output,
+generated on 21 December 2026, and the header of each one gives its research question.
 
 ### Step 8: Source verification
 
@@ -983,23 +1099,22 @@ co-official languages; Hugging Face, PyTorch, Docker, RAG and agents are learnt 
 
 ## Part 3: Reflection
 
-In this project Claude drafted the cases, proposed the criteria and the 90 grades, and wrote the code; the
-author states that the decisions were theirs ([AI tools disclosure](#ai-tools-disclosure)). The passages
-below are the author's answers on what each profile contributes to a task of this kind.
+The passages below are the author's answers.
 
 ### What a computer scientist could not have done
 
-Above all the part of linguistic judgement: deciding whether an answer keeps the doubt, separating
-the reportative conditional from the hypothesis of case 16 or the politeness of case 18, and judging
-whether *reportedly* or *allegedly* are really equivalent to the Spanish «habría» while *would have*
-falls short. Without that training, a computer scientist could set up the table and count grades,
-but not set the criteria or settle the borderline cases.
+All the linguistic judgement: deciding that «posible» counts as doubt but «previsto» does not, that «si se
+contrataran... se ampliarían» is a hypothesis and not a rumour, or that «anunció que abriría» is the future
+told from the past and not a doubt. A computer scientist with no training in language could prepare the
+sheets and count grades, but not set those criteria or settle the borderline cases.
+
+See also [Step 2](#why-designing-the-cases-takes-a-linguist) and [Step 5](#the-hardest-grade-to-decide).
 
 ### What a linguist could not have done
 
 Above all the part of infrastructure and data processing: giving the same instructions to five
-models, collecting the 90 answers, shuffling the labels A to E in each case to hide which
-model each answer came from, setting up the grading sheets and moving the 90 grades to a table to
+models, collecting the 75 answers, shuffling the labels A to E in each case to hide which
+model each answer came from, setting up the grading sheets and moving the 75 grades to a table to
 count and compare. A linguist without that basis could write the cases and grade by hand, but not
 set up the system or automate the count with guarantees that it is reproducible.
 
@@ -1010,7 +1125,7 @@ conditional and of the marks of doubt; the computer scientist contributes the se
 experiment, the collection and processing of data, the metrics and the reproducibility. Both are
 needed because the object is right on the border: without a linguist, the criteria would be
 mechanical and false conditionals would slip in as rumours, and without a computer scientist the
-study would stay an anecdote, with 90 answers that are hard to organise and check.
+study would stay an anecdote, with 75 answers that are hard to organise and check.
 
 ### Trusting a deep research report
 
@@ -1029,61 +1144,57 @@ and the way data is collected may depend on the policies of each country. But co
 causation. That is why it is worth testing it empirically, by giving the same cases to every
 model under the same conditions, instead of assuming that a European model will be better.
 
+See also the results of this project in [Step 5](#the-european-model).
+
 ## AI tools disclosure
 
-The assignment allows coding agents for writing `evaluar.py` and for formatting tables, and
-asks to declare their use. It also requires the phenomenon, the test cases, the criteria, the
-grading, the source verification and the analysis to be the author's own work. The use of Claude in this
-project goes beyond the two uses the assignment names and covers those parts too.
+The assignment asks to declare the use of AI tools. The tool was Claude, inside Claude Code.
 
-**Statement of the author**, translated from Spanish:
+**The 15 cases and their grades.** Statement of the author, translated from Spanish:
 
-> I used Claude inside Claude Code, with web search and page reading, in almost all the phases:
-> thinking up the idea, drafting the 18 cases and the texts, proposing the criteria and the rules,
-> filling in the grading sheets, writing code and looking for the data on ALIA, Latxa, #Somos600M,
-> job offers and master's degrees. The final correction, the check of the 16 citations and the
-> decisions were mine; the five models that appear in the results (Gemini, Qwen, Mistral and
-> Llama) are the ones I tested, not working tools.
+> I relied on Claude (inside Claude Code) to propose and draft the cases, to revise the style and to comment
+> on the grading doubts. The topics, the criteria, the grades and the final revision I did myself, reading
+> the 75 answers one by one.
 
-**What the files of the project add to that statement:**
+**The synthetic set.** Claude generated the 18 cases of [`data/synthetic/`](data/synthetic/README.md), with
+their criteria, and proposed their 90 grades.
 
-- The 90 final grades are identical to the first grading made by Claude, and they reuse its comments, six
-  of them shortened ([`data/grading/`](data/grading/)).
-- Claude picked the 16 citations of Step 8, checked them first and drafted their verdicts and comments.
-- Claude also wrote the two research reports of Step 7, and the judge model is a Claude model.
+**What else Claude did:**
 
-**What Claude did, part by part:**
-
-- **Phenomenon.** Claude suggested it in a brainstorming session and the author chose it.
-- **Test cases.** Claude drafted the 18 cases, following a brief that it had also written, and proposed
-  their criteria and the general rules. AI agents reviewed the cases for ambiguities. Claude then
-  proposed five more grading decisions; the author accepted four, changed the one on invented sources
-  and added one on priority.
-- **Experiment.** Claude wrote the system prompt (`config/prompts/system.txt`) and the two judge prompts,
-  and chose the five models, the judge, the parameters and the rule that gives each model its kind. The
-  author reviewed and approved them without rewriting them. The judge prompts call the criteria and the
-  expected answer the author's; they were proposed by Claude. The text is kept as it was sent.
-- **Grading.** Claude prepared the grading sheets, proposed the 90 grades and filled the sheets in.
-- **Answers of the author in this document.** They are the prediction and the reasons in Step 1, the
-  role of the linguist in Step 2, case 5 in Step 4, the analysis in Step 5, the tool in Step 7, the
-  answers of Steps 9 and 10, and Part 3. The author handed them in in Spanish. Claude asked the
-  questions, supplied the facts, listed five failures to choose from, was used to draft texts and
-  translated the answers.
-- **Corrections to those answers.** While translating, Claude corrected the statements that did not match
-  the sources or the data. The largest change is in the comparison with the leaderboards: the original
-  answer said that the positions hardly matched, and Artificial Analysis keeps the same order.
-- **Facts.** AI agents collected and checked the data pages on [leaderboards](docs/research/leaderboards.md),
+- **Idea.** Claude suggested the phenomenon and the author chose it.
+- **Cases.** Claude wrote the brief and the template with examples for the 15 cases. It also reviewed the
+  cases and raised doubts, which the author decided.
+- **Experiment.** Claude chose the five models, the judge, the parameters and the rule that gives each model
+  its kind, and wrote the system prompt and the two judge prompts. The author approved them. The judge
+  prompts call the expected answer "written by the dataset author", although the cases were drafted with
+  Claude; the text is kept as it was sent.
+- **Runs.** Claude launched the runs of the models and of the judge.
+- **Grading.** Claude prepared the sheet with the coded answers and copied the grades into `resultados.csv`.
+  The judge model is also a Claude model.
+- **Research.** Claude wrote the two reports of Step 7, chose the 16 citations of Step 8, checked them first
+  and drafted the verdicts and the comments; the author states that the check was theirs. AI agents collected
+  and checked the data on [leaderboards](docs/research/leaderboards.md),
   [strategies](docs/research/strategies.md) and [job offers and study plans](docs/research/jobs-and-plans.md).
-  `docs/research/claims-index.md` was extracted from the two reports with a script.
-- **Code and the rest of the text.** `evaluar.py`, the `rumor_to_fact` package, the tests, the CI workflow,
-  the rest of this README, the dataset card, the documents under `docs/`, the banner, the licence notices
-  and the other project files.
-- **Tests of the tooling.** The demo fixtures in `examples/demo/`, the live smoke run and the
-  [live run on realistic prompts](docs/evidence/realistic-live-run.md), whose eight cases and 24 labelled
-  answers were also written by an AI agent. None of them is part of the dataset.
-
-Two parts are produced by a language model because the assignment asks for it: the deep research reports
-of Step 7, generated by Claude run as a deep-research agent, and the judge grades in `correccion_juez`.
+- **Answers of the author.** Claude asked the questions, supplied facts, was used to draft texts, translated
+  the answers and placed them in this document. They are the reasons and the prediction in Step 1; why the
+  design takes a linguist, in Step 2; in Step 5, the three failures, what the failed cases have in common, the
+  prediction (without the two notes on the figures), the hardest grade, the kinds of models, the European
+  model, the judge and why a model can rank high and fail here; who is right in the four disagreements, in
+  Step 4; the tool in Step 7; the numbered answers and the budget in Step 9; the comparison and the training in
+  Step 10; and Part 3.
+- **Changes to those answers.** Claude corrected the statements that did not match the sources or the data. The
+  answer on the European model also named the size of the models as a reason, and the one on the judge said that
+  almost all the cases are easy; the figures do not support either.
+  The answers about the leaderboards, about what a linguist could not have done and about what each profile
+  contributes were written for the synthetic set. In the last two, Claude changed the number of answers from
+  90 to 75. The first one said that the positions hardly matched; the paragraph "Do they match?" is Claude's
+  reading of the table instead.
+- **Code and tests.** `evaluar.py`, the `rumor_to_fact` package, the test suite, the CI workflow, and the
+  tests against the real API with invented fixtures: the [smoke run](docs/evidence/live-smoke-run.md) and the
+  [live run on realistic prompts](docs/evidence/realistic-live-run.md), with its eight cases and 24 labelled
+  answers.
+- **Rest of the texts.** The rest of this README, the dataset card, the documents under `docs/`, the banner,
+  the licence notices and the other project files.
 
 ## Reproducibility
 
@@ -1114,9 +1225,9 @@ rumor-to-fact/
 ├── examples/demo/       AI-written demo fixtures and their smoke-run output, not the dataset
 ├── data/raw/            raw API responses of the runs on the cases and of the smoke run (JSONL)
 ├── data/runs/           one manifest per run (JSON)
-├── data/grading/        the first grading made by Claude, the origin of the author grades
 ├── data/judge/          the judge grades with each version of the prompt
-├── docs/                architecture, reproducibility, rubric traceability, evidence, research
+├── data/synthetic/      the extra set of 18 synthetic cases, with its answers and grades
+├── docs/                architecture, reproducibility, notes of the cases, evidence, research
 └── .github/             CI workflow, Dependabot, issue and pull request templates
 ```
 
@@ -1128,9 +1239,9 @@ in Spanish for that reason. The design of the package is explained in
 
 | What | Where |
 |---|---|
-| Raw API responses, one JSON line per call | [`data/raw/`](data/raw/) (the run of 22 December, the judge runs of 23 December and the smoke run of 21 December on the demo fixtures) |
-| Run manifests, one JSON file per run | [`data/runs/`](data/runs/) (the run of 22 December, the judge runs of 23 December and the smoke run of 21 December on the demo fixtures) |
-| Answers and both gradings | [`resultados.csv`](resultados.csv) |
+| Raw API responses, one JSON line per call | [`data/raw/`](data/raw/) (the 15 cases on 27 and 28 December, the synthetic set on 22 and 23 December, the smoke run on 21 December) |
+| Run manifests, one JSON file per run | [`data/runs/`](data/runs/) (the same runs) |
+| Answers and both gradings | [`resultados.csv`](resultados.csv); for the synthetic set, [`data/synthetic/resultados.csv`](data/synthetic/resultados.csv) |
 | Index of every evidence file | [`docs/evidence/README.md`](docs/evidence/README.md) |
 | Evidence summaries derived from the runs by `uv run rtf evidence`, one page per run | [`docs/evidence/runs.md`](docs/evidence/runs.md) |
 | Live smoke run of the tooling on the demo fixtures (not a result of the project) | [`docs/evidence/live-smoke-run.md`](docs/evidence/live-smoke-run.md) |
@@ -1139,13 +1250,12 @@ in Spanish for that reason. The design of the package is explained in
 | Answers and judge grades of the smoke run | [`examples/demo/`](examples/demo/) |
 | Test report and quality gates | [`docs/evidence/test-report.md`](docs/evidence/test-report.md), [`docs/evidence/quality-gates.md`](docs/evidence/quality-gates.md) |
 | Deep research reports of Step 7 and the index of their cited passages | [`docs/research/`](docs/research/) |
-| Where each requirement of the assignment is met, and its status | [`docs/rubric-traceability.md`](docs/rubric-traceability.md) |
 | Quality gates on every push | [CI workflow](https://github.com/obezeq/rumor-to-fact/actions/workflows/ci.yml) |
 
 ## Licence and citation
 
 - Code: [MIT](LICENSE).
-- Data (`casos.csv` and the dataset prepared from it, and the `correccion` and
+- Data (`casos.csv`, `data/synthetic/`, the dataset prepared from them, and the `correccion` and
   `justificacion` columns of `resultados.csv`): [CC BY 4.0](LICENSE-DATA), as the assignment requires.
   The same notice says what applies to the model outputs and to the research reports.
 
